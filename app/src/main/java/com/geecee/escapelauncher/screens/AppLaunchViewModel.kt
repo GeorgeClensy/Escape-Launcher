@@ -33,8 +33,7 @@ class AppLaunchViewModel @Inject constructor(
 
     fun openApp(
         app: InstalledApp,
-        overrideChallenge: Boolean = false,
-        onAppOpened: ((String) -> Unit)? = null
+        overrideChallenge: Boolean = false
     ) {
         viewModelScope.launch {
             when (tryOpenAppUseCase(app.packageName, overrideChallenge)) {
@@ -43,7 +42,7 @@ class AppLaunchViewModel @Inject constructor(
                     showOpenChallenge.value = true
                 }
                 TryOpenAppResult.Launch -> {
-                    if (launchAppUseCase(app, onAppOpened)) {
+                    if (launchAppUseCase(app)) {
                         _appLaunchedEvents.tryEmit(app.packageName)
                         if (overrideChallenge) {
                             showOpenChallenge.value = false

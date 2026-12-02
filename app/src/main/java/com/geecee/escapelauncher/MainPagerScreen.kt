@@ -19,8 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -130,8 +133,12 @@ fun MainPagerScreen(
         }
     }
 
+    var previousHideScreenTimePage by rememberSaveable { mutableStateOf(hideScreenTimePage) }
     LaunchedEffect(hideScreenTimePage) {
-        pagerState.scrollToPage(if (hideScreenTimePage) 0 else 1)
+        if (previousHideScreenTimePage != hideScreenTimePage) {
+            previousHideScreenTimePage = hideScreenTimePage
+            pagerState.scrollToPage(if (hideScreenTimePage) 0 else 1)
+        }
     }
 
     // Generate Apps List tabs
@@ -253,7 +260,6 @@ fun MainPagerScreen(
     // Open Challenge
     OpenChallengeOverlay(
         viewModel = appLaunchViewModel,
-        screenTimeViewModel = screenTimeViewModel,
         hapticFeedbackEnabled = hapticFeedbackEnabled,
         onChallengeOpened = {
             appsListViewModel.onSearchExpandedChanged(false)

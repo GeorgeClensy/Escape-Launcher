@@ -14,14 +14,13 @@ import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.navigation.NavRouter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
-import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -68,18 +67,15 @@ class MainPagerScreenViewModel @Inject constructor(
         lockScreenUseCase()
     }
 
-    private val _scrollToMainPageEvent = MutableSharedFlow<Boolean>(
-        extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
-    val scrollToMainPageEvent: SharedFlow<Boolean> = _scrollToMainPageEvent.asSharedFlow()
+    private val _scrollToMainPageChannel = Channel<Boolean>(Channel.CONFLATED)
+    val scrollToMainPageEvent: Flow<Boolean> = _scrollToMainPageChannel.receiveAsFlow()
 
     fun requestAnimatedGoToMainPage() {
-        _scrollToMainPageEvent.tryEmit(true)
+        _scrollToMainPageChannel.trySend(true)
     }
 
     fun snapToMainPage() {
-        _scrollToMainPageEvent.tryEmit(false)
+        _scrollToMainPageChannel.trySend(false)
     }
 
     init {
