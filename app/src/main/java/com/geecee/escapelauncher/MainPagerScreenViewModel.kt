@@ -70,15 +70,16 @@ class MainPagerScreenViewModel @Inject constructor(
     private val _scrollToMainPageChannel = Channel<Boolean>(Channel.CONFLATED)
     val scrollToMainPageEvent: Flow<Boolean> = _scrollToMainPageChannel.receiveAsFlow()
 
-    fun requestAnimatedGoToMainPage() {
-        _scrollToMainPageChannel.trySend(true)
-    }
-
     fun snapToMainPage() {
         _scrollToMainPageChannel.trySend(false)
     }
 
     init {
         updateLauncherStatus()
+        viewModelScope.launch {
+            navRouter.scrollToMainPageEvents.collect { animated ->
+                _scrollToMainPageChannel.trySend(animated)
+            }
+        }
     }
 }

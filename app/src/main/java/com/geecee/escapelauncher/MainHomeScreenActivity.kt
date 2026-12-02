@@ -66,7 +66,6 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainHomeScreenActivity : ComponentActivity() {
     private val globalViewModel: GlobalViewModel by viewModels()
-    private val mainPagerViewModel: MainPagerScreenViewModel by viewModels()
     private val screenTimeViewModel: ScreenTimeViewModel by viewModels()
 
     @Inject
@@ -155,11 +154,11 @@ class MainHomeScreenActivity : ComponentActivity() {
             when (activeBackStack?.lastOrNull()) {
                 null, AppNavKey.Onboarding -> return // Don't leave onboarding or navigate before composition
                 AppNavKey.Home -> {
-                    mainPagerViewModel.requestAnimatedGoToMainPage()
+                    navRouter.scrollToMainPage(animated = true)
                 }
                 else -> {
                     navRouter.navigateTo(AppNavKey.Home, true)
-                    mainPagerViewModel.snapToMainPage()
+                    navRouter.scrollToMainPage(animated = false)
                 }
             }
         }
@@ -167,9 +166,6 @@ class MainHomeScreenActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-
-        // The user may have changed the default launcher while we were in the background
-        mainPagerViewModel.updateLauncherStatus()
 
         // Check if we need to update screen time when coming back from an app
         lifecycleScope.launch(Dispatchers.IO) {
@@ -295,9 +291,7 @@ class MainHomeScreenActivity : ComponentActivity() {
                             requestRuntimePermissionsOnce()
                         }
 
-                        MainPagerScreen(
-                            viewModel = mainPagerViewModel,
-                        )
+                        MainPagerScreen()
                     }
                     entry<AppNavKey.Onboarding> {
                         Onboarding()
