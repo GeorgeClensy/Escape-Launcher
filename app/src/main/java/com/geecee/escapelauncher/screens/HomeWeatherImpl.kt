@@ -19,54 +19,64 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
+import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.GlanceWidget
 import com.geecee.escapelauncher.feature.weather.WeatherViewModel
 
 @Composable
 fun HomeWeatherImpl(
-    alignment: Alignment.Horizontal,
-    color: Color = MaterialTheme.colorScheme.primary,
-    shadow: Boolean = false,
-    weatherViewModel: WeatherViewModel = hiltViewModel(LocalActivity.current as ComponentActivity)
+    weatherViewModel: WeatherViewModel = hiltViewModel(LocalActivity.current as ComponentActivity),
+    alignment: Alignment.Horizontal? = null,
+    color: Color? = null,
+    shadow: Boolean? = null
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val showWeather by weatherViewModel.showWeather.collectAsState(initial = DefaultSettings.SHOW_WEATHER)
     val weatherAppPackage by weatherViewModel.weatherAppPackage.collectAsState(initial = DefaultSettings.WEATHER_APP_PACKAGE)
+    val defaultAlignment by weatherViewModel.homeAlignment.collectAsState(initial = DefaultSettingsUi.HOME_ALIGNMENT)
+    val defaultShadow by weatherViewModel.showWallpaper.collectAsState(initial = false)
 
-    AnimatedVisibility(
-        weatherViewModel.weatherText.value != "",
-        enter = fadeIn(),
-        exit = fadeOut()
-    ) {
-        GlanceWidget(
-            text = weatherViewModel.weatherText.value,
-            icon = Icons.Default.WbSunny,
-            iconContentDescription = "Weather",
-            shadow = shadow,
-            homeAlignment = alignment,
-            small = true,
-            color = color,
-            onClick = {
-                if (weatherAppPackage.isNotEmpty()) {
-                    //todo: use OpenApp() here so it's tracked
+    val actualAlignment = alignment ?: defaultAlignment
+    val actualShadow = shadow ?: defaultShadow
+    val actualColor = color ?: if (actualShadow) MaterialTheme.colorScheme.primaryFixed else MaterialTheme.colorScheme.primary
 
-                    val launchIntent =
-                        context.packageManager.getLaunchIntentForPackage(
-                            weatherAppPackage
-                        )
-                    launchIntent?.let {
-                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        context.startActivity(it)
+    if (showWeather && !weatherViewModel.isFoss) {
+        AnimatedVisibility(
+            weatherViewModel.weatherText.value != "",
+            enter = fadeIn(),
+            exit = fadeOut()
+        ) {
+            GlanceWidget(
+                text = weatherViewModel.weatherText.value,
+                icon = Icons.Default.WbSunny,
+                iconContentDescription = "Weather",
+                shadow = actualShadow,
+                homeAlignment = actualAlignment,
+                small = true,
+                color = actualColor,
+                onClick = {
+                    if (weatherAppPackage.isNotEmpty()) {
+                        //todo: use OpenApp() here so it's tracked
+
+                        val launchIntent =
+                            context.packageManager.getLaunchIntentForPackage(
+                                weatherAppPackage
+                            )
+                        launchIntent?.let {
+                            it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            context.startActivity(it)
+                        }
+                    } else {
+                        Toast.makeText(
+                            context,
+                            resources.getString(R.string.set_weather_app_in_settings),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
-                } else {
-                    Toast.makeText(
-                        context,
-                        resources.getString(R.string.set_weather_app_in_settings),
-                        Toast.LENGTH_SHORT
-                    ).show()
                 }
-            }
-        )
+            )
+        }
     }
 }

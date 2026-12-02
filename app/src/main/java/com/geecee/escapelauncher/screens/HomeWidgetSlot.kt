@@ -4,23 +4,29 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.geecee.escapelauncher.feature.newwidgets.WidgetHostManager
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.geecee.escapelauncher.core.common.DefaultSettings
+import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
 
 @Composable
 fun HomeWidgetSlot(
-    homeAlignment: Alignment.Horizontal,
-    widgetOffsetPref: Float,
-    widgetId: Int,
-    widgetHostManager: WidgetHostManager,
-    widgetWidth: Float,
-    widgetHeight: Float
+    viewModel: HomeWidgetViewModel = hiltViewModel()
 ) {
+    val homeAlignment by viewModel.homeAlignment.collectAsState(initial = DefaultSettingsUi.HOME_ALIGNMENT)
+    val widgetOffsetPref by viewModel.widgetOffset.collectAsState(initial = DefaultSettings.WIDGET_OFFSET)
+    val widgetId by viewModel.widgetId.collectAsState(initial = DefaultSettings.WIDGET_ID)
+    val widgetWidth by viewModel.widgetWidth.collectAsState(initial = DefaultSettings.WIDGET_WIDTH)
+    val widgetHeight by viewModel.widgetHeight.collectAsState(initial = DefaultSettings.WIDGET_HEIGHT)
+    val widgetHostManager = viewModel.widgetHostManager
+
     val widgetOffset = remember(homeAlignment, widgetOffsetPref) {
         val alignmentOffset = when (homeAlignment) {
             Alignment.Start -> -8

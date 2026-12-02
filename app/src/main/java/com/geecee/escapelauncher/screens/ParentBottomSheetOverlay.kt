@@ -6,13 +6,13 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.geecee.escapelauncher.MainPagerScreenViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.ui.composables.HomeScreenBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ParentBottomSheetOverlay(
-    viewModel: MainPagerScreenViewModel
+    viewModel: AppOptionsBottomSheetViewModel = hiltViewModel()
 ) {
     val showBottomSheet by viewModel.showBottomSheet.collectAsState()
     val bottomSheetApp by viewModel.bottomSheetApp.collectAsState()
@@ -23,7 +23,7 @@ fun ParentBottomSheetOverlay(
         HomeScreenBottomSheet(
             app = bottomSheetApp!!,
             actions = bottomSheetActions,
-            onDismissRequest = { viewModel.setBottomSheetVisible(false) },
+            onDismissRequest = { viewModel.dismiss() },
             shortcutActions = shortcutActions,
             sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
         )

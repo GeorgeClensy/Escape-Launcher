@@ -4,18 +4,22 @@ import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Work
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -24,7 +28,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileType
 import com.geecee.escapelauncher.core.model.InstalledApp
-import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.core.ui.composables.TabbedScreen
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
 import com.geecee.escapelauncher.feature.appslist.AppsListViewModel
@@ -33,14 +36,18 @@ import com.geecee.escapelauncher.feature.screentime.ScreenTimeDashboard
 import com.geecee.escapelauncher.feature.screentime.ScreenTimeViewModel
 import com.geecee.escapelauncher.feature.securefolder.SecureFolderButton
 import com.geecee.escapelauncher.feature.securefolder.canUseSecureFolder
-import com.geecee.escapelauncher.screens.ParentBottomSheetOverlay
 import com.geecee.escapelauncher.feature.workapps.WorkApps
 import com.geecee.escapelauncher.privatespace.PrivateSpace
+import com.geecee.escapelauncher.screens.AppLaunchViewModel
+import com.geecee.escapelauncher.screens.AppOptionsBottomSheetViewModel
 import com.geecee.escapelauncher.screens.AppsListTabScreen
+import com.geecee.escapelauncher.screens.HomeWeatherImpl
 import com.geecee.escapelauncher.screens.HomeWidgetSlot
 import com.geecee.escapelauncher.screens.OpenChallengeOverlay
-import com.geecee.escapelauncher.screens.HomeWeatherImpl
+import com.geecee.escapelauncher.screens.ParentBottomSheetOverlay
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Main composable for home screen:
@@ -51,6 +58,8 @@ fun MainPagerScreen(
     viewModel: MainPagerScreenViewModel = hiltViewModel(),
     appsListViewModel: AppsListViewModel = hiltViewModel(),
     screenTimeViewModel: ScreenTimeViewModel = hiltViewModel(LocalActivity.current as ComponentActivity),
+    bottomSheetViewModel: AppOptionsBottomSheetViewModel = hiltViewModel(),
+    appLaunchViewModel: AppLaunchViewModel = hiltViewModel()
 ) {
     val appsListScrollState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
@@ -59,49 +68,70 @@ fun MainPagerScreen(
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
-    val homeAlignment by viewModel.homeAlignment.collectAsState(initial = DefaultSettingsUi.HOME_ALIGNMENT)
-    val showWeather by viewModel.showWeather.collectAsState(initial = DefaultSettings.SHOW_WEATHER)
-    val widgetHeight by viewModel.widgetHeight.collectAsState(initial = DefaultSettings.WIDGET_HEIGHT)
-    val widgetWidth by viewModel.widgetWidth.collectAsState(initial = DefaultSettings.WIDGET_WIDTH)
-    val widgetId by viewModel.widgetId.collectAsState(initial = DefaultSettings.WIDGET_ID)
-    val widgetHostManager = viewModel.widgetHostManager
-    val widgetOffsetPref by viewModel.widgetOffset.collectAsState(initial = DefaultSettings.WIDGET_OFFSET)
-    val showWallpaper by viewModel.showWallpaper.collectAsState(initial = false)
+
+    val interactionSource = remember { MutableInteractionSource() }
+
+    val pagerState = rememberPagerState(
+        initialPage = if (hideScreenTimePage) 0 else 1
+    ) {
+        if (hideScreenTimePage) 2 else 3
+    }
+
+    val getMainPageIndex = { if (hideScreenTimePage) 0 else 1 }
 
     // Global action callbacks
     val handleAppClick: (InstalledApp) -> Unit = { app ->
-        viewModel.openApp(
-            app = app,
-            overrideChallenge = false,
-            onAppOpened = {
-                screenTimeViewModel.onAppOpened(it)
-                appsListViewModel.onSearchExpandedChanged(false)
-                doHapticFeedBack(haptics, hapticFeedbackEnabled)
-            }
-        )
+        appLaunchViewModel.openApp(app)
     }
     val handleAppLongClick: (InstalledApp) -> Unit = { app ->
-        viewModel.setBottomSheetApp(app)
-        viewModel.setBottomSheetVisible(true)
+        bottomSheetViewModel.openForApp(app)
         doHapticFeedBack(haptics, hapticFeedbackEnabled)
+    }
+
+    // Handle app launch events from AppLaunchViewModel
+    LaunchedEffect(appLaunchViewModel) {
+        appLaunchViewModel.appLaunchedEvents.collect { packageName ->
+            screenTimeViewModel.onAppOpened(packageName)
+            appsListViewModel.onSearchExpandedChanged(false)
+            doHapticFeedBack(haptics, hapticFeedbackEnabled)
+            delay(500.milliseconds)
+            viewModel.snapToMainPage()
+        }
     }
 
     // Make it that if you go back you go back to main page
     BackHandler(enabled = true) {
         coroutineScope.launch {
-            viewModel.animatedGoToMainPage()
+            val targetPage = getMainPageIndex()
+            if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
+                pagerState.animateScrollToPage(
+                    targetPage,
+                    animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing)
+                )
+            }
         }
     }
 
-    LaunchedEffect(Unit) {
-        viewModel.animatedScrollToMainPage.collect {
-            // This coroutine is important, it stops it from doing that thing where if you mess up the transition
-            // somehow by swiping before its there or something weird like that it won't be able to do it again before this is recomposed
-            // Trust me, it's annoying if we don't have it
+    LaunchedEffect(viewModel) {
+        viewModel.scrollToMainPageEvent.collect { animated ->
+            val targetPage = getMainPageIndex()
             coroutineScope.launch {
-                viewModel.animatedGoToMainPage()
+                if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
+                    if (animated) {
+                        pagerState.animateScrollToPage(
+                            targetPage,
+                            animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing)
+                        )
+                    } else {
+                        pagerState.scrollToPage(targetPage)
+                    }
+                }
             }
         }
+    }
+
+    LaunchedEffect(hideScreenTimePage) {
+        pagerState.scrollToPage(if (hideScreenTimePage) 0 else 1)
     }
 
     // Generate Apps List tabs
@@ -155,7 +185,7 @@ fun MainPagerScreen(
     val appsListPageIndex = if (hideScreenTimePage) 1 else 2
 
     // Some apps list stuff
-    val isAppsListVisible = viewModel.pagerState.currentPage == appsListPageIndex
+    val isAppsListVisible = pagerState.currentPage == appsListPageIndex
     val autoOpenSearch by appsListViewModel.searchAutoOpen.collectAsState(initial = DefaultSettings.SEARCH_AUTO_OPEN)
 
     // Tidy up apps list when it closes or opens
@@ -163,7 +193,7 @@ fun MainPagerScreen(
         if (!isAppsListVisible) {
             appsListViewModel.onSearchExpandedChanged(false)
             appsListScrollState.scrollToItem(0)
-            viewModel.setBottomSheetVisible(false)
+            bottomSheetViewModel.dismiss()
         } else if (autoOpenSearch) {
             appsListViewModel.onSearchExpandedChanged(true)
         }
@@ -171,7 +201,7 @@ fun MainPagerScreen(
 
     // Home Screen Pages
     HorizontalPager(
-        state = viewModel.pagerState,
+        state = pagerState,
         modifier = Modifier
             .fillMaxSize()
             .combinedClickable(
@@ -182,7 +212,7 @@ fun MainPagerScreen(
                     viewModel.setFirstTimeHelp(false)
                 },
                 indication = null,
-                interactionSource = viewModel.interactionSource,
+                interactionSource = interactionSource,
                 onDoubleClick = {
                     // Turn screen off
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -199,25 +229,10 @@ fun MainPagerScreen(
                 onAppClick = handleAppClick,
                 onAppLongClick = handleAppLongClick,
                 widget = {
-                    HomeWidgetSlot(
-                        homeAlignment = homeAlignment,
-                        widgetOffsetPref = widgetOffsetPref,
-                        widgetId = widgetId,
-                        widgetHostManager = widgetHostManager,
-                        widgetWidth = widgetWidth,
-                        widgetHeight = widgetHeight
-                    )
+                    HomeWidgetSlot()
                 },
                 glanceWidgets = {
-                    if (showWeather) {
-                        if (!viewModel.isFoss) {
-                            HomeWeatherImpl(
-                                alignment = homeAlignment,
-                                shadow = showWallpaper,
-                                color = if (showWallpaper) MaterialTheme.colorScheme.primaryFixed else MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
+                    HomeWeatherImpl()
                 }
             )
 
@@ -233,12 +248,15 @@ fun MainPagerScreen(
     }
 
     // Single Parent-level Bottom Sheet
-    ParentBottomSheetOverlay(viewModel = viewModel)
+    ParentBottomSheetOverlay(viewModel = bottomSheetViewModel)
 
     // Open Challenge
     OpenChallengeOverlay(
-        viewModel = viewModel,
+        viewModel = appLaunchViewModel,
         screenTimeViewModel = screenTimeViewModel,
-        hapticFeedbackEnabled = hapticFeedbackEnabled
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        onChallengeOpened = {
+            appsListViewModel.onSearchExpandedChanged(false)
+        }
     )
 }

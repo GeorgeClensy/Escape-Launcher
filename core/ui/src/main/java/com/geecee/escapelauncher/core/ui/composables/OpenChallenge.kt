@@ -1,5 +1,6 @@
 package com.geecee.escapelauncher.core.ui.composables
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -47,6 +48,10 @@ fun OpenChallenge(
     var stepIndex by rememberSaveable { mutableIntStateOf(0) }
     var showText by rememberSaveable { mutableStateOf(true) }
     var nextScreen by rememberSaveable { mutableStateOf(false) }
+
+    BackHandler {
+        goBack()
+    }
 
     LaunchedEffect(Unit) {
         if (nextScreen) return@LaunchedEffect
