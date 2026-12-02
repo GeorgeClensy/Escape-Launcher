@@ -7,20 +7,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.ui.composables.OpenChallenge
 
 @Composable
 fun OpenChallengeOverlay(
-    viewModel: AppLaunchViewModel = hiltViewModel(),
+    visible: Boolean,
     hapticFeedbackEnabled: Boolean,
-    onChallengeOpened: () -> Unit = {}
+    onChallengeOpened: () -> Unit = {},
+    onOpenApp: () -> Unit,
+    onDismiss: () -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
 
-    LaunchedEffect(viewModel.showOpenChallenge.value) {
-        if (viewModel.showOpenChallenge.value) {
+    LaunchedEffect(visible) {
+        if (visible) {
             keyboardController?.hide()
             focusManager.clearFocus()
             onChallengeOpened()
@@ -28,18 +29,12 @@ fun OpenChallengeOverlay(
     }
 
     AnimatedVisibility(
-        visible = viewModel.showOpenChallenge.value, enter = fadeIn(), exit = fadeOut()
+        visible = visible, enter = fadeIn(), exit = fadeOut()
     ) {
-        OpenChallenge(
-            enabled = hapticFeedbackEnabled,
-            openApp = {
-                viewModel.openApp(
-                    app = viewModel.pendingChallengeApp.value,
-                    overrideChallenge = true
-                )
-            },
-            goBack = {
-                viewModel.dismissChallenge()
-            })
+        OpenChallenge(enabled = hapticFeedbackEnabled, openApp = {
+            onOpenApp()
+        }, goBack = {
+            onDismiss()
+        })
     }
 }

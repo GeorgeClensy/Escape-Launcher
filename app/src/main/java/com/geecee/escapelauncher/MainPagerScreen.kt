@@ -31,6 +31,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileType
 import com.geecee.escapelauncher.core.model.InstalledApp
+import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.core.ui.composables.TabbedScreen
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
 import com.geecee.escapelauncher.feature.appslist.AppsListViewModel
@@ -71,6 +72,22 @@ fun MainPagerScreen(
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val appsListItems by appsListViewModel.appListItems.collectAsState()
+    val apps by appsListViewModel.apps.collectAsState()
+    val searchText by appsListViewModel.searchText.collectAsState()
+    val searchExpanded by appsListViewModel.searchExpanded.collectAsState()
+    val showSearchBox by appsListViewModel.showSearchBox.collectAsState(initial = DefaultSettings.SHOW_SEARCH_BOX)
+    val appsAlignment by appsListViewModel.appsAlignment.collectAsState(initial = DefaultSettingsUi.APPS_ALIGNMENT)
+    val showScreenTimeApp by appsListViewModel.showScreenTimeApp.collectAsState(initial = DefaultSettings.SHOW_SCREEN_TIME_APP)
+    val showWallpaper by appsListViewModel.showWallpaper.collectAsState(initial = DefaultSettings.SHOW_WALLPAPER)
+    val autoOpenAppsInSearch by appsListViewModel.automaticallyOpenAppsInSearch.collectAsState(
+        initial = DefaultSettings.AUTOMATICALLY_OPEN_APPS_IN_SEARCH
+    )
+    val showBottomSheet by bottomSheetViewModel.showBottomSheet.collectAsState()
+    val bottomSheetApp by bottomSheetViewModel.bottomSheetApp.collectAsState()
+    val bottomSheetActions by bottomSheetViewModel.bottomSheetActions.collectAsState()
+    val bottomSheetShortcutActions by bottomSheetViewModel.shortcutActions.collectAsState()
+    val openChallengeVisible by appLaunchViewModel.showOpenChallenge
 
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -122,8 +139,9 @@ fun MainPagerScreen(
                 if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
                     if (animated) {
                         pagerState.animateScrollToPage(
-                            targetPage,
-                            animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing)
+                            targetPage, animationSpec = tween(
+                                durationMillis = 500, easing = FastOutSlowInEasing
+                            )
                         )
                     } else {
                         pagerState.scrollToPage(targetPage)
@@ -163,8 +181,7 @@ fun MainPagerScreen(
                     PrivateSpace(
                         modifier = Modifier.fillMaxSize(),
                         onAppClick = { app -> handleAppClick(app) },
-                        onAppLongClick = { app -> handleAppLongClick(app) }
-                    )
+                        onAppLongClick = { app -> handleAppLongClick(app) })
                 })
         } else {
             null
@@ -178,8 +195,7 @@ fun MainPagerScreen(
                     WorkApps(
                         modifier = Modifier.fillMaxSize(),
                         onAppClick = { app -> handleAppClick(app) },
-                        onAppLongClick = { app -> handleAppLongClick(app) }
-                    )
+                        onAppLongClick = { app -> handleAppLongClick(app) })
                 })
         } else {
             null
@@ -211,23 +227,17 @@ fun MainPagerScreen(
         state = pagerState,
         modifier = Modifier
             .fillMaxSize()
-            .combinedClickable(
-                onClick = {},
-                onLongClickLabel = "",
-                onLongClick = {
-                    viewModel.openSettings()
-                    viewModel.setFirstTimeHelp(false)
-                },
-                indication = null,
-                interactionSource = interactionSource,
-                onDoubleClick = {
-                    // Turn screen off
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        if (doubleTapToLock) {
-                            viewModel.lockScreen()
-                        }
+            .combinedClickable(onClick = {}, onLongClickLabel = "", onLongClick = {
+                viewModel.openSettings()
+                viewModel.setFirstTimeHelp(false)
+            }, indication = null, interactionSource = interactionSource, onDoubleClick = {
+                // Turn screen off
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    if (doubleTapToLock) {
+                        viewModel.lockScreen()
                     }
-                })
+                }
+            })
     ) { page ->
         when (page) {
             screenTimePageIndex -> ScreenTimeDashboard()
@@ -240,29 +250,50 @@ fun MainPagerScreen(
                 },
                 glanceWidgets = {
                     HomeWeatherImpl()
-                }
-            )
+                })
 
             appsListPageIndex -> AppsListTabScreen(
                 scrollState = appsListScrollState,
-                appsListViewModel = appsListViewModel,
                 appsListTabs = appsListTabs,
                 handleAppClick = handleAppClick,
                 handleAppLongClick = handleAppLongClick,
-                hapticFeedbackEnabled = hapticFeedbackEnabled
-            )
+                hapticFeedbackEnabled = hapticFeedbackEnabled,
+                appListItems = appsListItems,
+                apps = apps,
+                searchText = searchText,
+                searchExpanded = searchExpanded,
+                showSearchBox = showSearchBox,
+                appsAlignment = appsAlignment,
+                showScreenTimeApp = showScreenTimeApp,
+                showWallpaper = showWallpaper,
+                autoOpenAppInSearch = autoOpenAppsInSearch,
+                onSearchExpandedChanged = { value -> appsListViewModel.onSearchExpandedChanged(value) },
+                onSearchTextChanged = { value -> appsListViewModel.onSearchTextChanged(value) })
         }
     }
 
     // Single Parent-level Bottom Sheet
-    ParentBottomSheetOverlay(viewModel = bottomSheetViewModel)
+    ParentBottomSheetOverlay(
+        visible = showBottomSheet && bottomSheetApp != null,
+        app = bottomSheetApp,
+        actions = bottomSheetActions,
+        shortcutActions = bottomSheetShortcutActions,
+        onDismiss = { bottomSheetViewModel.dismiss() })
 
     // Open Challenge
     OpenChallengeOverlay(
-        viewModel = appLaunchViewModel,
         hapticFeedbackEnabled = hapticFeedbackEnabled,
         onChallengeOpened = {
             appsListViewModel.onSearchExpandedChanged(false)
+        },
+        visible = openChallengeVisible,
+        onOpenApp = {
+            appLaunchViewModel.openApp(
+                app = appLaunchViewModel.pendingChallengeApp.value, overrideChallenge = true
+            )
+        },
+        onDismiss = {
+            appLaunchViewModel.dismissChallenge()
         }
     )
 }

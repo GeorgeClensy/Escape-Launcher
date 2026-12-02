@@ -16,14 +16,10 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.model.InstalledApp
-import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.core.ui.composables.HomeScreenItem
 
 /**
@@ -32,17 +28,15 @@ import com.geecee.escapelauncher.core.ui.composables.HomeScreenItem
 @Composable
 fun AppsList(
     modifier: Modifier = Modifier,
+    appListItems: List<AppListItem>,
+    showScreenTimeApp: Boolean,
+    appsListAlignment: Alignment.Horizontal,
+    showWallpaper: Boolean,
     scrollState: LazyListState,
     padding: PaddingValues = PaddingValues(),
-    onAppOpened: (app: InstalledApp) -> Unit = {},
-    onAppLongClick: (app: InstalledApp) -> Unit = {},
-    appsListViewModel: AppsListViewModel = hiltViewModel(),
+    onAppOpened: (InstalledApp) -> Unit = {},
+    onAppLongClick: (InstalledApp) -> Unit = {},
 ) {
-    val showScreenTimeApp by appsListViewModel.showScreenTimeApp.collectAsState(initial = DefaultSettings.SHOW_SCREEN_TIME_APP)
-    val appsListAlignment by appsListViewModel.appsAlignment.collectAsState(initial = DefaultSettingsUi.APPS_ALIGNMENT)
-    val showWallpaper by appsListViewModel.showWallpaper.collectAsState(initial = false)
-    val appListItems by appsListViewModel.appListItems.collectAsState()
-
     Box(
         modifier
             .fillMaxSize()

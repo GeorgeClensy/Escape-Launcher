@@ -116,7 +116,7 @@ fun CustomWidgetPicker(
                             widgetAppData = appInfo,
                             widgets = widgets,
                             onWidgetSelected = onWidgetSelected,
-                            viewModel = viewModel
+                            onLogIconError = viewModel::logIconError
                         )
                     }
                 }
@@ -138,7 +138,7 @@ fun WidgetAppItem(
     widgetAppData: WidgetAppData,
     widgets: List<WidgetInfo>,
     onWidgetSelected: (AppWidgetProviderInfo) -> Unit,
-    viewModel: WidgetPickerViewModel
+    onLogIconError: (String, Exception) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
     val rotationState by animateFloatAsState(targetValue = if (expanded) 180f else 0f) // The rotation of the arrow
@@ -173,7 +173,7 @@ fun WidgetAppItem(
                         try {
                             widgetAppData.icon?.toBitmap()?.asImageBitmap()
                         } catch (e: Exception) {
-                            viewModel.logIconError(widgetAppData.packageName, e)
+                            onLogIconError(widgetAppData.packageName, e)
                             null
                         }
                     }
@@ -239,7 +239,9 @@ fun WidgetAppItem(
                             WidgetPreview(
                                 widget = widget,
                                 onClick = { onWidgetSelected(widget.provider) },
-                                viewModel = viewModel
+                                onLogIconError = { error, e ->
+                                    onLogIconError(error, e)
+                                }
                             )
                         }
                     }
@@ -260,7 +262,7 @@ fun WidgetAppItem(
 fun WidgetPreview(
     widget: WidgetInfo,
     onClick: () -> Unit,
-    viewModel: WidgetPickerViewModel
+    onLogIconError: (String, Exception) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -288,7 +290,7 @@ fun WidgetPreview(
                             imageLoading = false
                         }
                     } catch (e: Exception) {
-                        viewModel.logIconError(widget.label + " from app" + widget.provider, e)
+                        onLogIconError(widget.label + " from app" + widget.provider, e)
                         withContext(Dispatchers.Main) {
                             imageLoading = false
                         }
