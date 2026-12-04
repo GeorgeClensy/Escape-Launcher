@@ -93,7 +93,7 @@ fun EscapeSubhead(title: String) {
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }

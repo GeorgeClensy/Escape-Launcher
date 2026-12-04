@@ -1,5 +1,11 @@
 package com.geecee.escapelauncher.core.ui.composables
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,11 +26,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,35 +78,47 @@ fun ManagedProfileScreen(
     lockedText: String,
     lockedSubhead: String,
     lockedButtonText: String,
+    onWallpaper: Boolean = false,
     onUnlockClick: () -> Unit
 ) {
     val heightToTopOfTabs = 30.dp + 56.dp
 
     Box(modifier = modifier) {
-        if (isUnlocked) {
-            UnlockedManagedProfileUI(
-                title = lockedText,
-                apps = apps,
-                appsListAlignment = appsListAlignment,
-                onAppClick = onAppClick,
-                onAppLongClick = onAppLongClick,
-                canToggleProfile = canToggleProfile,
-                toggleIcon = toggleIcon,
-                toggleContentDescription = toggleContentDescription,
-                onToggleClick = onToggleClick,
-                modifier = Modifier
-                    .widthIn(max = 500.dp)
-                    .align(if (appsListAlignment == Alignment.End) Alignment.BottomEnd else if (appsListAlignment == Alignment.CenterHorizontally) Alignment.BottomCenter else Alignment.BottomStart)
-                    .padding(horizontal = 30.dp)
-                    .padding(
-                        bottom = WindowInsets.navigationBars.asPaddingValues()
-                            .calculateBottomPadding() + heightToTopOfTabs + 20.dp,
-                        top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 5.dp
-                    )
-            )
+        AnimatedVisibility(
+            visible = isUnlocked, enter = fadeIn() + slideInVertically(
+                initialOffsetY = { it }), exit = fadeOut() + slideOutVertically(
+                targetOffsetY = { it })
+        ) {
+            Box(Modifier.fillMaxSize()) {
+                UnlockedManagedProfileUI(
+                    title = lockedText,
+                    apps = apps,
+                    appsListAlignment = appsListAlignment,
+                    onAppClick = onAppClick,
+                    onAppLongClick = onAppLongClick,
+                    canToggleProfile = canToggleProfile,
+                    toggleIcon = toggleIcon,
+                    toggleContentDescription = toggleContentDescription,
+                    onToggleClick = onToggleClick,
+                    modifier = Modifier
+                        .widthIn(max = 500.dp)
+                        .align(if (appsListAlignment == Alignment.End) Alignment.BottomEnd else if (appsListAlignment == Alignment.CenterHorizontally) Alignment.BottomCenter else Alignment.BottomStart)
+                        .padding(horizontal = 30.dp)
+                        .padding(
+                            bottom = WindowInsets.navigationBars.asPaddingValues()
+                                .calculateBottomPadding() + heightToTopOfTabs + 20.dp,
+                            top = WindowInsets.statusBars.asPaddingValues()
+                                .calculateTopPadding() + 5.dp
+                        )
+                )
+            }
         }
 
-        if (!isUnlocked) {
+        AnimatedVisibility(
+            visible = !isUnlocked, enter = fadeIn() + slideInVertically(
+                initialOffsetY = { -it }), exit = fadeOut() + slideOutVertically(
+                targetOffsetY = { -it })
+        ) {
             LockedAppFolderUI(
                 text = lockedText,
                 icon = lockedIcon,
@@ -116,7 +134,8 @@ fun ManagedProfileScreen(
                     .windowInsetsPadding(
                         WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                     ),
-                unlockClick = onUnlockClick
+                unlockClick = onUnlockClick,
+                onWallpaper = onWallpaper
             )
         }
     }
@@ -152,7 +171,7 @@ fun UnlockedManagedProfileUI(
 
     Card(
         modifier = modifier, shape = MaterialTheme.shapes.extraLarge, colors = CardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
             disabledContentColor = MaterialTheme.colorScheme.surfaceContainerLow,
             disabledContainerColor = MaterialTheme.colorScheme.onSurface,
@@ -190,19 +209,29 @@ fun UnlockedManagedProfileUI(
                     )
                 }
 
-                IconButton(
+                Button(
                     onClick = {
                         onToggleClick()
-                    }, modifier = Modifier, colors = IconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    }, modifier = Modifier, colors = ButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentColor = MaterialTheme.colorScheme.onSurface,
                         disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                         disabledContentColor = MaterialTheme.colorScheme.onSurface
                     )
                 ) {
-                    Icon(
-                        toggleIcon, toggleContentDescription
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(
+                            toggleIcon, toggleContentDescription
+                        )
+
+                        Text(
+                            text = stringResource(R.string.lock),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                 }
             }
 

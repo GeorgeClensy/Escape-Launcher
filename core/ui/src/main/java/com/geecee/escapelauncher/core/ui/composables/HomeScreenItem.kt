@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.core.ui.composables
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -22,7 +21,6 @@ import com.geecee.escapelauncher.core.ui.utils.escapeShadow
  *
  * If [showScreenTime] is enabled and [screenTime] is not null the screen time is written next to the app name.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreenItem(
     modifier: Modifier = Modifier,

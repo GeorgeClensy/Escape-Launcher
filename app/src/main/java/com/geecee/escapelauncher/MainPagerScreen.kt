@@ -183,7 +183,8 @@ fun MainPagerScreen(
             TabbedScreen(
                 title = "Secure Folder", icon = Icons.Default.Lock, content = {
                     SecureFolderButton(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        onWallpaper = showWallpaper
                     )
                 })
         } else {
@@ -198,7 +199,9 @@ fun MainPagerScreen(
                     PrivateSpace(
                         modifier = Modifier.fillMaxSize(),
                         onAppClick = { app -> handleAppClick(app) },
-                        onAppLongClick = { app -> handleAppLongClick(app) })
+                        onAppLongClick = { app -> handleAppLongClick(app) },
+                        onWallpaper = showWallpaper
+                    )
                 })
         } else {
             null
@@ -211,6 +214,7 @@ fun MainPagerScreen(
                 title = "Work", icon = Icons.Default.Work, content = {
                     WorkApps(
                         modifier = Modifier.fillMaxSize(),
+                        onWallpaper = showWallpaper,
                         onAppClick = { app -> handleAppClick(app) },
                         onAppLongClick = { app -> handleAppLongClick(app) })
                 })
@@ -298,19 +302,13 @@ fun MainPagerScreen(
         onDismiss = { bottomSheetViewModel.dismiss() })
 
     // Open Challenge
-    OpenChallengeOverlay(
-        hapticFeedbackEnabled = hapticFeedbackEnabled,
-        onChallengeOpened = {
-            appsListViewModel.onSearchExpandedChanged(false)
-        },
-        visible = openChallengeVisible,
-        onOpenApp = {
-            appLaunchViewModel.openApp(
-                app = appLaunchViewModel.pendingChallengeApp.value, overrideChallenge = true
-            )
-        },
-        onDismiss = {
-            appLaunchViewModel.dismissChallenge()
-        }
-    )
+    OpenChallengeOverlay(hapticFeedbackEnabled = hapticFeedbackEnabled, onChallengeOpened = {
+        appsListViewModel.onSearchExpandedChanged(false)
+    }, visible = openChallengeVisible, onOpenApp = {
+        appLaunchViewModel.openApp(
+            app = appLaunchViewModel.pendingChallengeApp.value, overrideChallenge = true
+        )
+    }, onDismiss = {
+        appLaunchViewModel.dismissChallenge()
+    })
 }

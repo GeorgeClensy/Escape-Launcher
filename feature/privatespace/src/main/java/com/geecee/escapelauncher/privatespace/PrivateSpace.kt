@@ -29,6 +29,7 @@ import com.geecee.escapelauncher.core.ui.composables.ManagedProfileScreen
 @Composable
 fun PrivateSpace(
     modifier: Modifier = Modifier,
+    onWallpaper: Boolean = false,
     viewModel: PrivateSpaceViewModel = hiltViewModel(),
     onAppClick: (InstalledApp) -> Unit,
     onAppLongClick: (InstalledApp) -> Unit
@@ -60,6 +61,7 @@ fun PrivateSpace(
                     //todo: do something here
                 })
             }
-        }
+        },
+        onWallpaper = onWallpaper
     )
 }

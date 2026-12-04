@@ -25,7 +25,8 @@ import com.geecee.escapelauncher.core.ui.composables.LockedAppFolderUI
  */
 @Composable
 fun SecureFolderButton(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onWallpaper: Boolean = false
 ) {
     val context = LocalContext.current
 
@@ -41,6 +42,7 @@ fun SecureFolderButton(
             .windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
             ),
+        onWallpaper = onWallpaper
     ) {
         launchSecureFolder(context = context)
     }

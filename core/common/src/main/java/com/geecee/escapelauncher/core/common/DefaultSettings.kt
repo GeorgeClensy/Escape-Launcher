@@ -45,7 +45,7 @@ object DefaultSettings {
     const val THEME = 13
     const val SHOW_WALLPAPER = false
     const val BLACK_BACKGROUND = false
-    const val FONT = "Outfit"
+    const val FONT = "Google Sans Flex"
     const val NIGHT_MODE_SYNC = 0
     const val NIGHT_MODE_DARK = 1
     const val NIGHT_MODE_LIGHT = 2

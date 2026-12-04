@@ -31,6 +31,7 @@ import com.geecee.escapelauncher.core.ui.composables.ManagedProfileScreen
 fun WorkApps(
     modifier: Modifier = Modifier,
     viewModel: WorkAppsViewModel = hiltViewModel(),
+    onWallpaper: Boolean = false,
     onAppClick: (InstalledApp) -> Unit,
     onAppLongClick: (InstalledApp) -> Unit
 ) {
@@ -70,6 +71,7 @@ fun WorkApps(
                     ).show()
                 })
             }
-        }
+        },
+        onWallpaper = onWallpaper
     )
 }

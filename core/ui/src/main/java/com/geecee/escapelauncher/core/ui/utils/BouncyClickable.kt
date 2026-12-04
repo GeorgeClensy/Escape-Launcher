@@ -32,33 +32,29 @@ fun Modifier.bouncyClickable(
     val scope = rememberCoroutineScope()
 
     val scale by animateFloatAsState(
-        targetValue = if (isPressed || isAnimatingClick) scaleDown else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "bouncy_scale"
+        targetValue = if (isPressed || isAnimatingClick) scaleDown else 1f, animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow
+        ), label = "bouncy_scale"
     )
 
     this
-        .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-        }
         .combinedClickable(
             interactionSource = actualInteractionSource,
-            indication = null, // Disable ripples so the bounce is the main visual feedback
+            indication = null,
             enabled = enabled,
             onLongClick = onLongClick,
             onDoubleClick = onDoubleClick,
             onClick = {
-                // Ensure a quick tap still shows the squish animation
                 isAnimatingClick = true
                 scope.launch {
                     delay(150.milliseconds)
                     isAnimatingClick = false
+                    onClick()
                 }
-                onClick()
-            }
-        )
+
+            })
+        .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        }
 }
