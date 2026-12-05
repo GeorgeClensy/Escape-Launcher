@@ -27,7 +27,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 import com.geecee.escapelauncher.core.theme.colours.escapeGreen
 import com.geecee.escapelauncher.core.theme.colours.escapeRed
 
@@ -35,8 +37,16 @@ import com.geecee.escapelauncher.core.theme.colours.escapeRed
  * Screen time with an arrow indicating whether it's increased or decreased
  */
 @Composable
-fun ScreenTime(time: String, increased: Boolean, modifier: Modifier) {
-    Row {
+fun ScreenTime(
+    time: String, increased: Boolean, modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(100.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(20.dp)
+        ,
+    ) {
         Icon(
             Icons.Rounded.KeyboardArrowUp, contentDescription = "Arrow", tint = if (increased) {
                 escapeRed
@@ -64,6 +74,7 @@ fun ScreenTime(time: String, increased: Boolean, modifier: Modifier) {
             fontWeight = FontWeight.SemiBold
         )
 
+        Spacer(Modifier.width(15.dp))
     }
 }
 
@@ -71,7 +82,9 @@ fun ScreenTime(time: String, increased: Boolean, modifier: Modifier) {
  * Square shaped composable showing a percent with a text beneath it
  */
 @Composable
-fun ScreenTimeInfoBox(text: String, percent: Int, percentageColour: Color, modifier: Modifier = Modifier) {
+fun ScreenTimeInfoBox(
+    text: String, percent: Int, percentageColour: Color, modifier: Modifier = Modifier
+) {
     BoxWithConstraints(
         modifier = modifier
             .clip(RoundedCornerShape(48.dp))
@@ -91,24 +104,20 @@ fun ScreenTimeInfoBox(text: String, percent: Int, percentageColour: Color, modif
         ) {
             // Percent Text
             Text(
-                text = "$percent%",
-                style = MaterialTheme.typography.titleMedium.copy(
+                text = "$percent%", style = MaterialTheme.typography.titleMedium.copy(
                     fontSize = with(LocalDensity.current) { titleFontSize.toSp() },
                     fontWeight = FontWeight.SemiBold
-                ),
-                color = percentageColour
+                ), color = percentageColour
             )
 
             // Description Text
             Text(
-                text = text,
-                style = MaterialTheme.typography.bodySmall.copy(
+                text = text, style = MaterialTheme.typography.bodySmall.copy(
                     fontSize = with(LocalDensity.current) { bodyFontSize.toSp() },
                     lineHeight = with(LocalDensity.current) { (bodyFontSize + 5.dp).toSp() },
                     textAlign = TextAlign.Center,
                     fontWeight = FontWeight.SemiBold
-                ),
-                color = MaterialTheme.colorScheme.primary
+                ), color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -181,5 +190,15 @@ fun AppUsages(modifier: Modifier, content: @Composable () -> Unit) {
         ) {
             content()
         }
+    }
+}
+
+@Preview
+@Composable
+fun PrevScreenTime() {
+    EscapeThemePreview {
+        ScreenTime(
+            time = "10m", increased = true
+        )
     }
 }
