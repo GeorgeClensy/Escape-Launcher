@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,7 +38,7 @@ import com.geecee.escapelauncher.core.theme.colours.escapeRed
 fun ScreenTime(time: String, increased: Boolean, modifier: Modifier) {
     Row {
         Icon(
-            Icons.Default.KeyboardArrowUp, contentDescription = "Arrow", tint = if (increased) {
+            Icons.Rounded.KeyboardArrowUp, contentDescription = "Arrow", tint = if (increased) {
                 escapeRed
             } else {
                 escapeGreen
@@ -135,7 +135,7 @@ fun AppUsage(appName: String, increased: Boolean, time: String, modifier: Modifi
             Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                Icons.Default.KeyboardArrowUp, contentDescription = "Arrow", tint = if (increased) {
+                Icons.Rounded.KeyboardArrowUp, contentDescription = "Arrow", tint = if (increased) {
                     escapeRed
                 } else {
                     escapeGreen

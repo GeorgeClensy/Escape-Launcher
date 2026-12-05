@@ -10,24 +10,24 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
-import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.geecee.escapelauncher.core.model.InstalledApp
 import com.geecee.escapelauncher.core.model.AppAction
+import com.geecee.escapelauncher.core.model.InstalledApp
 
 /**
  * Bottom Sheet home screen
@@ -58,7 +58,7 @@ fun HomeScreenBottomSheet(
             // Header
             Row {
                 Icon(
-                    Icons.Default.Settings,
+                    Icons.Rounded.Settings,
                     contentDescription = "App Options",
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier

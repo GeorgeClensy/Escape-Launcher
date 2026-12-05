@@ -51,8 +51,12 @@ class PrivateSpaceViewModelTest {
 
         // Default mocks for initialization
         every { canToggleManagedProfileUseCase(ManagedProfileType.PrivateSpace) } returns true
-        every { observeManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace) } returns flowOf(true)
-        every { getManagedProfileAppsUseCase(ManagedProfileType.PrivateSpace) } returns flowOf(emptyList())
+        every { observeManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace) } returns flowOf(
+            true
+        )
+        every { getManagedProfileAppsUseCase(ManagedProfileType.PrivateSpace) } returns flowOf(
+            emptyList()
+        )
         every { launcherBehaviorRepository.hidePrivateSpace } returns flowOf(false)
         every { isManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace) } returns true
         every { appearanceRepository.appsAlignment } returns flowOf("Center")
@@ -134,7 +138,7 @@ class PrivateSpaceViewModelTest {
     @Test
     fun `toggleSettings changes showSettings state`() = runTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.showSettings.collect {} }
-        
+
         assertEquals(false, viewModel.showSettings.value)
         viewModel.toggleSettings()
         assertEquals(true, viewModel.showSettings.value)
@@ -143,18 +147,21 @@ class PrivateSpaceViewModelTest {
     }
 
     @Test
-    fun `togglePrivateSpaceProfile calls toggleManagedProfileUseCase and handles failure`() = runTest {
-        // Given
-        coEvery { toggleManagedProfileUseCase(ManagedProfileType.PrivateSpace) } returns ToggleManagedProfileUseCaseOutput.FailedNotDefaultLauncher
-        var onLauncherNotDefaultCalled = false
+    fun `togglePrivateSpaceProfile calls toggleManagedProfileUseCase and handles failure`() =
+        runTest {
+            // Given
+            coEvery { toggleManagedProfileUseCase(ManagedProfileType.PrivateSpace) } returns ToggleManagedProfileUseCaseOutput.FailedNotDefaultLauncher
+            var onLauncherNotDefaultCalled = false
 
-        // When
-        viewModel.togglePrivateSpaceProfile(onLauncherNotDefault = { onLauncherNotDefaultCalled = true })
-        advanceUntilIdle()
+            // When
+            viewModel.togglePrivateSpaceProfile(onLauncherNotDefault = {
+                onLauncherNotDefaultCalled = true
+            })
+            advanceUntilIdle()
 
-        // Then
-        assertEquals(true, onLauncherNotDefaultCalled)
-    }
+            // Then
+            assertEquals(true, onLauncherNotDefaultCalled)
+        }
 
     @Test
     fun `setHiddenPrivateSpace calls repository`() = runTest {

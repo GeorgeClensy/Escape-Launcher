@@ -13,8 +13,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Work
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -181,7 +181,7 @@ fun MainPagerScreen(
     val appsListTabs = listOf(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && canUseSecureFolder(context = context)) {
             TabbedScreen(
-                title = "Secure Folder", icon = Icons.Default.Lock, content = {
+                title = "Secure Folder", icon = Icons.Rounded.Lock, content = {
                     SecureFolderButton(
                         modifier = Modifier.fillMaxSize(),
                         onWallpaper = showWallpaper
@@ -195,7 +195,7 @@ fun MainPagerScreen(
             )
         ) {
             TabbedScreen(
-                title = "Private", icon = Icons.Default.Lock, content = {
+                title = "Private", icon = Icons.Rounded.Lock, content = {
                     PrivateSpace(
                         modifier = Modifier.fillMaxSize(),
                         onAppClick = { app -> handleAppClick(app) },
@@ -211,7 +211,7 @@ fun MainPagerScreen(
             )
         ) {
             TabbedScreen(
-                title = "Work", icon = Icons.Default.Work, content = {
+                title = "Work", icon = Icons.Rounded.Work, content = {
                     WorkApps(
                         modifier = Modifier.fillMaxSize(),
                         onWallpaper = showWallpaper,

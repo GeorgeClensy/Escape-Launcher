@@ -7,15 +7,15 @@ import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.domain.launcher.GetIsDefaultLauncherUseCase
 import com.geecee.escapelauncher.core.domain.launcher.SetDefaultLauncherUseCase
 import com.geecee.escapelauncher.core.domain.onboarding.GetOnboardingScreenUseCase
-import com.geecee.escapelauncher.core.domain.repository.settings.OnboardingRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.LauncherBehaviorRepository
+import com.geecee.escapelauncher.core.domain.repository.settings.OnboardingRepository
 import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.navigation.NavRouter
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

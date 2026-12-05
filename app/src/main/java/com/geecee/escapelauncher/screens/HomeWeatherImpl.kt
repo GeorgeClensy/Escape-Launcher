@@ -8,7 +8,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -50,7 +50,7 @@ fun HomeWeatherImpl(
         ) {
             GlanceWidget(
                 text = weatherViewModel.weatherText.value,
-                icon = Icons.Default.WbSunny,
+                icon = Icons.Rounded.WbSunny,
                 iconContentDescription = "Weather",
                 shadow = actualShadow,
                 homeAlignment = actualAlignment,

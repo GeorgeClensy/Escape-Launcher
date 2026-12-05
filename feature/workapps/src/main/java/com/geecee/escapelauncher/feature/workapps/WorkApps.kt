@@ -2,7 +2,6 @@ package com.geecee.escapelauncher.feature.workapps
 
 import android.widget.Toast
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.WorkOff
 import androidx.compose.material.icons.rounded.WorkOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -49,7 +48,7 @@ fun WorkApps(
         onAppClick = onAppClick,
         onAppLongClick = onAppLongClick,
         canToggleProfile = viewModel.canToggleProfile,
-        toggleIcon = Icons.Default.WorkOff,
+        toggleIcon = Icons.Rounded.WorkOff,
         toggleContentDescription = stringResource(R.string.pause_work_apps),
         onToggleClick = {
             viewModel.toggleWorkProfile(onLauncherNotDefault = {

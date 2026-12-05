@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -112,7 +112,7 @@ fun GlanceWidget(
 fun PrevGlanceWidget() {
     GlanceWidget(
         text = "6:30 AM",
-        icon = Icons.Default.Alarm,
+        icon = Icons.Rounded.Alarm,
         iconContentDescription = "Test",
         homeAlignment = Alignment.Start,
         small = false

@@ -17,7 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -47,7 +47,7 @@ import com.geecee.escapelauncher.core.ui.utils.escapeShadow
 @Composable
 fun LockedAppFolderUI(
     modifier: Modifier = Modifier,
-    icon: ImageVector = Icons.Default.Lock,
+    icon: ImageVector = Icons.Rounded.Lock,
     buttonText: String = stringResource(R.string.unlock),
     text: String,
     subhead: String = "",

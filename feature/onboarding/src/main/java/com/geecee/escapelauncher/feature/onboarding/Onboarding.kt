@@ -22,12 +22,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.onboarding.OnboardingScreen
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
 import com.geecee.escapelauncher.feature.onboarding.accessibility.AccessibilityPage
 import com.geecee.escapelauncher.feature.onboarding.analytics.AnalyticsPage
 import com.geecee.escapelauncher.feature.onboarding.favorites.FavoritesPage
-import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.feature.onboarding.finished.FinishedPage
 import com.geecee.escapelauncher.feature.onboarding.launcher.DefaultLauncherPage
 import com.geecee.escapelauncher.feature.onboarding.statistics.StatisticsPage

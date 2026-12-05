@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,7 +66,7 @@ fun AppsListTabScreen(
     TabDisplay(
         screens = listOf(
             TabbedScreen(
-                title = "All Apps", icon = Icons.Rounded.Apps, content = { padding ->
+                title = "All Apps", icon = Icons.AutoMirrored.Rounded.List, content = { padding ->
                     AppsList(
                         scrollState = scrollState, padding = padding,
                         onAppOpened = { app ->

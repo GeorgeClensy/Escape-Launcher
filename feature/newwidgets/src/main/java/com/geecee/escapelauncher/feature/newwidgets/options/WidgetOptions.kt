@@ -22,17 +22,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
-import com.geecee.escapelauncher.core.common.DefaultSettings
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.geecee.escapelauncher.core.common.DefaultSettings
+import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.SettingsButton
 import com.geecee.escapelauncher.core.ui.composables.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
-import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker
 import com.geecee.escapelauncher.feature.newwidgets.WidgetAddFlow
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
-import com.geecee.escapelauncher.core.ui.R
+import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker
 
 /**
  * Widget Setup screen

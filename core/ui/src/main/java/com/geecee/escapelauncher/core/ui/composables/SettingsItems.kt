@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -172,14 +172,14 @@ fun SettingsNavigationItem(
             } else {
                 if (diagonalArrow == true) { // Explicitly check for true
                     Icon(
-                        Icons.AutoMirrored.Default.KeyboardArrowRight,
+                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null, // Content description can be null for decorative icons
                         modifier = iconModifier.rotate(-45f),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
                 } else {
                     Icon(
-                        Icons.AutoMirrored.Default.KeyboardArrowRight,
+                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null, // Content description can be null for decorative icons
                         modifier = iconModifier,
                         tint = MaterialTheme.colorScheme.onSurface,
@@ -355,7 +355,7 @@ fun SettingsSwipeableButton(
                     contentAlignment = Alignment.CenterEnd
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = deleteIconContentDescription,
                         tint = MaterialTheme.colorScheme.onError
                     )

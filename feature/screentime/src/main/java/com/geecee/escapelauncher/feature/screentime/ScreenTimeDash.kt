@@ -24,15 +24,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.geecee.escapelauncher.core.common.formatScreenTime
+import com.geecee.escapelauncher.core.theme.colours.escapeGreen
+import com.geecee.escapelauncher.core.theme.colours.escapeRed
+import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.AppUsage
 import com.geecee.escapelauncher.core.ui.composables.AppUsages
 import com.geecee.escapelauncher.core.ui.composables.ScreenTime
 import com.geecee.escapelauncher.core.ui.composables.ScreenTimeInfoBox
 import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
-import com.geecee.escapelauncher.core.ui.R
-import com.geecee.escapelauncher.core.theme.colours.escapeGreen
-import com.geecee.escapelauncher.core.theme.colours.escapeRed
-import com.geecee.escapelauncher.core.common.formatScreenTime
 
 //todo: Probably move this function to a useCase or something idk
 /**

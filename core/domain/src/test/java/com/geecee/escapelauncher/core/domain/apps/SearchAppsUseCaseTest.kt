@@ -1,8 +1,8 @@
 package com.geecee.escapelauncher.core.domain.apps
 
 import com.geecee.escapelauncher.core.domain.search.fuzzyMatch
+import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.Assert.*
 
 class SearchAppsUseCaseTest {
 

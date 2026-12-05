@@ -22,7 +22,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -218,7 +218,7 @@ fun HomeScreen(
                     if (showScreenTimeHome) {
                         GlanceWidget(
                             text = formatScreenTime(totalUsage),
-                            icon = Icons.Default.Timer,
+                            icon = Icons.Rounded.Timer,
                             iconContentDescription = "Screen Time",
                             homeAlignment = homeAlignment,
                             small = true,

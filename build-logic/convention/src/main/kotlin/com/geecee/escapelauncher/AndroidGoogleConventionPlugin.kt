@@ -16,17 +16,31 @@ class AndroidGoogleConventionPlugin : Plugin<Project> {
             val s2 = "google" + "-services"
 
             dependencies {
-                add("${g}Implementation", "androidx.compose.ui:ui-text-$g-fonts:${libs.findVersion("googleFonts").get()}")
+                add(
+                    "${g}Implementation",
+                    "androidx.compose.ui:ui-text-$g-fonts:${libs.findVersion("googleFonts").get()}"
+                )
 
                 if (pluginManager.hasPlugin("com.android.application") || pluginManager.hasPlugin("com.android.library")) {
                     val s3 = "crash" + "lytics"
-                    add("${g}Implementation", platform("com.$g.$fb:$fb-bom:${libs.findVersion("vFb").get()}"))
+                    add(
+                        "${g}Implementation",
+                        platform("com.$g.$fb:$fb-bom:${libs.findVersion("vFb").get()}")
+                    )
                     add("${g}Implementation", "com.$g.$fb:$fb-analytics")
                     add("${g}Implementation", "com.$g.$fb:$fb-$s3")
                     add("${g}Implementation", "com.$g.$fb:$fb-perf")
                     add("${g}Implementation", "com.$g.$fb:$fb-messaging")
-                    add("${g}Implementation", "com.$g.android.gms:play-services-location:${libs.findVersion("playServicesLocation").get()}")
-                    add("${g}Implementation", "com.squareup.okhttp3:okhttp:${libs.findVersion("okhttp").get()}")
+                    add(
+                        "${g}Implementation",
+                        "com.$g.android.gms:play-services-location:${
+                            libs.findVersion("playServicesLocation").get()
+                        }"
+                    )
+                    add(
+                        "${g}Implementation",
+                        "com.squareup.okhttp3:okhttp:${libs.findVersion("okhttp").get()}"
+                    )
                 }
             }
 

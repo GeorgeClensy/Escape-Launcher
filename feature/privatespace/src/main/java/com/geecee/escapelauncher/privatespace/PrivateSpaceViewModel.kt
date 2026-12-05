@@ -36,19 +36,21 @@ class PrivateSpaceViewModel @Inject constructor(
 
     val canToggleProfile: Boolean = canToggleManagedProfileUseCase(ManagedProfileType.PrivateSpace)
 
-    val isUnlocked: StateFlow<Boolean> = observeManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace)
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = isManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace)
-        )
+    val isUnlocked: StateFlow<Boolean> =
+        observeManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = isManagedProfileUnlockedUseCase(ManagedProfileType.PrivateSpace)
+            )
 
-    val privateSpaceApps: StateFlow<List<InstalledApp>> = getManagedProfileAppsUseCase(ManagedProfileType.PrivateSpace)
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+    val privateSpaceApps: StateFlow<List<InstalledApp>> =
+        getManagedProfileAppsUseCase(ManagedProfileType.PrivateSpace)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = emptyList()
+            )
 
     private val _showSettings = MutableStateFlow(false)
     val showSettings: StateFlow<Boolean> = _showSettings.asStateFlow()
@@ -60,7 +62,8 @@ class PrivateSpaceViewModel @Inject constructor(
         viewModelScope.launch {
             when (toggleManagedProfileUseCase(ManagedProfileType.PrivateSpace)) {
                 ToggleManagedProfileUseCaseOutput.FailedNotDefaultLauncher -> onLauncherNotDefault()
-                else -> { /* Success cases are handled by the Flow observers */ }
+                else -> { /* Success cases are handled by the Flow observers */
+                }
             }
         }
     }

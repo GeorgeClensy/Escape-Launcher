@@ -46,7 +46,8 @@ class SystemActionsRepositoryImpl @Inject constructor(
     }
 
     override fun openAppDetails(app: InstalledApp, sourceBounds: Rect?) {
-        val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps ?: return
+        val launcherApps =
+            context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps ?: return
         val options = ActivityOptions.makeBasic()
         if (sourceBounds != null) {
             options.launchBounds = sourceBounds
@@ -68,7 +69,8 @@ class SystemActionsRepositoryImpl @Inject constructor(
             val intent = Intent(Intent.ACTION_MAIN).apply {
                 addCategory(Intent.CATEGORY_HOME)
             }
-            val resolveInfo = packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            val resolveInfo =
+                packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
             resolveInfo?.activityInfo?.packageName == context.packageName
         }
     }
@@ -134,7 +136,8 @@ class SystemActionsRepositoryImpl @Inject constructor(
             try {
                 val cachePath = File(context.cacheDir, "images")
                 val file = File(cachePath, "solid_color_wallpaper.png")
-                val imageUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                val imageUri =
+                    FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 
                 val fallbackIntent = Intent(Intent.ACTION_ATTACH_DATA).apply {
                     addCategory(Intent.CATEGORY_DEFAULT)
@@ -160,7 +163,8 @@ class SystemActionsRepositoryImpl @Inject constructor(
         val options = ActivityOptions.makeBasic()
 
         try {
-            val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps
+            val launcherApps =
+                context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps
             if (launcherApps != null) {
                 launcherApps.startMainActivity(
                     app.componentName,
@@ -182,10 +186,17 @@ class SystemActionsRepositoryImpl @Inject constructor(
                 if (intent != null) {
                     context.startActivity(intent)
                 } else {
-                    throw Exception("Launch intent not found for fallback launch of ${app.packageName}", e)
+                    throw Exception(
+                        "Launch intent not found for fallback launch of ${app.packageName}",
+                        e
+                    )
                 }
             } catch (fallbackException: Exception) {
-                Log.e("SystemActionsRepo", "Failed to launch app even with fallback", fallbackException)
+                Log.e(
+                    "SystemActionsRepo",
+                    "Failed to launch app even with fallback",
+                    fallbackException
+                )
                 throw fallbackException
             }
         } catch (e: Exception) {
