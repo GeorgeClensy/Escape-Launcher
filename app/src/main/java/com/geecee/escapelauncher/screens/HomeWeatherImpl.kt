@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -18,7 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.geecee.escapelauncher.core.common.DefaultSettings
+import com.geecee.escapelauncher.core.common.hasLocationPermission
 import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.GlanceWidget
@@ -42,7 +47,24 @@ fun HomeWeatherImpl(
     val actualShadow = shadow ?: defaultShadow
     val actualColor = color ?: if (actualShadow) MaterialTheme.colorScheme.primaryFixed else MaterialTheme.colorScheme.primary
 
-    if (showWeather && !weatherViewModel.isFoss) {
+    var hasLocationPermission = context.hasLocationPermission()
+
+    // This makes it refresh when permissions are allowed so you don't have to wait 30 min
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasLocationPermission = context.hasLocationPermission()
+                if (hasLocationPermission) {
+                    weatherViewModel.refreshWeatherIfNeeded()
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    if (showWeather && !weatherViewModel.isFoss && hasLocationPermission) {
         AnimatedVisibility(
             weatherViewModel.weatherText.value != "",
             enter = fadeIn(),

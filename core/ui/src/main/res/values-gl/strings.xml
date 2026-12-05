@@ -131,4 +131,5 @@
     <string name="back">Volver</string>
     <string name="launch_secure_folder">Cartafol Seguro</string>
     <string name="enable_secure_folder_on_settings">Activa o Cartafol Seguro nos axustes</string>
+    <string name="notification_permission">Permiso de notificacións</string>
 </resources>

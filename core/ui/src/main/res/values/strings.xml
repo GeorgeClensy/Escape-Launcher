@@ -44,7 +44,6 @@
     <string name="private_space">Private Space</string>
     <string name="private_space_settings">Private Space Settings</string>
     <string name="private_space_search_term">pri</string>
-    <string name="lock">Lock</string>
 
     <!-- Work Profile strings -->
     <string name="work_profile">Work Apps</string>
@@ -53,6 +52,7 @@
     <string name="work_apps_are_paused">Work apps are paused</string>
     <string name="pause_work_apps">Pause work apps</string>
     <string name="work_apps_are_paused_you_wont_recieve_notifications">Work apps are paused. You won\'t receive notifications from them.</string>
+    <string name="lock">Lock</string>
 
     <!-- Hidden Apps strings-->
     <string name="hidden_apps">Hidden Apps</string>
@@ -140,6 +140,10 @@
     <string name="lets_go">Let\'s go</string>
     <string name="you_spend_too_long_scrolling">You spend too long scrolling</string>
     <string name="escaoe_launcher_replaces_your_homescreen">Escape Launcher replaces your home screen with a more minimal one so social media apps are less tempting</string>
+    <string name="location_permission">Location Permission</string>
+    <string name="weather_requires_location">Your location is required to display the correct weather on your home screen.</string>
+    <string name="notification_permission">Notification Permission</string>
+    <string name="notifications_description">Notifications allow Escape Launcher to deliver important alerts and updates.</string>
 
     <!-- Screen time dashboard -->
     <string name="of_your_day_spent_on_your_phone">Of your day spent on your phone</string>
@@ -150,4 +154,5 @@
     <string name="back">Back</string>
     <string name="launch_secure_folder">Secure Folder</string>
     <string name="enable_secure_folder_on_settings">Enable the Secure Folder in settings</string>
+    <string name="grant_location_permission">Grant location permission</string>
 </resources>

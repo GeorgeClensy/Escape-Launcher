@@ -30,6 +30,8 @@ import com.geecee.escapelauncher.feature.onboarding.analytics.AnalyticsPage
 import com.geecee.escapelauncher.feature.onboarding.favorites.FavoritesPage
 import com.geecee.escapelauncher.feature.onboarding.finished.FinishedPage
 import com.geecee.escapelauncher.feature.onboarding.launcher.DefaultLauncherPage
+import com.geecee.escapelauncher.feature.onboarding.location.LocationPage
+import com.geecee.escapelauncher.feature.onboarding.notifications.NotificationsPage
 import com.geecee.escapelauncher.feature.onboarding.statistics.StatisticsPage
 import com.geecee.escapelauncher.feature.onboarding.welcome.WelcomePage
 import kotlinx.coroutines.launch
@@ -142,6 +144,8 @@ fun Onboarding(
                 OnboardingScreen.STATISTICS -> StatisticsPage()
                 OnboardingScreen.FAVORITES -> FavoritesPage()
                 OnboardingScreen.DEFAULT_LAUNCHER -> DefaultLauncherPage()
+                OnboardingScreen.LOCATION -> LocationPage()
+                OnboardingScreen.NOTIFICATIONS -> NotificationsPage()
                 OnboardingScreen.ANALYTICS -> AnalyticsPage()
                 OnboardingScreen.ACCESSIBILITY -> AccessibilityPage()
                 OnboardingScreen.FINISHED -> FinishedPage(

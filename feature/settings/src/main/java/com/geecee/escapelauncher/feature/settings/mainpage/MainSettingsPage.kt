@@ -1,5 +1,6 @@
 package com.geecee.escapelauncher.feature.settings.mainpage
 
+import android.Manifest
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
@@ -13,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,18 +33,24 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.geecee.escapelauncher.core.common.configureStatusBar
+import com.geecee.escapelauncher.core.common.hasLocationPermission
+import com.geecee.escapelauncher.core.common.hasNotificationPermission
+import com.geecee.escapelauncher.core.common.openAppSettings
+import com.geecee.escapelauncher.core.common.openNotificationSettings
 import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.EscapeSubhead
 import com.geecee.escapelauncher.core.ui.composables.FooterBox
 import com.geecee.escapelauncher.core.ui.composables.NotDefaultLauncher
+import com.geecee.escapelauncher.core.ui.composables.NotificationPermission
 import com.geecee.escapelauncher.core.ui.composables.SettingsNavigationItem
 import com.geecee.escapelauncher.core.ui.composables.SettingsSingleChoiceSegmentedButtons
 import com.geecee.escapelauncher.core.ui.composables.SettingsSmallSpacer
@@ -71,17 +79,49 @@ fun MainSettingsPage(
     val installedApps by mainSettingsPageViewModel.installedApps.collectAsState()
     val uiState by mainSettingsPageViewModel.uiState.collectAsState()
     var showWeatherAppPicker by remember { mutableStateOf(false) }
+    var isLocationGranted by remember { mutableStateOf(context.hasLocationPermission()) }
+    var isNotificationPermissionGranted by remember { mutableStateOf(context.hasNotificationPermission()) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mainSettingsPageViewModel.updateLauncherStatus()
+                isLocationGranted = context.hasLocationPermission()
+                isNotificationPermissionGranted = context.hasNotificationPermission()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    val locationLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        val granted = result.values.any { it }
+        isLocationGranted = granted
+        if (!granted && activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(
+                activity, Manifest.permission.ACCESS_COARSE_LOCATION
+            ) && !ActivityCompat.shouldShowRequestPermissionRationale(
+                activity, Manifest.permission.ACCESS_FINE_LOCATION
+            )
+        ) {
+            context.openAppSettings()
+        }
+    }
+
+    val notificationLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && activity != null &&
+            !ActivityCompat.shouldShowRequestPermissionRationale(
+                activity,
+                Manifest.permission.POST_NOTIFICATIONS
+            )
+        ) {
+            context.openNotificationSettings()
         }
     }
 
@@ -117,6 +157,20 @@ fun MainSettingsPage(
                     NotDefaultLauncher {
                         val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
                         roleLauncher.launch(intent)
+                    }
+                }
+            }
+
+            item(key = "notification_permissions") {
+                if (!mainSettingsPageViewModel.appConfiguration.isFoss && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    AnimatedVisibility(
+                        !isNotificationPermissionGranted && isDefaultLauncher,
+                        enter = fadeIn(),
+                        exit = fadeOut()
+                    ) {
+                        NotificationPermission {
+                            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
                     }
                 }
             }
@@ -222,31 +276,51 @@ fun MainSettingsPage(
             }
 
             if (!mainSettingsPageViewModel.appConfiguration.isFoss) {
-                item(key = "show_weather") {
-                    SettingsSwitch(
-                        label = stringResource(id = R.string.show_weather),
-                        checked = uiState.showWeather,
-                        isTopOfGroup = true,
-                        onCheckedChange = {
-                            mainSettingsPageViewModel.setShowWeather(it)
-                        })
+                item(key = "weather") {
+                    AnimatedVisibility(
+                        isLocationGranted, enter = fadeIn(), exit = fadeOut()
+                    ) {
+                        Column {
+                            SettingsSwitch(
+                                label = stringResource(id = R.string.show_weather),
+                                checked = uiState.showWeather,
+                                isTopOfGroup = true,
+                                onCheckedChange = {
+                                    mainSettingsPageViewModel.setShowWeather(it)
+                                })
+
+                            SettingsSwitch(
+                                label = stringResource(id = R.string.use_farenhight),
+                                checked = uiState.useFahrenheit,
+                                onCheckedChange = {
+                                    mainSettingsPageViewModel.setUseFahrenheit(it)
+                                })
+
+                            SettingsNavigationItem(
+                                label = stringResource(id = R.string.choose_weather_app),
+                                false,
+                                isBottomOfGroup = true,
+                                onClick = { showWeatherAppPicker = true })
+                        }
+                    }
                 }
 
-                item(key = "use_fahrenheit") {
-                    SettingsSwitch(
-                        label = stringResource(id = R.string.use_farenhight),
-                        checked = uiState.useFahrenheit,
-                        onCheckedChange = {
-                            mainSettingsPageViewModel.setUseFahrenheit(it)
-                        })
-                }
-
-                item(key = "choose_weather_app") {
-                    SettingsNavigationItem(
-                        label = stringResource(id = R.string.choose_weather_app),
-                        false,
-                        isBottomOfGroup = true,
-                        onClick = { showWeatherAppPicker = true })
+                item(key = "grant_location_permission") {
+                    if (!isLocationGranted) {
+                        SettingsNavigationItem(
+                            label = stringResource(R.string.grant_location_permission),
+                            diagonalArrow = true,
+                            isTopOfGroup = true,
+                            isBottomOfGroup = true,
+                            onClick = {
+                                locationLauncher.launch(
+                                    arrayOf(
+                                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                                        Manifest.permission.ACCESS_FINE_LOCATION
+                                    )
+                                )
+                            })
+                    }
                 }
 
                 item(key = "weather_group_spacer") {
