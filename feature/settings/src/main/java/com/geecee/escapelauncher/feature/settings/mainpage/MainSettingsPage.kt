@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.feature.settings.mainpage
 
-import android.Manifest
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
@@ -33,17 +32,12 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.geecee.escapelauncher.core.common.configureStatusBar
-import com.geecee.escapelauncher.core.common.hasLocationPermission
-import com.geecee.escapelauncher.core.common.hasNotificationPermission
-import com.geecee.escapelauncher.core.common.openAppSettings
-import com.geecee.escapelauncher.core.common.openNotificationSettings
 import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
@@ -56,6 +50,8 @@ import com.geecee.escapelauncher.core.ui.composables.SettingsSingleChoiceSegment
 import com.geecee.escapelauncher.core.ui.composables.SettingsSmallSpacer
 import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
 import com.geecee.escapelauncher.core.ui.composables.SettingsSwitch
+import com.geecee.escapelauncher.core.ui.utils.rememberLocationPermissionController
+import com.geecee.escapelauncher.core.ui.utils.rememberNotificationPermissionController
 import com.geecee.escapelauncher.feature.settings.weather.WeatherAppPicker
 
 /**
@@ -79,49 +75,21 @@ fun MainSettingsPage(
     val installedApps by mainSettingsPageViewModel.installedApps.collectAsState()
     val uiState by mainSettingsPageViewModel.uiState.collectAsState()
     var showWeatherAppPicker by remember { mutableStateOf(false) }
-    var isLocationGranted by remember { mutableStateOf(context.hasLocationPermission()) }
-    var isNotificationPermissionGranted by remember { mutableStateOf(context.hasNotificationPermission()) }
+    val locationPermissionController = rememberLocationPermissionController()
+    val notificationPermissionController = rememberNotificationPermissionController()
+    val isLocationGranted = locationPermissionController.isGranted
+    val isNotificationPermissionGranted = notificationPermissionController.isGranted
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mainSettingsPageViewModel.updateLauncherStatus()
-                isLocationGranted = context.hasLocationPermission()
-                isNotificationPermissionGranted = context.hasNotificationPermission()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-        }
-    }
-
-    val locationLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions()
-    ) { result ->
-        val granted = result.values.any { it }
-        isLocationGranted = granted
-        if (!granted && activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(
-                activity, Manifest.permission.ACCESS_COARSE_LOCATION
-            ) && !ActivityCompat.shouldShowRequestPermissionRationale(
-                activity, Manifest.permission.ACCESS_FINE_LOCATION
-            )
-        ) {
-            context.openAppSettings()
-        }
-    }
-
-    val notificationLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && activity != null &&
-            !ActivityCompat.shouldShowRequestPermissionRationale(
-                activity,
-                Manifest.permission.POST_NOTIFICATIONS
-            )
-        ) {
-            context.openNotificationSettings()
         }
     }
 
@@ -169,7 +137,7 @@ fun MainSettingsPage(
                         exit = fadeOut()
                     ) {
                         NotificationPermission {
-                            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            notificationPermissionController.requestOrOpenSettings()
                         }
                     }
                 }
@@ -313,12 +281,7 @@ fun MainSettingsPage(
                             isTopOfGroup = true,
                             isBottomOfGroup = true,
                             onClick = {
-                                locationLauncher.launch(
-                                    arrayOf(
-                                        Manifest.permission.ACCESS_COARSE_LOCATION,
-                                        Manifest.permission.ACCESS_FINE_LOCATION
-                                    )
-                                )
+                                locationPermissionController.requestOrOpenSettings()
                             })
                     }
                 }
