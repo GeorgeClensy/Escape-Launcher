@@ -34,25 +34,6 @@ import com.geecee.escapelauncher.core.ui.composables.ScreenTime
 import com.geecee.escapelauncher.core.ui.composables.ScreenTimeInfoBox
 import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
 
-//todo: Probably move this function to a useCase or something idk
-/**
- * This function works out if the screen time is over the recommended and if it is finds out how many per cent over it is
- */
-fun calculateOveragePercentage(screenTime: Long): Int {
-    val recommendedTime: Double = 0.5 * 60 * 60 * 1000 // 1 hour in milliseconds
-
-    // If screen time is less than or equal to the recommended time, return 0%
-    if (screenTime <= recommendedTime) {
-        return 0
-    }
-
-    // Calculate the overage percentage
-    val overage = screenTime - recommendedTime
-    val percentage = (overage.toFloat() / recommendedTime) * 100
-
-    return percentage.toInt()
-}
-
 /**
  * Parent UI for ScreenTimeDashboard
  */
@@ -100,7 +81,7 @@ fun ScreenTimeDashboard(
                     .aspectRatio(1f)
             )
 
-            val percentHigherThanRec = calculateOveragePercentage(todayUsage)
+            val percentHigherThanRec = screenTimeViewModel.calculateOveragePercentageUseCase(todayUsage)
             ScreenTimeInfoBox(
                 text = stringResource(R.string.higher_we_rec),
                 percent = percentHigherThanRec,

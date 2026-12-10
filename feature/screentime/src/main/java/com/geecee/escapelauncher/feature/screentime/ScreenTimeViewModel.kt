@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
+import com.geecee.escapelauncher.core.domain.screentime.CalculateOveragePercentageUseCase
 import com.geecee.escapelauncher.core.domain.screentime.GetAppUsageUiListUseCase
 import com.geecee.escapelauncher.core.model.AppUsageUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -32,7 +33,8 @@ import javax.inject.Inject
 class ScreenTimeViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val screenTimeRepository: ScreenTimeRepository,
-    private val getAppUsageUiListUseCase: GetAppUsageUiListUseCase
+    private val getAppUsageUiListUseCase: GetAppUsageUiListUseCase,
+    val calculateOveragePercentageUseCase: CalculateOveragePercentageUseCase
 ) : ViewModel() {
 
     private fun getDatesPair(): Pair<String, String> {
