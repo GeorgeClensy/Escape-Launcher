@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
+import com.geecee.escapelauncher.core.domain.screentime.CalculateOveragePercentageUseCase
 import com.geecee.escapelauncher.core.domain.screentime.GetAppUsageUiListUseCase
 import io.mockk.every
 import io.mockk.mockk
@@ -32,6 +33,7 @@ class ScreenTimeViewModelTest {
     private val context: Context = mockk(relaxed = true)
     private val screenTimeRepository: ScreenTimeRepository = mockk(relaxed = true)
     private val getAppUsageUiListUseCase: GetAppUsageUiListUseCase = mockk(relaxed = true)
+    private val calculateOveragePercentageUseCase: CalculateOveragePercentageUseCase = mockk(relaxed = true)
 
     private lateinit var viewModel: ScreenTimeViewModel
 
@@ -63,7 +65,7 @@ class ScreenTimeViewModelTest {
             )
         } returns null
 
-        viewModel = ScreenTimeViewModel(context, screenTimeRepository, getAppUsageUiListUseCase)
+        viewModel = ScreenTimeViewModel(context, screenTimeRepository, getAppUsageUiListUseCase, calculateOveragePercentageUseCase)
 
         var usage: Long? = null
         val job = launch(UnconfinedTestDispatcher()) {
