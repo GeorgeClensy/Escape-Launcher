@@ -1,7 +1,12 @@
 package com.geecee.escapelauncher.feature.appslist
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import androidx.compose.ui.Alignment
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.common.formatScreenTime
@@ -14,26 +19,25 @@ import com.geecee.escapelauncher.core.domain.securefolder.CanUseSamsungSecureFol
 import com.geecee.escapelauncher.core.domain.securefolder.LaunchSecureFolderUseCase
 import com.geecee.escapelauncher.core.model.InstalledApp
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import jakarta.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 
 data class AppListItem(
     val app: InstalledApp,
@@ -48,6 +52,7 @@ class AppsListViewModel @Inject constructor(
     screenTimeSettingsRepository: ScreenTimeSettingsRepository,
     searchAppsUseCase: SearchAppsUseCase,
     screenTimeRepository: ScreenTimeRepository,
+    @ApplicationContext private val context: Context,
     private val canUseSamsungSecureFolderUseCase: CanUseSamsungSecureFolderUseCase,
     val launchSecureFolderUseCase: LaunchSecureFolderUseCase
 ) : ViewModel() {
@@ -92,22 +97,28 @@ class AppsListViewModel @Inject constructor(
             initialValue = emptyList()
         )
 
-    private val todayFlow: Flow<String> = flow {
-        while (true) {
-            val now = Date()
-            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(now)
-            emit(today)
+    private fun getToday(): String =
+        SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
 
-            val calendar = Calendar.getInstance().apply {
-                time = now
-                add(Calendar.DAY_OF_YEAR, 1)
-                set(Calendar.HOUR_OF_DAY, 0)
-                set(Calendar.MINUTE, 0)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
+    private val todayFlow: Flow<String> = callbackFlow {
+        trySend(getToday())
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                trySend(getToday())
             }
-            val delayMs = calendar.timeInMillis - System.currentTimeMillis()
-            delay((delayMs + 1000).milliseconds)
+        }
+
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_TIME_TICK)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+
+        awaitClose {
+            context.unregisterReceiver(receiver)
         }
     }.distinctUntilChanged()
 

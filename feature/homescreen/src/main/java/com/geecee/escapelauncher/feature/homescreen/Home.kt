@@ -27,9 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -50,12 +48,6 @@ import com.geecee.escapelauncher.core.ui.composables.FirstTimeHelp
 import com.geecee.escapelauncher.core.ui.composables.GlanceWidget
 import com.geecee.escapelauncher.core.ui.composables.HomeScreenItem
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
-import kotlinx.coroutines.delay
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun HomeScreen(
@@ -171,24 +163,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     if (showDate) {
-                        val dateFormat =
-                            remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
-                        var dateText by remember { mutableStateOf(dateFormat.format(Date())) }
-
-                        LaunchedEffect(Unit) {
-                            while (true) {
-                                val calendar = Calendar.getInstance()
-                                val now = calendar.timeInMillis
-                                calendar.add(Calendar.DAY_OF_YEAR, 1)
-                                calendar.set(Calendar.HOUR_OF_DAY, 0)
-                                calendar.set(Calendar.MINUTE, 0)
-                                calendar.set(Calendar.SECOND, 0)
-                                calendar.set(Calendar.MILLISECOND, 0)
-                                val delayMillis = calendar.timeInMillis - now
-                                delay(delayMillis.milliseconds)
-                                dateText = dateFormat.format(Date())
-                            }
-                        }
+                        val dateText by homeViewModel.dateText.collectAsState()
 
                         GlanceWidget(
                             text = dateText,

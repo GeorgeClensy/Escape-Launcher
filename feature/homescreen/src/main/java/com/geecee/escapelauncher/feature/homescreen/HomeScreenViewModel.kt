@@ -119,6 +119,19 @@ class HomeScreenViewModel @Inject constructor(
         }
     }
 
+    // Date
+    private fun currentDateText(): String =
+        SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date())
+
+    val dateText: StateFlow<String> = timeTicksFlow()
+        .map { currentDateText() }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = currentDateText()
+        )
+
     // Favorite Apps
     val favoriteApps: StateFlow<List<InstalledApp>> = getFavoriteAppsUseCase()
         .stateIn(
