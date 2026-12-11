@@ -55,9 +55,8 @@ fun ScreenTimeDashboard(
         Spacer(Modifier.height(120.dp))
 
         ScreenTime(
-            formatScreenTime(todayUsage),
-            todayUsage > yesterdayUsage,
-            Modifier
+            time = formatScreenTime(todayUsage),
+            increased = todayUsage > yesterdayUsage
         )
 
         Spacer(Modifier.height(15.dp))
@@ -98,12 +97,11 @@ fun ScreenTimeDashboard(
             if (appUsageUiList.isNotEmpty()) {
                 appUsageUiList.forEach { appUsageUi ->
                     AppUsage(
-                        appUsageUi.appName,
-                        appUsageUi.usageIncreased,
-                        if (appUsageUi.totalTime > 60000) formatScreenTime(
+                        appName = appUsageUi.appName,
+                        increased = appUsageUi.usageIncreased,
+                        time = if (appUsageUi.totalTime > 60000) formatScreenTime(
                             appUsageUi.totalTime
-                        ) else "<1m",
-                        Modifier
+                        ) else "<1m"
                     )
                 }
             } else {

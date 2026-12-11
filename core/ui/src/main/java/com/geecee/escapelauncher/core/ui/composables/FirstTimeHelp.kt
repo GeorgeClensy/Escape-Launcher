@@ -24,9 +24,13 @@ import androidx.compose.ui.unit.dp
  * Block with tips for first time users
  */
 @Composable
-fun FirstTimeHelp(swipeForAllAppsText: String, holdForSettingsText: String) {
+fun FirstTimeHelp(
+    modifier: Modifier = Modifier,
+    swipeForAllAppsText: String,
+    holdForSettingsText: String
+) {
     Box(
-        Modifier.clip(
+        modifier = modifier.clip(
             MaterialTheme.shapes.extraLarge
         )
     ) {

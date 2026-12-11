@@ -50,12 +50,12 @@ import kotlin.time.Duration.Companion.milliseconds
  */
 @Composable
 fun AnimatedPillSearchBar(
+    modifier: Modifier = Modifier,
     searchText: String,
     isExpanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     onSearchTextChanged: (String) -> Unit,
     onSearchDone: (String, SoftwareKeyboardController?) -> Unit,
-    modifier: Modifier = Modifier,
     autoFocus: Boolean = false
 ) {
     val scope = rememberCoroutineScope()

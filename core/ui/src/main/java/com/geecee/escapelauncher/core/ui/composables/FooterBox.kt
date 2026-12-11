@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun FooterBox(
+    modifier: Modifier = Modifier,
     text: String,
     secondText: String,
     icon: Painter,
@@ -36,7 +37,7 @@ fun FooterBox(
     onBackgroundClick: () -> Unit = {}
 ) {
     Card(
-        modifier = Modifier
+        modifier = modifier
             .padding(vertical = 1.dp)
             .fillMaxWidth()
             .clickable(onClick = {

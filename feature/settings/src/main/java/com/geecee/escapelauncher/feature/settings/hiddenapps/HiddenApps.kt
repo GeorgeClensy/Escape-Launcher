@@ -72,7 +72,7 @@ fun HiddenApps(
                 .padding(horizontal = 20.dp)
         ) {
             item {
-                EscapeHeader(goBack, stringResource(R.string.hidden_apps))
+                EscapeHeader(goBack = goBack, title = stringResource(R.string.hidden_apps))
             }
 
             item {
@@ -97,7 +97,7 @@ fun HiddenApps(
             }
 
             item {
-                EscapeSubhead(stringResource(R.string.swipe_to_show_app))
+                EscapeSubhead(title = stringResource(R.string.swipe_to_show_app))
             }
 
             items(

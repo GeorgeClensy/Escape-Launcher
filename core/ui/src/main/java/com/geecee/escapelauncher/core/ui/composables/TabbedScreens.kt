@@ -95,9 +95,9 @@ data class TabbedScreen(
 
 @Composable
 fun Tab(
+    modifier: Modifier = Modifier,
     text: String,
     icon: ImageVector,
-    modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     selected: Boolean = true,
     showIcon: Boolean = true,
@@ -218,9 +218,9 @@ fun Tab(
 
 @Composable
 fun TabBar(
+    modifier: Modifier = Modifier,
     screens: List<TabbedScreen>,
     selectedTabIndex: MutableIntState,
-    modifier: Modifier = Modifier,
     reverse: Boolean = false,
 
     // Search stuff
@@ -491,7 +491,7 @@ fun PrevTab() {
 fun PrevTabBar() {
     EscapeThemePreview {
         TabBar(
-            listOf(
+            screens = listOf(
                 TabbedScreen(
                     title = "All Apps", icon = Icons.AutoMirrored.Filled.List
                 ),

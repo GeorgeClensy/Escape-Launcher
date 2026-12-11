@@ -116,7 +116,7 @@ fun MainSettingsPage(
         ) {
             item(key = "header") {
                 EscapeHeader(
-                    goBack, stringResource(R.string.settings)
+                    goBack = goBack, title = stringResource(R.string.settings)
                 )
             }
 
@@ -144,12 +144,12 @@ fun MainSettingsPage(
             }
 
             //General
-            item(key = "general_subhead") { EscapeSubhead(stringResource(id = R.string.general)) }
+            item(key = "general_subhead") { EscapeSubhead(title = stringResource(id = R.string.general)) }
 
             item(key = "theme") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.theme),
-                    false,
+                    diagonalArrow = false,
                     isTopOfGroup = true,
                     onClick = { onNavigate(AppNavKey.Settings.Theme) })
             }
@@ -157,7 +157,7 @@ fun MainSettingsPage(
             item(key = "font") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.choose_font),
-                    false,
+                    diagonalArrow = false,
                     onClick = { onNavigate(AppNavKey.Settings.ChooseFont) })
             }
 
@@ -183,7 +183,7 @@ fun MainSettingsPage(
             }
 
             // Home options
-            item(key = "home_options_subhead") { EscapeSubhead(stringResource(R.string.home)) }
+            item(key = "home_options_subhead") { EscapeSubhead(title = stringResource(R.string.home)) }
 
             item(key = "show_clock") {
                 SettingsSwitch(
@@ -266,7 +266,7 @@ fun MainSettingsPage(
 
                             SettingsNavigationItem(
                                 label = stringResource(id = R.string.choose_weather_app),
-                                false,
+                                diagonalArrow = false,
                                 isBottomOfGroup = true,
                                 onClick = { showWeatherAppPicker = true })
                         }
@@ -294,7 +294,7 @@ fun MainSettingsPage(
             item(key = "widget") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.widget),
-                    false,
+                    diagonalArrow = false,
                     isTopOfGroup = true,
                     isBottomOfGroup = true,
                     onClick = { onNavigate(AppNavKey.Settings.Widget) })
@@ -334,7 +334,7 @@ fun MainSettingsPage(
 
 
             //Alignment Options
-            item(key = "alignment_subhead") { EscapeSubhead(stringResource(R.string.alignments)) }
+            item(key = "alignment_subhead") { EscapeSubhead(title = stringResource(R.string.alignments)) }
 
             item(key = "home_alignment") {
                 val homeHorizontalOptions = listOf(
@@ -396,7 +396,7 @@ fun MainSettingsPage(
             }
 
             // Search settings
-            item(key = "search_subhead") { EscapeSubhead(stringResource(R.string.search)) }
+            item(key = "search_subhead") { EscapeSubhead(title = stringResource(R.string.search)) }
 
             item(key = "show_search_box") {
                 SettingsSwitch(
@@ -429,7 +429,7 @@ fun MainSettingsPage(
             }
 
             //Screen time
-            item(key = "screen_time_subhead") { EscapeSubhead(stringResource(R.string.screen_time)) }
+            item(key = "screen_time_subhead") { EscapeSubhead(title = stringResource(R.string.screen_time)) }
 
             item(key = "screen_time_app") {
                 SettingsSwitch(
@@ -454,13 +454,13 @@ fun MainSettingsPage(
             //Apps
             item(key = "apps_subhead") {
                 EscapeSubhead(
-                    stringResource(R.string.apps)
+                    title = stringResource(R.string.apps)
                 )
             }
 
             item(key = "manage_fav_apps") {
                 SettingsNavigationItem(
-                    stringResource(R.string.manage_favourite_apps),
+                    label = stringResource(R.string.manage_favourite_apps),
                     diagonalArrow = false,
                     isTopOfGroup = true,
                     onClick = {
@@ -471,25 +471,25 @@ fun MainSettingsPage(
             item(key = "manage_hidden_apps") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.manage_hidden_apps),
-                    false,
+                    diagonalArrow = false,
                     onClick = { onNavigate(AppNavKey.Settings.HiddenApps) })
             }
 
             item(key = "manage_open_challenges") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.manage_open_challenges),
-                    false,
+                    diagonalArrow = false,
                     isBottomOfGroup = true,
                     onClick = { onNavigate(AppNavKey.Settings.OpenChallenges) })
             }
 
             //Other
-            item(key = "other_subhead") { EscapeSubhead(stringResource(id = R.string.other)) }
+            item(key = "other_subhead") { EscapeSubhead(title = stringResource(id = R.string.other)) }
 
             item(key = "make_default_launcher") {
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.make_default_launcher),
-                    true,
+                    diagonalArrow = true,
                     isTopOfGroup = true,
                     onClick = {
                         val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
@@ -520,7 +520,7 @@ fun MainSettingsPage(
                 item(key = "privacy_policy") {
                     SettingsNavigationItem(
                         label = stringResource(id = R.string.read_privacy_policy),
-                        false,
+                        diagonalArrow = false,
                         isBottomOfGroup = true,
                         onClick = { onNavigate(AppNavKey.Settings.PrivacyPolicy) })
                 }
@@ -530,7 +530,7 @@ fun MainSettingsPage(
 
             item(key = "footer") {
                 FooterBox(
-                    mainSettingsPageViewModel.appConfiguration.appName + " " + mainSettingsPageViewModel.appConfiguration.appVersion,
+                    text = mainSettingsPageViewModel.appConfiguration.appName + " " + mainSettingsPageViewModel.appConfiguration.appVersion,
                     secondText = mainSettingsPageViewModel.appConfiguration.appFlavour,
                     onSponsorClick = {
                         val url = "https://github.com/sponsors/GeorgeClensy"

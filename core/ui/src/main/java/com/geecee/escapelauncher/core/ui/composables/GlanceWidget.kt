@@ -38,6 +38,7 @@ import com.geecee.escapelauncher.core.ui.utils.wallpaperItemShadow
  */
 @Composable
 fun GlanceWidget(
+    modifier: Modifier = Modifier,
     text: String,
     icon: ImageVector?,
     iconContentDescription: String,
@@ -48,7 +49,7 @@ fun GlanceWidget(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = Modifier.clickable {
+        modifier = modifier.clickable {
             onClick()
         },
     ) {

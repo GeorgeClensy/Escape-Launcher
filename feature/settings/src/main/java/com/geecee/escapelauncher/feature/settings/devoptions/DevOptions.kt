@@ -48,12 +48,12 @@ fun DevOptions(
                 .fillMaxSize()
                 .padding(horizontal = 20.dp)
         ) {
-            item(key = "header") { EscapeHeader(goBack, "Developer Options") }
+            item(key = "header") { EscapeHeader(goBack = goBack, title = "Developer Options") }
 
             item(key = "first_time") {
                 SettingsSwitch(
-                    "First time",
-                    firstTimeHelp && firstTime,
+                    label = "First time",
+                    checked = firstTimeHelp && firstTime,
                     onCheckedChange = {
                         viewModel.setFirstTimeHelp(it)
                         viewModel.setFirstTime(it)

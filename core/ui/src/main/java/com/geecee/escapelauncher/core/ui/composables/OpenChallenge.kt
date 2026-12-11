@@ -40,7 +40,10 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun OpenChallenge(
-    enabled: Boolean, openApp: () -> Unit, goBack: () -> Unit
+    modifier: Modifier = Modifier,
+    enabled: Boolean,
+    openApp: () -> Unit,
+    goBack: () -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
 
@@ -84,7 +87,7 @@ fun OpenChallenge(
     val currentText = if (stepIndex < steps.size) steps[stepIndex] else ""
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(
                 brush = Brush.linearGradient(

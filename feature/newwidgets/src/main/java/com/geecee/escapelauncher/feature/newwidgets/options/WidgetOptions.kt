@@ -93,7 +93,7 @@ fun WidgetOptions(
                 .fillMaxSize()
                 .padding(horizontal = 20.dp)
         ) {
-            item(key = "header") { EscapeHeader(onBackClick, stringResource(R.string.widget)) }
+            item(key = "header") { EscapeHeader(goBack = onBackClick, title = stringResource(R.string.widget)) }
 
             item(key = "remove_widget") {
                 SettingsButton(

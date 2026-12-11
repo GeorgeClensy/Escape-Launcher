@@ -56,6 +56,7 @@ import com.geecee.escapelauncher.core.ui.R
  */
 @Composable
 fun SettingsSwitch(
+    modifier: Modifier = Modifier,
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
@@ -72,7 +73,7 @@ fun SettingsSwitch(
     val bottomEndRadius = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .padding(vertical = 1.dp)
             .clickable {
                 onCheckedChange(!checked)
@@ -119,6 +120,7 @@ fun SettingsSwitch(
  */
 @Composable
 fun SettingsNavigationItem(
+    modifier: Modifier = Modifier,
     label: String,
     diagonalArrow: Boolean?,
     replaceIconWhichCheck: Boolean = false,
@@ -136,7 +138,7 @@ fun SettingsNavigationItem(
     val bottomEndRadius = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .padding(vertical = 1.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(
@@ -304,6 +306,7 @@ fun SettingsButton(
  */
 @Composable
 fun SettingsSwipeableButton(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
     onDeleteClick: () -> Unit,
@@ -332,7 +335,7 @@ fun SettingsSwipeableButton(
 
     SwipeToDismissBox(
         state = dismissState,
-        modifier = Modifier.padding(vertical = 1.dp),
+        modifier = modifier.padding(vertical = 1.dp),
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true,
         backgroundContent = {
@@ -402,16 +405,16 @@ fun SettingsSwipeableButton(
  * Spacer 30.dp height
  */
 @Composable
-fun SettingsSpacer() {
-    Spacer(modifier = Modifier.height(30.dp))
+fun SettingsSpacer(modifier: Modifier = Modifier) {
+    Spacer(modifier = modifier.height(30.dp))
 }
 
 /**
  * Spacer 10.dp height
  */
 @Composable
-fun SettingsSmallSpacer() {
-    Spacer(modifier = Modifier.height(10.dp))
+fun SettingsSmallSpacer(modifier: Modifier = Modifier) {
+    Spacer(modifier = modifier.height(10.dp))
 }
 
 @Composable

@@ -130,11 +130,11 @@ fun ThemeOptions(
         ) {
 
             item(key = "header") {
-                EscapeHeader(goBack, stringResource(R.string.theme))
+                EscapeHeader(goBack = goBack, title = stringResource(R.string.theme))
             }
 
             item(key = "background_header") {
-                EscapeSubhead(stringResource(R.string.background))
+                EscapeSubhead(title = stringResource(R.string.background))
             }
 
             item(key = "background_segmented_button") {
@@ -196,7 +196,7 @@ fun ThemeOptions(
             }
 
             item(key = "colours_header") {
-                EscapeSubhead(stringResource(R.string.colours))
+                EscapeSubhead(title = stringResource(R.string.colours))
             }
 
             item(key = "nightmode_segmented_button") {

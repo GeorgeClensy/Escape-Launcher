@@ -46,10 +46,11 @@ fun HomeScreenBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
+        modifier = modifier,
         sheetState = sheetState ?: rememberBottomSheetState(initialValue = SheetValue.Hidden)
     ) {
         Column(
-            modifier
+            Modifier
                 .heightIn(max = screenHeight * 0.8f)
                 .fillMaxWidth()
                 .padding(25.dp, 25.dp, 25.dp, 0.dp)
@@ -78,14 +79,14 @@ fun HomeScreenBottomSheet(
             Column(Modifier.padding(start = 47.dp, bottom = 50.dp)) {
                 if (shortcutActions.isNotEmpty()) {
                     shortcutActions.filter { it.isVisible(app) }.forEach { action ->
-                        AppActionItem(action, app)
+                        AppActionItem(action = action, app = app)
                     }
 
                     HorizontalDivider(Modifier.padding(vertical = 15.dp))
                 }
 
                 actions.filter { it.isVisible(app) }.forEach { action ->
-                    AppActionItem(action, app)
+                    AppActionItem(action = action, app = app)
                 }
             }
         }
@@ -93,11 +94,15 @@ fun HomeScreenBottomSheet(
 }
 
 @Composable
-private fun AppActionItem(action: AppAction, app: InstalledApp) {
+private fun AppActionItem(
+    modifier: Modifier = Modifier,
+    action: AppAction,
+    app: InstalledApp
+) {
     val label = action.label ?: action.labelRes?.let { stringResource(it) } ?: ""
     Text(
         text = label,
-        modifier = Modifier
+        modifier = modifier
             .padding(vertical = 10.dp)
             .clickable(onClick = { action.onClick(app) }),
         color = MaterialTheme.colorScheme.onSurface,

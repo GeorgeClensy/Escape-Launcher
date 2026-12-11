@@ -27,11 +27,12 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun PrivacyPolicyDialog(
+    modifier: Modifier = Modifier,
     text: String,
     onDismiss: () -> Unit,
 ) {
     val scrollState = rememberScrollState()
-    Column {
+    Column(modifier = modifier) {
         Card(
             modifier = Modifier.fillMaxSize()
         ) {

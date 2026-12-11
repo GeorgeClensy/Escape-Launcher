@@ -42,6 +42,7 @@ private object ClockDefaults {
 
 @Composable
 fun Clock(
+    modifier: Modifier = Modifier,
     hour: Int,
     minute: Int,
     bigClock: Boolean,
@@ -52,6 +53,7 @@ fun Clock(
 ) {
     if (bigClock) {
         BigClock(
+            modifier = modifier,
             hour = hour,
             minute = minute,
             color = color,
@@ -67,7 +69,7 @@ fun Clock(
     } else {
         Text(
             text = SMALL_TIME_FORMAT.format(hour, minute),
-            modifier = Modifier
+            modifier = modifier
                 .clickable { onClockClick() }
                 .offset(
                     x = ClockDefaults.SmallClockOffsetX,
@@ -142,6 +144,7 @@ private fun rememberDigitTypeface(fontFamily: FontFamily?, fontWeight: FontWeigh
 
 @Composable
 private fun BigClock(
+    modifier: Modifier = Modifier,
     hour: Int,
     minute: Int,
     color: Color,
@@ -170,17 +173,34 @@ private fun BigClock(
 
     Column(
         horizontalAlignment = homeAlignment,
-        modifier = Modifier.clickable { onClockClick() }
+        modifier = modifier.clickable { onClockClick() }
     ) {
-        TightDigitRow(hourDigits, typeface, fontSizePx, metrics, leadTrim, color, shadow)
+        TightDigitRow(
+            digits = hourDigits,
+            typeface = typeface,
+            fontSizePx = fontSizePx,
+            metrics = metrics,
+            leadTrim = leadTrim,
+            color = color,
+            shadow = shadow
+        )
         Spacer(Modifier.height(7.dp))
-        TightDigitRow(minuteDigits, typeface, fontSizePx, metrics, leadTrim, color, shadow)
+        TightDigitRow(
+            digits = minuteDigits,
+            typeface = typeface,
+            fontSizePx = fontSizePx,
+            metrics = metrics,
+            leadTrim = leadTrim,
+            color = color,
+            shadow = shadow
+        )
         Spacer(Modifier.height(8.dp))
     }
 }
 
 @Composable
 private fun TightDigitRow(
+    modifier: Modifier = Modifier,
     digits: List<Int>,
     typeface: Typeface,
     fontSizePx: Float,
@@ -215,7 +235,7 @@ private fun TightDigitRow(
         }
     }
 
-    Canvas(modifier = Modifier.size(widthDp, heightDp)) {
+    Canvas(modifier = modifier.size(widthDp, heightDp)) {
         drawIntoCanvas { canvas ->
             digits.forEachIndexed { index, digit ->
                 // Shift each digit by index * spacingPx to accumulate space only between slots

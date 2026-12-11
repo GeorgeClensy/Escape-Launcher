@@ -34,6 +34,7 @@ import com.geecee.escapelauncher.core.ui.utils.bouncyClickable
  */
 @Composable
 fun EscapeHeader(
+    modifier: Modifier = Modifier,
     goBack: () -> Unit,
     title: String,
     hideBack: Boolean = false,
@@ -41,7 +42,7 @@ fun EscapeHeader(
     padding: Boolean = true
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clickable(onClick = { goBack() })
             .padding(
                 0.dp, if (padding) {
@@ -77,9 +78,12 @@ fun EscapeHeader(
  * @param title The text shown on the subhead
  */
 @Composable
-fun EscapeSubhead(title: String) {
+fun EscapeSubhead(
+    modifier: Modifier = Modifier,
+    title: String
+) {
     Row(
-        modifier = Modifier.padding(0.dp, 30.dp, 0.dp, 2.dp).fillMaxWidth(),
+        modifier = modifier.padding(0.dp, 30.dp, 0.dp, 2.dp).fillMaxWidth(),
         horizontalArrangement = Arrangement.Start
     ) {
         Card(

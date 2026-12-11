@@ -70,7 +70,7 @@ fun ChooseFont(
                 .fillMaxSize()
                 .padding(horizontal = 20.dp)
         ) {
-            item { EscapeHeader(goBack, stringResource(R.string.font)) }
+            item { EscapeHeader(goBack = goBack, title = stringResource(R.string.font)) }
 
             itemsIndexed(fontNames) { index, fontName ->
                 SettingsButton(

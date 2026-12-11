@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun SettingsSingleChoiceSegmentedButtons(
+    modifier: Modifier = Modifier,
     label: String,
     options: List<String>,
     selectedIndex: Int,
@@ -54,7 +55,7 @@ fun SettingsSingleChoiceSegmentedButtons(
     val bottomEndRadius = animateDpAsState(if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius)
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 1.dp), shape = RoundedCornerShape(
             topStart = topStartRadius.value,
@@ -117,13 +118,13 @@ fun SettingsSingleChoiceSegmentedButtons(
  */
 @Composable
 fun SettingsSlider(
+    modifier: Modifier = Modifier,
     label: String,
     value: Float,
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int,
     onReset: () -> Unit,
-    modifier: Modifier = Modifier,
     isTopOfGroup: Boolean = false,
     isBottomOfGroup: Boolean = false,
     resetButtonContentDescription: String

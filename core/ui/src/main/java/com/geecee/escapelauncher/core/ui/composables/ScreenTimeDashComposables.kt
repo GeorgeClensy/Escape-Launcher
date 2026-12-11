@@ -38,10 +38,12 @@ import com.geecee.escapelauncher.core.theme.colours.escapeRed
  */
 @Composable
 fun ScreenTime(
-    time: String, increased: Boolean, modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    time: String,
+    increased: Boolean
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(100.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(20.dp)
@@ -69,7 +71,6 @@ fun ScreenTime(
         Text(
             text = time,
             style = MaterialTheme.typography.titleMedium,
-            modifier = modifier,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.SemiBold
         )
@@ -83,7 +84,10 @@ fun ScreenTime(
  */
 @Composable
 fun ScreenTimeInfoBox(
-    text: String, percent: Int, percentageColour: Color, modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    text: String,
+    percent: Int,
+    percentageColour: Color
 ) {
     BoxWithConstraints(
         modifier = modifier
@@ -127,7 +131,12 @@ fun ScreenTimeInfoBox(
  * Shows usage for a specific app with an arrow to whether its increased or decreased
  */
 @Composable
-fun AppUsage(appName: String, increased: Boolean, time: String, modifier: Modifier) {
+fun AppUsage(
+    modifier: Modifier = Modifier,
+    appName: String,
+    increased: Boolean,
+    time: String
+) {
     Box(
         modifier
             .fillMaxWidth()
@@ -166,7 +175,6 @@ fun AppUsage(appName: String, increased: Boolean, time: String, modifier: Modifi
             Text(
                 text = time,
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = modifier,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold
             )
@@ -178,7 +186,10 @@ fun AppUsage(appName: String, increased: Boolean, time: String, modifier: Modifi
  * Box with [AppUsage]s in it
  */
 @Composable
-fun AppUsages(modifier: Modifier, content: @Composable () -> Unit) {
+fun AppUsages(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
     Box(
         modifier
             .fillMaxSize()
