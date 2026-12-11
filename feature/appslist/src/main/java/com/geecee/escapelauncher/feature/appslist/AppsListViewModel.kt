@@ -1,5 +1,6 @@
 package com.geecee.escapelauncher.feature.appslist
 
+import android.os.Build
 import androidx.compose.ui.Alignment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,6 +10,8 @@ import com.geecee.escapelauncher.core.domain.repository.settings.AppearanceRepos
 import com.geecee.escapelauncher.core.domain.repository.settings.ScreenTimeSettingsRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.SearchSettingsRepository
 import com.geecee.escapelauncher.core.domain.search.SearchAppsUseCase
+import com.geecee.escapelauncher.core.domain.securefolder.CanUseSamsungSecureFolderUseCase
+import com.geecee.escapelauncher.core.domain.securefolder.LaunchSecureFolderUseCase
 import com.geecee.escapelauncher.core.model.InstalledApp
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
@@ -25,6 +28,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -43,7 +47,9 @@ class AppsListViewModel @Inject constructor(
     searchSettingsRepository: SearchSettingsRepository,
     screenTimeSettingsRepository: ScreenTimeSettingsRepository,
     searchAppsUseCase: SearchAppsUseCase,
-    screenTimeRepository: ScreenTimeRepository
+    screenTimeRepository: ScreenTimeRepository,
+    private val canUseSamsungSecureFolderUseCase: CanUseSamsungSecureFolderUseCase,
+    val launchSecureFolderUseCase: LaunchSecureFolderUseCase
 ) : ViewModel() {
     // Settings
     val showScreenTimeApp = screenTimeSettingsRepository.showScreenTimeApp
@@ -134,4 +140,16 @@ class AppsListViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = emptyList()
     )
+
+    // Secure folder
+    private val _canUseSecureFolder = MutableStateFlow(false)
+    val canUseSecureFolder: StateFlow<Boolean> = _canUseSecureFolder.asStateFlow()
+
+    init {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            viewModelScope.launch {
+                _canUseSecureFolder.value = canUseSamsungSecureFolderUseCase()
+            }
+        }
+    }
 }

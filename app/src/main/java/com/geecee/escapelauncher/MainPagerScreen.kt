@@ -32,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileType
 import com.geecee.escapelauncher.core.model.InstalledApp
@@ -43,7 +44,6 @@ import com.geecee.escapelauncher.feature.homescreen.HomeScreen
 import com.geecee.escapelauncher.feature.screentime.ScreenTimeDashboard
 import com.geecee.escapelauncher.feature.screentime.ScreenTimeViewModel
 import com.geecee.escapelauncher.feature.securefolder.SecureFolderButton
-import com.geecee.escapelauncher.feature.securefolder.canUseSecureFolder
 import com.geecee.escapelauncher.feature.workapps.WorkApps
 import com.geecee.escapelauncher.privatespace.PrivateSpace
 import com.geecee.escapelauncher.screens.AppLaunchViewModel
@@ -69,6 +69,8 @@ fun MainPagerScreen(
     bottomSheetViewModel: AppOptionsBottomSheetViewModel = hiltViewModel(),
     appLaunchViewModel: AppLaunchViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
+
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -88,7 +90,6 @@ fun MainPagerScreen(
     val doubleTapToLock by viewModel.doubleTapToLock.collectAsState(initial = DefaultSettings.DOUBLE_TAP_TO_LOCK)
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
     val appsListItems by appsListViewModel.appListItems.collectAsState()
     val apps by appsListViewModel.apps.collectAsState()
     val searchText by appsListViewModel.searchText.collectAsState()
@@ -178,14 +179,17 @@ fun MainPagerScreen(
 
     // Generate Apps List tabs
     val isDefaultLauncher by viewModel.isDefaultLauncher.collectAsState()
+    val canUseSecureFolder by appsListViewModel.canUseSecureFolder.collectAsStateWithLifecycle()
     val appsListTabs = listOf(
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && canUseSecureFolder(context = context)) {
+        if (canUseSecureFolder) {
             TabbedScreen(
                 title = "Secure Folder", icon = Icons.Rounded.Lock, content = {
                     SecureFolderButton(
                         modifier = Modifier.fillMaxSize(),
                         onWallpaper = showWallpaper
-                    )
+                    ) {
+                        appsListViewModel.launchSecureFolderUseCase(context)
+                    }
                 })
         } else {
             null
