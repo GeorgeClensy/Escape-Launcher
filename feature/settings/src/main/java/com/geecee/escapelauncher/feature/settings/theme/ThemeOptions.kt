@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.feature.settings.theme
 
-import android.annotation.SuppressLint
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -53,7 +52,6 @@ import kotlin.time.Duration.Companion.milliseconds
  *
  * @param goBack When back button is pressed
  */
-@SuppressLint("MissingPermission")
 @Composable
 fun ThemeOptions(
     goBack: () -> Unit, themeViewModel: ThemeViewModel = hiltViewModel()
@@ -149,12 +147,6 @@ fun ThemeOptions(
                     options = backgroundOptions,
                     selectedIndex = backgroundSelectedIndex,
                     onSelectedIndexChange = { index ->
-                        @Suppress(
-                            "UnnecessaryVariable",
-                            "RedundantSuppression"
-                        ) // This is created so we can get the value before it changes, for some reason Android Studio flags it.
-                        val preChangeIndex = backgroundSelectedIndex
-
                         when (index) {
                             0 -> themeViewModel.setBackgroundMode(
                                 showWallpaper = false, blackBackground = false
@@ -167,7 +159,7 @@ fun ThemeOptions(
                             )  // Wallpaper
                         }
 
-                        if (index != preChangeIndex) { // This is just so if you tap wallpaper when on wallpaper and change the theme, it doesn't get set back to wallpaper theme for example
+                        if (index != backgroundSelectedIndex) { // This is just so if you tap wallpaper when on wallpaper and change the theme, it doesn't get set back to wallpaper theme for example
                             modeChanged.value = true
                         }
                     },

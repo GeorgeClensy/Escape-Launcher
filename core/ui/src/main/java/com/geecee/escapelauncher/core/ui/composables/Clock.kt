@@ -133,7 +133,7 @@ private fun computeDigitMetrics(typeface: Typeface, fontSizePx: Float): DigitMet
 }
 
 @Composable
-@Suppress("SameParameterValue")
+@Suppress("SameParameterValue") // It's only used once so Android Studio complains that fontWeight parameter exists because its always W600. I want to keep it in case I use it later.
 private fun rememberDigitTypeface(fontFamily: FontFamily?, fontWeight: FontWeight): Typeface {
     val resolver = LocalFontFamilyResolver.current
     val typefaceState = remember(fontFamily, fontWeight, resolver) {

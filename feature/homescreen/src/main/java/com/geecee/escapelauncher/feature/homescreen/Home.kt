@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.feature.homescreen
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.provider.AlarmClock
 import android.util.Log
@@ -109,9 +108,7 @@ fun HomeScreen(
 
                     if (totalDrag > 150f) {
                         try {
-                            @SuppressLint("WrongConstant") val service =
-                                context.getSystemService("statusbar")
-
+                            val service = context.getSystemService("statusbar")
                             val statusBarManager = Class.forName("android.app.StatusBarManager")
                             val expand = statusBarManager.getMethod("expandNotificationsPanel")
                             expand.invoke(service)
