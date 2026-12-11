@@ -65,7 +65,7 @@ fun HomeScreen(
     widget: @Composable () -> Unit = {},
     onAppClick: (app: InstalledApp) -> Unit = {},
     onAppLongClick: (app: InstalledApp) -> Unit = {},
-    homeViewModel: NewHomeScreenViewModel = hiltViewModel(),
+    homeViewModel: HomeScreenViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current

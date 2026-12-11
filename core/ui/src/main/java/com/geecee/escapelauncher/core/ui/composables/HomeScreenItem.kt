@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.geecee.escapelauncher.core.ui.utils.escapeShadow
+import com.geecee.escapelauncher.core.ui.utils.wallpaperItemShadow
 
 
 /**
@@ -53,7 +53,7 @@ fun HomeScreenItem(
             modifier = Modifier.padding(vertical = 15.dp),
             color = color,
             style = MaterialTheme.typography.bodyMedium.copy(
-                shadow = escapeShadow(
+                shadow = wallpaperItemShadow(
                     MaterialTheme.colorScheme.scrim,
                     shadow
                 )
@@ -69,7 +69,7 @@ fun HomeScreenItem(
                     .alpha(screenTimeAlpha),
                 color = screenTimeColor,
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    shadow = escapeShadow(
+                    shadow = wallpaperItemShadow(
                         MaterialTheme.colorScheme.scrim,
                         shadow
                     )

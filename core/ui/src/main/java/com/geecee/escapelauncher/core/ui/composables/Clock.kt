@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.theme.EscapeThemePreview
-import com.geecee.escapelauncher.core.ui.utils.escapeShadow
+import com.geecee.escapelauncher.core.ui.utils.wallpaperItemShadow
 
 private const val SMALL_TIME_FORMAT = "%02d:%02d"
 
@@ -56,7 +56,7 @@ fun Clock(
             minute = minute,
             color = color,
             baseStyle = MaterialTheme.typography.headlineLarge.copy(
-                shadow = escapeShadow(
+                shadow = wallpaperItemShadow(
                     MaterialTheme.colorScheme.scrim,
                     shadow
                 )
@@ -76,7 +76,7 @@ fun Clock(
             color = color,
             fontWeight = FontWeight.W600,
             style = MaterialTheme.typography.titleLarge.copy(
-                shadow = escapeShadow(
+                shadow = wallpaperItemShadow(
                     MaterialTheme.colorScheme.scrim,
                     shadow
                 )

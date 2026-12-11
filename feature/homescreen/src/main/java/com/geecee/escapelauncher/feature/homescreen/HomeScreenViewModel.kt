@@ -46,7 +46,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
-class NewHomeScreenViewModel @Inject constructor(
+class HomeScreenViewModel @Inject constructor(
     appearanceRepository: AppearanceRepository,
     clockRepository: ClockRepository,
     launcherBehaviorRepository: LauncherBehaviorRepository,

@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.geecee.escapelauncher.core.ui.utils.escapeShadow
+import com.geecee.escapelauncher.core.ui.utils.wallpaperItemShadow
 
 /**
  * A composable that displays a small information widget with an optional icon and text.
@@ -84,14 +84,14 @@ fun GlanceWidget(
             color = color,
             style = if (small) {
                 MaterialTheme.typography.bodyMedium.copy(
-                    shadow = escapeShadow(
+                    shadow = wallpaperItemShadow(
                         MaterialTheme.colorScheme.scrim,
                         shadow
                     )
                 )
             } else {
                 MaterialTheme.typography.bodyLarge.copy(
-                    shadow = escapeShadow(
+                    shadow = wallpaperItemShadow(
                         MaterialTheme.colorScheme.scrim,
                         shadow
                     )

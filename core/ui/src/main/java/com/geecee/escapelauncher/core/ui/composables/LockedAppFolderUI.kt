@@ -41,7 +41,7 @@ import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.utils.MorphShape
 import com.geecee.escapelauncher.core.ui.utils.bouncyClickable
-import com.geecee.escapelauncher.core.ui.utils.escapeShadow
+import com.geecee.escapelauncher.core.ui.utils.wallpaperItemShadow
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -105,7 +105,7 @@ fun LockedAppFolderUI(
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleLarge.copy(
-                    shadow = (escapeShadow(
+                    shadow = (wallpaperItemShadow(
                         MaterialTheme.colorScheme.scrim, onWallpaper
                     ))
                 ),
@@ -116,7 +116,7 @@ fun LockedAppFolderUI(
             Text(
                 text = subhead,
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    shadow = (escapeShadow(
+                    shadow = (wallpaperItemShadow(
                         MaterialTheme.colorScheme.scrim, onWallpaper
                     ))
                 ),

@@ -3,8 +3,7 @@ package com.geecee.escapelauncher.core.ui.utils
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shadow
 
-
-fun escapeShadow(
+fun wallpaperItemShadow(
     color: androidx.compose.ui.graphics.Color, enabled: Boolean
 ): Shadow {
     return Shadow(
