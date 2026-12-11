@@ -23,6 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 

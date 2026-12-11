@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 import com.geecee.escapelauncher.core.ui.R
-import com.geecee.escapelauncher.core.ui.composables.SettingsNavigationItem
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsNavigationItem
 
 @Composable
 fun AccessibilityPage(

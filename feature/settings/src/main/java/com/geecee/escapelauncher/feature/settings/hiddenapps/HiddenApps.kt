@@ -29,10 +29,10 @@ import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.EscapeSubhead
-import com.geecee.escapelauncher.core.ui.composables.SettingsButton
-import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
-import com.geecee.escapelauncher.core.ui.composables.SettingsSwipeableButton
-import com.geecee.escapelauncher.core.ui.composables.SettingsSwitch
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSwipeableButton
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSwitch
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

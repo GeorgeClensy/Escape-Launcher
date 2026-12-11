@@ -27,9 +27,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
-import com.geecee.escapelauncher.core.ui.composables.SettingsButton
-import com.geecee.escapelauncher.core.ui.composables.SettingsSlider
-import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import com.geecee.escapelauncher.feature.newwidgets.WidgetAddFlow
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
 import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker

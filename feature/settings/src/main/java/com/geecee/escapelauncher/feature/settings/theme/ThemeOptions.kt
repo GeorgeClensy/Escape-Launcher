@@ -39,10 +39,10 @@ import com.geecee.escapelauncher.core.theme.colours.resolveColorScheme
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.EscapeSubhead
-import com.geecee.escapelauncher.core.ui.composables.SettingsNavigationItem
-import com.geecee.escapelauncher.core.ui.composables.SettingsSingleChoiceSegmentedButtons
-import com.geecee.escapelauncher.core.ui.composables.SettingsSmallSpacer
-import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsNavigationItem
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSingleChoiceSegmentedButtons
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSmallSpacer
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import com.geecee.escapelauncher.core.ui.utils.toAndroidColor
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay

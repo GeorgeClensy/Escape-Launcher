@@ -28,11 +28,11 @@ import com.geecee.escapelauncher.core.common.formatScreenTime
 import com.geecee.escapelauncher.core.theme.colours.escapeGreen
 import com.geecee.escapelauncher.core.theme.colours.escapeRed
 import com.geecee.escapelauncher.core.ui.R
-import com.geecee.escapelauncher.core.ui.composables.AppUsage
-import com.geecee.escapelauncher.core.ui.composables.AppUsages
-import com.geecee.escapelauncher.core.ui.composables.ScreenTime
-import com.geecee.escapelauncher.core.ui.composables.ScreenTimeInfoBox
-import com.geecee.escapelauncher.core.ui.composables.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.screentime.AppUsage
+import com.geecee.escapelauncher.core.ui.composables.screentime.AppUsages
+import com.geecee.escapelauncher.core.ui.composables.screentime.ScreenTime
+import com.geecee.escapelauncher.core.ui.composables.screentime.ScreenTimeInfoBox
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 
 /**
  * Parent UI for ScreenTimeDashboard

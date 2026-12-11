@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 import com.geecee.escapelauncher.core.ui.R
-import com.geecee.escapelauncher.core.ui.composables.SettingsNavigationItem
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsNavigationItem
 import com.geecee.escapelauncher.feature.onboarding.OnboardingViewModel
 
 @Composable
