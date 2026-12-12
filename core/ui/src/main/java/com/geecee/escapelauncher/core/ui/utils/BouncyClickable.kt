@@ -1,5 +1,6 @@
 package com.geecee.escapelauncher.core.ui.utils
 
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -22,6 +23,9 @@ fun Modifier.bouncyClickable(
     enabled: Boolean = true,
     scaleDown: Float = 0.9f,
     interactionSource: MutableInteractionSource? = null,
+    animationSpec: AnimationSpec<Float> = spring(
+        dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow
+    ),
     onLongClick: (() -> Unit)? = null,
     onDoubleClick: (() -> Unit)? = null,
     onClick: () -> Unit
@@ -32,9 +36,9 @@ fun Modifier.bouncyClickable(
     val scope = rememberCoroutineScope()
 
     val scale by animateFloatAsState(
-        targetValue = if (isPressed || isAnimatingClick) scaleDown else 1f, animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow
-        ), label = "bouncy_scale"
+        targetValue = if (isPressed || isAnimatingClick) scaleDown else 1f,
+        animationSpec = animationSpec,
+        label = "bouncy_scale"
     )
 
     this
@@ -46,10 +50,10 @@ fun Modifier.bouncyClickable(
             onDoubleClick = onDoubleClick,
             onClick = {
                 isAnimatingClick = true
+                onClick()
                 scope.launch {
-                    delay(150.milliseconds)
+                    delay(200.milliseconds)
                     isAnimatingClick = false
-                    onClick()
                 }
 
             })

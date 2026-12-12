@@ -96,7 +96,7 @@ fun EscapeTheme(
 fun EscapeThemePreview(content: @Composable (() -> Unit)) {
     MaterialTheme(
         colorScheme = darkSchemeEscapeTheme,
-        typography = escapeType(FontFamily.Default),
+        typography = escapeType(GoogleSansFlexRounded),
         content = content
     )
 }

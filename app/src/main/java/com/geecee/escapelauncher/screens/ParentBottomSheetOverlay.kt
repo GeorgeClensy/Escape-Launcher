@@ -15,6 +15,7 @@ fun ParentBottomSheetOverlay(
     app: InstalledApp?,
     actions: List<AppAction>,
     shortcutActions: List<AppAction>,
+    onAppOpen: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
     if (visible) {
@@ -23,7 +24,10 @@ fun ParentBottomSheetOverlay(
             actions = actions,
             onDismissRequest = { onDismiss() },
             shortcutActions = shortcutActions,
-            sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+            sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden),
+            onAppOpen = {
+                onAppOpen()
+            }
         )
     }
 }

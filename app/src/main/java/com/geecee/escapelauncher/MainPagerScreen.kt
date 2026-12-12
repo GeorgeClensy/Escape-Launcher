@@ -303,7 +303,15 @@ fun MainPagerScreen(
         app = bottomSheetApp,
         actions = bottomSheetActions,
         shortcutActions = bottomSheetShortcutActions,
-        onDismiss = { bottomSheetViewModel.dismiss() })
+        onAppOpen = {
+            handleAppClick(bottomSheetApp!!)
+            coroutineScope.launch {
+                delay(150.milliseconds)
+                bottomSheetViewModel.dismiss()
+            }
+        },
+        onDismiss = { bottomSheetViewModel.dismiss() }
+    )
 
     // Open Challenge
     OpenChallengeOverlay(hapticFeedbackEnabled = hapticFeedbackEnabled, onChallengeOpened = {
