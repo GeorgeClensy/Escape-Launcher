@@ -138,21 +138,9 @@ Escape Launcher has four build variants:
   Contributing
 </h1>
 
-If you wish to contribute code, feel free to have a look at the projects page to see what needs doing, comment on any issues before starting just to make sure I haven't already done it and that I do want it in the app. Then, clone the repo, make your changes and create a PR. Apologies if I decline the merge. Please avoid any "vibe coding" or coding purely with AI and no human imput and try to follow the [project style guide](./STYLE_GUIDE.md).
+The best way to help me with the project is to [donate here](https://github.com/sponsors/GeorgeClensy).
 
-You can also help by translating the app's strings. To do this: clone the repo, go to `./core/ui/res/values-en` and copy `string.xml` into `./core/ui/res/values-NEW-LANG-CODE/strings.xml`. Then edit the strings.xml and create a PR. You can see a list of all the language codes [here](https://github.com/championswimmer/android-locales). I will check your translations with AI and then will merge your branch.
-
-If you cannot code or speak another language but stil want to help, you can [donate here](https://github.com/sponsors/GeorgeClensy).
-
-Thanks!
-
-<br />
-
-<h1>
-  Donating
-</h1>
-
-At the moment, it is just me working on this app so I would really appriciate it if you donated with [github sponsors](https://github.com/sponsors/GeorgeClensy)!
+You can see our full contributing guidelines [here](https://github.com/GeorgeClensy/Escape-Launcher/blob/master/CONTRIBUTING.md)
 
 <br />
 
@@ -169,12 +157,19 @@ Star History
 </h1>
 Thank you to everyone who has donated to the project!  
 Here are all the previous sponsors who have not set the sponsorship as private:  
-@iguoliveira  
-@Atlasatalaika  
-@guillaumecello  
-@user31676  
+@iguoliveira
+<br />
+@Atlasatalaika
+<br />
+@guillaumecello
+<br />
+@user31676
+<br />
 @ZenMeadows
+<br />
 @trigatsunshine
+<br />
 @MarmiteonToasts
+<br />
 @GenericUsernameIsNotAvailable
 </div>
