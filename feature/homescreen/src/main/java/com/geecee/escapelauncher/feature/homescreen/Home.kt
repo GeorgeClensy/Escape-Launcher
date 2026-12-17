@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -130,7 +133,8 @@ fun HomeScreen(
         ) {
             //Top padding
             item {
-                Spacer(Modifier.height(90.dp))
+                val statusBarHeight = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+                Spacer(modifier = Modifier.height(statusBarHeight))
             }
 
             //Clock
@@ -204,10 +208,6 @@ fun HomeScreen(
                 }
             }
 
-            item {
-                Spacer(Modifier.height(10.dp))
-            }
-
             //Widgets
             item {
                 widget()
@@ -257,8 +257,11 @@ fun HomeScreen(
                 }
             }
 
+            //Bottom Padding
             item {
-                Spacer(Modifier.height(90.dp))
+                // We use the status bar height so its equal to the top and the stuff is exactly in the middle
+                val statusBarHeight = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+                Spacer(modifier = Modifier.height(statusBarHeight))
             }
         }
     }
