@@ -3,7 +3,6 @@ package com.geecee.escapelauncher.core.ui.composables.settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -78,8 +77,7 @@ fun SettingsButton(
 
     Card(
         modifier = modifier
-            .padding(vertical = 1.dp)
-            .clickable(onClick = onClick, enabled = !isDisabled),
+            .padding(vertical = 1.dp),
         shape = RoundedCornerShape(
             topStart = topStartRadius,
             topEnd = topEndRadius,
@@ -89,7 +87,9 @@ fun SettingsButton(
         colors = CardDefaults.cardColors(
             containerColor = animatedContainerColor,
             contentColor = animatedContentColor
-        )
+        ),
+        onClick = onClick,
+        enabled = !isDisabled
     ) {
         Row(
             modifier = Modifier

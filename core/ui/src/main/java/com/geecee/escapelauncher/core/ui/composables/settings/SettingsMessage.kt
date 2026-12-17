@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.core.ui.composables.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,15 +34,15 @@ fun SettingsMessage(
     Card(
         modifier = modifier
             .padding(vertical = 1.dp)
-            .fillMaxWidth()
-            .clickable(onClick = {
-                onClick()
-            }),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary
-        )
+        ),
+        onClick = {
+            onClick()
+        }
     ) {
         Row(
             Modifier

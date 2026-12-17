@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.core.ui.composables.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,11 +41,7 @@ fun SettingsSwitch(
     val bottomEndRadius = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius
 
     Card(
-        modifier = modifier
-            .padding(vertical = 1.dp)
-            .clickable {
-                onCheckedChange(!checked)
-            }, shape = RoundedCornerShape(
+        modifier = modifier.padding(vertical = 1.dp), shape = RoundedCornerShape(
             topStart = topStartRadius,
             topEnd = topEndRadius,
             bottomEnd = bottomEndRadius,
@@ -54,8 +49,9 @@ fun SettingsSwitch(
         ), colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface
-        )
-    ) {
+        ), onClick = {
+            onCheckedChange(!checked)
+        }) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

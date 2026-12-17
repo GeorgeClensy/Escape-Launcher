@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.core.ui.composables.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,8 +51,7 @@ fun SettingsNavigationItem(
 
     Card(
         modifier = modifier
-            .padding(vertical = 1.dp)
-            .clickable(onClick = onClick),
+            .padding(vertical = 1.dp),
         shape = RoundedCornerShape(
             topStart = topStartRadius,
             topEnd = topEndRadius,
@@ -62,7 +60,10 @@ fun SettingsNavigationItem(
         ), colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface
-        )
+        ),
+        onClick = {
+            onClick()
+        }
     ) {
         Row(
             modifier = Modifier
