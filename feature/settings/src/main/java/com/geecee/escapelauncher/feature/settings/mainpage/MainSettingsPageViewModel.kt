@@ -46,7 +46,8 @@ data class MainSettingsUiState(
     val hideScreenTimePage: Boolean = DefaultSettings.HIDE_SCREEN_TIME_PAGE,
     val allowAnalytics: Boolean = DefaultSettings.ALLOW_ANALYTICS,
     val isDefaultLauncher: Boolean = false,
-    val isAccessibilityServiceEnabled: Boolean = false
+    val isAccessibilityServiceEnabled: Boolean = false,
+    val showHiddenAppsInSearch: Boolean = DefaultSettings.SHOW_HIDDEN_APPS_IN_SEARCH
 )
 
 @HiltViewModel
@@ -88,7 +89,8 @@ class MainSettingsPageViewModel @Inject constructor(
         screenTimeSettingsRepository.hideScreenTimePage,
         launcherBehaviorRepository.allowAnalyitics,
         _isDefaultLauncher,
-        systemActionsRepository.isAccessibilityServiceEnabled
+        systemActionsRepository.isAccessibilityServiceEnabled,
+        searchSettingsRepository.showHiddenAppsInSearch
     ) { args: Array<Any?> ->
         MainSettingsUiState(
             hapticFeedBackEnabled = args[0] as Boolean,
@@ -123,7 +125,8 @@ class MainSettingsPageViewModel @Inject constructor(
             hideScreenTimePage = args[17] as Boolean,
             allowAnalytics = args[18] as Boolean,
             isDefaultLauncher = args[19] as Boolean,
-            isAccessibilityServiceEnabled = args[20] as Boolean
+            isAccessibilityServiceEnabled = args[20] as Boolean,
+            showHiddenAppsInSearch = args[21] as Boolean
         )
     }.stateIn(
         scope = viewModelScope,
@@ -279,4 +282,10 @@ class MainSettingsPageViewModel @Inject constructor(
     }
 
     val installedApps = appsRepository.mainUserApps
+
+    fun setShowHiddenAppsInSearch(value: Boolean) {
+        viewModelScope.launch {
+            searchSettingsRepository.setShowHiddenAppsInSearch(value)
+        }
+    }
 }

@@ -418,6 +418,16 @@ fun MainSettingsPage(
                     })
             }
 
+            item(key = "search_hidden_items") {
+                SettingsSwitch(
+                    label = stringResource(R.string.show_hidden_apps_in_search),
+                    checked = uiState.showHiddenAppsInSearch,
+                    onCheckedChange = {
+                        mainSettingsPageViewModel.setShowHiddenAppsInSearch(it)
+                    }
+                )
+            }
+
             item(key = "apps_list_auto_search") {
                 SettingsSwitch(
                     label = stringResource(id = R.string.apps_list_auto_search),
