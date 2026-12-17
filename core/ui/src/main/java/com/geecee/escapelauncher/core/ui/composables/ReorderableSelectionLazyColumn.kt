@@ -1,15 +1,25 @@
 package com.geecee.escapelauncher.core.ui.composables
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +31,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
@@ -46,6 +57,8 @@ fun <T> ReorderableSelectionLazyColumn(
     hideBack: Boolean = false,
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     topPadding: Boolean = true,
+    showItemActionButton: Boolean = false,
+    onItemActionClick: (item: T) -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
     val localSelectedItems = remember { mutableStateListOf<T>() }
@@ -101,6 +114,9 @@ fun <T> ReorderableSelectionLazyColumn(
         }
     }
 
+    val groupEdgeCornerRadius = 24.dp
+    val defaultCornerRadius = 8.dp
+
     LazyColumn(
         state = lazyListState,
         modifier = modifier.fillMaxSize(),
@@ -152,6 +168,7 @@ fun <T> ReorderableSelectionLazyColumn(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .height(IntrinsicSize.Min)
                                 .then(if (!isDragging) Modifier.animateItem() else Modifier)
                         ) {
                             SettingsButton(
@@ -166,13 +183,53 @@ fun <T> ReorderableSelectionLazyColumn(
                                 },
                                 isTopOfGroup = isTopOfGroup,
                                 isBottomOfGroup = isBottomOfGroup,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f),
+                                alwaysHardEndSide = reorderEnabled && isSelected
                             )
-                            if (isSelected && reorderEnabled) {
+                            if (showItemActionButton) {
+                                Spacer(modifier = Modifier.width(2.dp))
+
                                 Box(
                                     modifier = Modifier
-                                        .padding(horizontal = 8.dp)
-                                        .draggableHandle()
+                                        .fillMaxHeight()
+                                        .aspectRatio(1f)
+                                        .padding(vertical = 1.dp)
+                                        .clip(RoundedCornerShape(
+                                            topStart = defaultCornerRadius,
+                                            topEnd = if (isTopOfGroup && !reorderEnabled) groupEdgeCornerRadius else defaultCornerRadius,
+                                            bottomStart = defaultCornerRadius,
+                                            bottomEnd = if (isBottomOfGroup && !reorderEnabled) groupEdgeCornerRadius else defaultCornerRadius
+                                        ))
+                                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        .clickable {
+                                            onItemActionClick(item)
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.AutoMirrored.Rounded.OpenInNew,
+                                        contentDescription = "Action",
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                            if (isSelected && reorderEnabled) {
+                                Spacer(modifier = Modifier.width(2.dp))
+
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .aspectRatio(1f)
+                                        .padding(vertical = 1.dp)
+                                        .clip(RoundedCornerShape(
+                                            topStart = defaultCornerRadius,
+                                            topEnd = if (isTopOfGroup) groupEdgeCornerRadius else defaultCornerRadius,
+                                            bottomStart = defaultCornerRadius,
+                                            bottomEnd = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius
+                                        ))
+                                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        .draggableHandle(),
+                                    contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
                                         Icons.Rounded.DragHandle,
@@ -189,6 +246,10 @@ fun <T> ReorderableSelectionLazyColumn(
                     SettingsSpacer()
                 }
             }
+        }
+
+        item {
+            SettingsSpacer()
         }
     }
 }

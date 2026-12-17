@@ -40,7 +40,8 @@ fun SettingsButton(
     fontFamily: FontFamily? = MaterialTheme.typography.bodyMedium.fontFamily,
     isDisabled: Boolean = false,
     useAutoResize: Boolean = true,
-    isSelected: Boolean = false
+    isSelected: Boolean = false,
+    alwaysHardEndSide: Boolean = false
 ) {
     // Define the base corner size
     val groupEdgeCornerRadius = 24.dp
@@ -51,7 +52,7 @@ fun SettingsButton(
         label = "topStartRadius"
     )
     val topEndRadius by animateDpAsState(
-        targetValue = if (isTopOfGroup) groupEdgeCornerRadius else defaultCornerRadius,
+        targetValue = if (isTopOfGroup && !alwaysHardEndSide) groupEdgeCornerRadius else defaultCornerRadius,
         label = "topEndRadius"
     )
     val bottomStartRadius by animateDpAsState(
@@ -59,7 +60,7 @@ fun SettingsButton(
         label = "bottomStartRadius"
     )
     val bottomEndRadius by animateDpAsState(
-        targetValue = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius,
+        targetValue = if (isBottomOfGroup && !alwaysHardEndSide) groupEdgeCornerRadius else defaultCornerRadius,
         label = "bottomEndRadius"
     )
 
