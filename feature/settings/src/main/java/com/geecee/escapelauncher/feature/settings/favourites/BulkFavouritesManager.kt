@@ -38,6 +38,13 @@ fun BulkFavouritesManager(
                 )
             }
         },
+        onSelectionRestored = { apps ->
+            coroutineScope.launch {
+                favouritesViewModel.modifiedAppsRepository.setFavouriteOrder(
+                    apps.map { it.packageName }
+                )
+            }
+        },
         onBackClicked = {
             favouritesViewModel.navRouter.popBackStack()
         },

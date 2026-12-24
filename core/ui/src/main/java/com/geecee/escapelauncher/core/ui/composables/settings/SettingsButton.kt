@@ -49,19 +49,23 @@ fun SettingsButton(
 
     val topStartRadius by animateDpAsState(
         targetValue = if (isTopOfGroup) groupEdgeCornerRadius else defaultCornerRadius,
-        label = "topStartRadius"
+        label = "topStartRadius",
+        animationSpec = tween(200)
     )
     val topEndRadius by animateDpAsState(
         targetValue = if (isTopOfGroup && !alwaysHardEndSide) groupEdgeCornerRadius else defaultCornerRadius,
-        label = "topEndRadius"
+        label = "topEndRadius",
+        animationSpec = tween(200)
     )
     val bottomStartRadius by animateDpAsState(
         targetValue = if (isBottomOfGroup) groupEdgeCornerRadius else defaultCornerRadius,
-        label = "bottomStartRadius"
+        label = "bottomStartRadius",
+        animationSpec = tween(200)
     )
     val bottomEndRadius by animateDpAsState(
         targetValue = if (isBottomOfGroup && !alwaysHardEndSide) groupEdgeCornerRadius else defaultCornerRadius,
-        label = "bottomEndRadius"
+        label = "bottomEndRadius",
+        animationSpec = tween(200)
     )
 
     val animatedContainerColor by animateColorAsState(

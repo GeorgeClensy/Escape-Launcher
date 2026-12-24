@@ -147,6 +147,17 @@ interface ModifiedAppsDao {
     )
     suspend fun getFavouriteAppsInOrder(): List<ModifiedAppEntity>
 
+    @Transaction
+    suspend fun setFavouriteOrder(packageIds: List<String>) {
+        val desiredIds = packageIds.toSet()
+        getFavouriteAppsInOrder()
+            .filterNot { it.packageId in desiredIds }
+            .forEach { clearFavouritePosition(it.packageId) }
+        packageIds.forEachIndexed { index, packageId ->
+            setFavouritePosition(packageId, index.toDouble())
+        }
+    }
+
     @Query(
         """
         SELECT packageId

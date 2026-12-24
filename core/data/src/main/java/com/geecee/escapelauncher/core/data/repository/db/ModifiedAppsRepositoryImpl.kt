@@ -117,6 +117,10 @@ class ModifiedAppsRepositoryImpl @Inject constructor(
         modifiedAppsDao.setFavouritePosition(packageId, newPosition)
     }
 
+    override suspend fun setFavouriteOrder(packageIds: List<String>) {
+        modifiedAppsDao.setFavouriteOrder(packageIds)
+    }
+
     override suspend fun tidyFavouritePositions() {
         val favorites = modifiedAppsDao.getFavouriteAppsInOrder()
         val tidied = favorites.mapIndexed { index, app ->

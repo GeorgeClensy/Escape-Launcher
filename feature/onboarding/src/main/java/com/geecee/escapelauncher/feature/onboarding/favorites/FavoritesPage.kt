@@ -24,7 +24,6 @@ import com.geecee.escapelauncher.core.ui.composables.ReorderableSelectionLazyCol
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FavoritesPage(
     modifier: Modifier = Modifier,
@@ -56,6 +55,9 @@ fun FavoritesPage(
                 onItemMoved = { fromIndex, toIndex ->
                     val app = favoriteApps[fromIndex]
                     viewModel.reorderFavorite(app.packageName, fromIndex, toIndex)
+                },
+                onSelectionRestored = { apps ->
+                    viewModel.restoreFavoriteOrder(apps.map { it.packageName })
                 },
                 onBackClicked = { },
                 hideBack = true,

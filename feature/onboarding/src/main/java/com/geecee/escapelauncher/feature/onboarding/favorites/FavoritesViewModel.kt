@@ -45,4 +45,10 @@ class FavoritesViewModel @Inject constructor(
             modifiedAppsRepository.reorderFavouriteApp(packageName, fromIndex, toIndex)
         }
     }
+
+    fun restoreFavoriteOrder(packageNames: List<String>) {
+        viewModelScope.launch {
+            modifiedAppsRepository.setFavouriteOrder(packageNames)
+        }
+    }
 }

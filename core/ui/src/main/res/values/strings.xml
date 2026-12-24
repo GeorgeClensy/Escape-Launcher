@@ -155,4 +155,7 @@
     <string name="launch_secure_folder">Secure Folder</string>
     <string name="enable_secure_folder_on_settings">Enable the Secure Folder in settings</string>
     <string name="grant_location_permission">Grant location permission</string>
+
+    <!-- Undo strings -->
+    <string name="undo">Undo</string>
 </resources>

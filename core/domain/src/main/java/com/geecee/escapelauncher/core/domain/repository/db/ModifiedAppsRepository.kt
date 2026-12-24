@@ -22,6 +22,7 @@ interface ModifiedAppsRepository {
     suspend fun addFavourite(packageId: String)
     suspend fun removeFavourite(packageId: String)
     suspend fun reorderFavouriteApp(packageId: String, fromIndex: Int, toIndex: Int)
+    suspend fun setFavouriteOrder(packageIds: List<String>)
     suspend fun tidyFavouritePositions()
     suspend fun getFavouriteAppsInOrder(): List<ModifiedApp>
     suspend fun getHiddenPackageIds(): List<String>
