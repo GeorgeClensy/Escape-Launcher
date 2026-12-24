@@ -1,4 +1,4 @@
-package com.geecee.escapelauncher.screens
+package com.geecee.escapelauncher.core.ui.viewmodels
 
 import android.content.ComponentName
 import androidx.compose.runtime.mutableStateOf

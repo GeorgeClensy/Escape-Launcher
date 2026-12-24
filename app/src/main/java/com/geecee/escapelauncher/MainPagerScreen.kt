@@ -46,7 +46,7 @@ import com.geecee.escapelauncher.feature.screentime.ScreenTimeViewModel
 import com.geecee.escapelauncher.feature.securefolder.SecureFolderButton
 import com.geecee.escapelauncher.feature.workapps.WorkApps
 import com.geecee.escapelauncher.privatespace.PrivateSpace
-import com.geecee.escapelauncher.screens.AppLaunchViewModel
+import com.geecee.escapelauncher.core.ui.viewmodels.AppLaunchViewModel
 import com.geecee.escapelauncher.screens.AppOptionsBottomSheetViewModel
 import com.geecee.escapelauncher.screens.AppsListTabScreen
 import com.geecee.escapelauncher.screens.HomeWeatherImpl

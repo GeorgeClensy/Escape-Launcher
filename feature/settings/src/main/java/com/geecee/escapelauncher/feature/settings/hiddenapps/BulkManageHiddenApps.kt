@@ -11,10 +11,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.ui.composables.ReorderableSelectionLazyColumn
+import com.geecee.escapelauncher.core.ui.viewmodels.AppLaunchViewModel
 
 @Composable
 fun BulkManageHiddenApps(
-    hiddenAppsViewModel: HiddenAppsViewModel = hiltViewModel()
+    hiddenAppsViewModel: HiddenAppsViewModel = hiltViewModel(),
+    appLaunchViewModel: AppLaunchViewModel = hiltViewModel()
 ) {
     val hiddenPackageIds by hiddenAppsViewModel.hiddenPackageIds.collectAsState()
     val installedApps by hiddenAppsViewModel.installedApps.collectAsState()
@@ -41,7 +43,14 @@ fun BulkManageHiddenApps(
             }
         },
         showItemActionButton = true,
-        onItemActionClick = {},
+        onItemActionClick = { app ->
+            //todo: Make the open countdowns work here
+
+            appLaunchViewModel.openApp(
+                app = app,
+                overrideChallenge = true
+            )
+        },
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 20.dp)

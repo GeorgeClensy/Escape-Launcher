@@ -184,7 +184,7 @@ fun <T> ReorderableSelectionLazyColumn(
                                 isTopOfGroup = isTopOfGroup,
                                 isBottomOfGroup = isBottomOfGroup,
                                 modifier = Modifier.weight(1f),
-                                alwaysHardEndSide = reorderEnabled && isSelected
+                                alwaysHardEndSide = (reorderEnabled && isSelected) || showItemActionButton
                             )
                             if (showItemActionButton) {
                                 Spacer(modifier = Modifier.width(2.dp))
