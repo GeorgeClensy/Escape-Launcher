@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.feature.onboarding.favorites
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -63,6 +62,8 @@ fun FavoritesPage(
                 hideBack = true,
                 topPadding = false,
                 titleColor = MaterialTheme.colorScheme.primary,
+                lessUndoButtonBottomPadding = true,
+                noUndoButtonNavigationBarPadding = true,
                 onItemSelected = { app, selected ->
                     if (selected) {
                         viewModel.removeFavorite(app.packageName)

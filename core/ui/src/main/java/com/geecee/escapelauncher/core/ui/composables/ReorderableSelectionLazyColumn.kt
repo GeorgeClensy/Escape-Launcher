@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -54,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.utils.conditionalNavigationBarsPadding
 import kotlinx.coroutines.delay
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -79,6 +79,8 @@ fun <T> ReorderableSelectionLazyColumn(
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     topPadding: Boolean = true,
     showItemActionButton: Boolean = false,
+    lessUndoButtonBottomPadding: Boolean = false,
+    noUndoButtonNavigationBarPadding: Boolean = false,
     onItemActionClick: (item: T) -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
@@ -419,18 +421,23 @@ fun <T> ReorderableSelectionLazyColumn(
 
         AnimatedVisibility(
             visible = undoBarVisible,
-            enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-            exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+            enter = slideInVertically(initialOffsetY = { it / 2 }) + fadeIn(),
+            exit = slideOutVertically(targetOffsetY = { it / 2}) + fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 16.dp)
+                .conditionalNavigationBarsPadding(enabled = !noUndoButtonNavigationBarPadding)
         ) {
             Surface(
+                modifier = Modifier.padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 12.dp,
+                    bottom = if(lessUndoButtonBottomPadding) 8.dp else 16.dp
+                ),
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.inverseSurface,
                 contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-                shadowElevation = 6.dp
+                shadowElevation = 3.dp
             ) {
                 TextButton(
                     onClick = performUndo,
