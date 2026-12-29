@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -59,17 +57,18 @@ fun HomeScreenBottomSheet(
     onAppOpen: () -> Unit = {},
     onDismissRequest: () -> Unit
 ) {
-    val screenHeight = LocalWindowInfo.current.containerDpSize.height
-
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
-        sheetState = sheetState ?: rememberBottomSheetState(initialValue = SheetValue.Hidden),
+        sheetState = sheetState ?: rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+        ),
     ) {
         Column(
             Modifier
-                .heightIn(max = screenHeight * 0.8f)
                 .fillMaxWidth()
+                .weight(1f, fill = false)
                 .verticalScroll(rememberScrollState())
         ) {
             // Header
@@ -231,7 +230,11 @@ private fun AppShortcutItem(
     modifier: Modifier = Modifier, action: AppAction, app: InstalledApp
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = rememberAnimatedCornerShape(interactionSource = interactionSource, defaultRadius = 32.dp, pressedRadius = 16.dp)
+    val shape = rememberAnimatedCornerShape(
+        interactionSource = interactionSource,
+        defaultRadius = 32.dp,
+        pressedRadius = 16.dp
+    )
 
     val label = action.label ?: action.labelRes?.let { stringResource(it) } ?: ""
     Card(

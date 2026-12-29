@@ -1,8 +1,7 @@
 package com.geecee.escapelauncher.screens
 
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import com.geecee.escapelauncher.core.model.AppAction
 import com.geecee.escapelauncher.core.model.InstalledApp
@@ -12,6 +11,7 @@ import com.geecee.escapelauncher.core.ui.composables.HomeScreenBottomSheet
 @Composable
 fun ParentBottomSheetOverlay(
     visible: Boolean,
+    state: SheetState,
     app: InstalledApp?,
     actions: List<AppAction>,
     shortcutActions: List<AppAction>,
@@ -24,7 +24,7 @@ fun ParentBottomSheetOverlay(
             actions = actions,
             onDismissRequest = { onDismiss() },
             shortcutActions = shortcutActions,
-            sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden),
+            sheetState = state,
             onAppOpen = {
                 onAppOpen()
             }

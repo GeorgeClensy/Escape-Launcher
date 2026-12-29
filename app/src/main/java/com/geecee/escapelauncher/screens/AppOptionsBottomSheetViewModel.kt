@@ -37,7 +37,6 @@ class AppOptionsBottomSheetViewModel @Inject constructor(
     private val openAppDetailsUseCase: OpenAppDetailsUseCase,
     private val navRouter: NavRouter
 ) : ViewModel() {
-
     private val _showBottomSheet = MutableStateFlow(false)
     val showBottomSheet: StateFlow<Boolean> = _showBottomSheet.asStateFlow()
 
