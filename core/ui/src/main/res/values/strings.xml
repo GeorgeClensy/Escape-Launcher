@@ -158,4 +158,12 @@
 
     <!-- Undo strings -->
     <string name="undo">Undo</string>
+
+    <!-- Reorderable selection list strings -->
+    <string name="selected_items">Selected</string>
+    <string name="available">Available</string>
+    <string name="no_results">No results</string>
+    <string name="action">Action</string>
+    <string name="reorder">Reorder</string>
+    <string name="clear_search">Clear search</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 import com.geecee.escapelauncher.core.ui.utils.bouncyClickable
@@ -80,11 +81,13 @@ fun EscapeHeader(
 @Composable
 fun EscapeSubhead(
     modifier: Modifier = Modifier,
+    topPadding: Dp = 30.dp,
+    alignment: Arrangement.Horizontal = Arrangement.Start,
     title: String
 ) {
     Row(
-        modifier = modifier.padding(0.dp, 30.dp, 0.dp, 2.dp).fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
+        modifier = modifier.padding(0.dp, topPadding, 0.dp, 2.dp).fillMaxWidth(),
+        horizontalArrangement = alignment
     ) {
         Card(
             shape = CircleShape, colors = CardDefaults.cardColors(
