@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.launcher.GetIsDefaultLauncherUseCase
 import com.geecee.escapelauncher.core.domain.launcher.SetDefaultLauncherUseCase
+import com.geecee.escapelauncher.core.domain.managedprofiles.IsManagedProfileSupportedUseCase
+import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileExistsUseCase
+import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileType
 import com.geecee.escapelauncher.core.domain.repository.AppConfiguration
 import com.geecee.escapelauncher.core.domain.repository.android.AppsRepository
 import com.geecee.escapelauncher.core.domain.repository.android.SystemActionsRepository
@@ -47,7 +50,8 @@ data class MainSettingsUiState(
     val allowAnalytics: Boolean = DefaultSettings.ALLOW_ANALYTICS,
     val isDefaultLauncher: Boolean = false,
     val isAccessibilityServiceEnabled: Boolean = false,
-    val showHiddenAppsInSearch: Boolean = DefaultSettings.SHOW_HIDDEN_APPS_IN_SEARCH
+    val showHiddenAppsInSearch: Boolean = DefaultSettings.SHOW_HIDDEN_APPS_IN_SEARCH,
+    val hidePrivateSpace: Boolean = DefaultSettings.HIDE_PRIVATE_SPACE
 )
 
 @HiltViewModel
@@ -61,6 +65,8 @@ class MainSettingsPageViewModel @Inject constructor(
     private val weatherSettingsRepository: WeatherSettingsRepository,
     private val getIsDefaultLauncherUseCase: GetIsDefaultLauncherUseCase,
     private val setDefaultLauncherUseCase: SetDefaultLauncherUseCase,
+    private val managedProfileExistsUseCase: ManagedProfileExistsUseCase,
+    private val isManagedProfileSupportedUseCase: IsManagedProfileSupportedUseCase,
     systemActionsRepository: SystemActionsRepository,
     val appConfiguration: AppConfiguration
 ) : ViewModel() {
@@ -90,7 +96,8 @@ class MainSettingsPageViewModel @Inject constructor(
         launcherBehaviorRepository.allowAnalyitics,
         _isDefaultLauncher,
         systemActionsRepository.isAccessibilityServiceEnabled,
-        searchSettingsRepository.showHiddenAppsInSearch
+        searchSettingsRepository.showHiddenAppsInSearch,
+        launcherBehaviorRepository.hidePrivateSpace
     ) { args: Array<Any?> ->
         MainSettingsUiState(
             hapticFeedBackEnabled = args[0] as Boolean,
@@ -126,7 +133,8 @@ class MainSettingsPageViewModel @Inject constructor(
             allowAnalytics = args[18] as Boolean,
             isDefaultLauncher = args[19] as Boolean,
             isAccessibilityServiceEnabled = args[20] as Boolean,
-            showHiddenAppsInSearch = args[21] as Boolean
+            showHiddenAppsInSearch = args[21] as Boolean,
+            hidePrivateSpace = args[22] as Boolean
         )
     }.stateIn(
         scope = viewModelScope,
@@ -140,6 +148,14 @@ class MainSettingsPageViewModel @Inject constructor(
 
     fun getPromptDefaultLauncherIntent(): Intent {
         return setDefaultLauncherUseCase()
+    }
+
+    fun isPrivateSpaceSupported(): Boolean {
+        return isManagedProfileSupportedUseCase(ManagedProfileType.PrivateSpace)
+    }
+
+    fun privateSpaceExists(): Boolean {
+        return managedProfileExistsUseCase(ManagedProfileType.PrivateSpace)
     }
 
     init {
@@ -254,6 +270,9 @@ class MainSettingsPageViewModel @Inject constructor(
     fun setShowSearchBox(value: Boolean) {
         viewModelScope.launch {
             searchSettingsRepository.setShowSearchBox(value)
+            if (!value) {
+                launcherBehaviorRepository.setHidePrivateSpace(false)
+            }
         }
     }
 
@@ -286,6 +305,12 @@ class MainSettingsPageViewModel @Inject constructor(
     fun setShowHiddenAppsInSearch(value: Boolean) {
         viewModelScope.launch {
             searchSettingsRepository.setShowHiddenAppsInSearch(value)
+        }
+    }
+
+    fun setHidePrivateSpace(value: Boolean) {
+        viewModelScope.launch {
+            launcherBehaviorRepository.setHidePrivateSpace(value)
         }
     }
 }

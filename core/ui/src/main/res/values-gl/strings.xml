@@ -19,6 +19,8 @@
     <string name="private_space">Espazo Privado</string>
     <string name="private_space_settings">Axustes do Espazo Privado</string>
     <string name="private_space_search_term">pri</string>
+    <string name="hide_private_space">Ocultar Espazo Privado</string>
+    <string name="open_private_space">Abrir Espazo Privado</string>
 
 
     <!-- Work Profile strings -->

@@ -390,10 +390,24 @@ fun TabDisplay(
         56.dp + 30.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     val pagerState = rememberPagerState(
-        initialPage = 0, initialPageOffsetFraction = 0f, pageCount = { screens.size })
+        initialPage = selectedTabIndex.intValue.coerceIn(0, (screens.size - 1).coerceAtLeast(0)),
+        initialPageOffsetFraction = 0f,
+        pageCount = { screens.size }
+    )
 
-    LaunchedEffect(selectedTabIndex.intValue) {
-        pagerState.animateScrollToPage(selectedTabIndex.intValue)
+    LaunchedEffect(selectedTabIndex.intValue, screens.size) {
+        if (screens.isEmpty()) return@LaunchedEffect
+        val targetPage = selectedTabIndex.intValue.coerceIn(0, screens.lastIndex)
+        if (selectedTabIndex.intValue != targetPage) {
+            selectedTabIndex.intValue = targetPage
+        }
+        if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
+            if (pagerState.currentPage > screens.lastIndex) {
+                pagerState.scrollToPage(targetPage)
+            } else {
+                pagerState.animateScrollToPage(targetPage)
+            }
+        }
     }
 
     Box(modifier = modifier) {
@@ -430,7 +444,7 @@ fun TabDisplay(
                 }
         ) { page ->
             Box(Modifier.fillMaxSize()) {
-                screens[page].content(this, PaddingValues(bottom = topOfTabBarHeight))
+                screens.getOrNull(page)?.content?.invoke(this, PaddingValues(bottom = topOfTabBarHeight))
             }
         }
 

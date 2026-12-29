@@ -19,6 +19,8 @@
     <string name="private_space">Espacio Privado</string>
     <string name="private_space_settings">Ajustes del Espacio Privado</string>
     <string name="private_space_search_term">pri</string>
+    <string name="hide_private_space">Ocultar Espacio Privado</string>
+    <string name="open_private_space">Abrir Espacio Privado</string>
     <string name="work_profile">Apps de Trabajo</string>
     <string name="unpause">Reanudar</string>
     <string name="lock_work_profile">Pausar Apps de Trabajo</string>

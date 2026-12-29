@@ -44,6 +44,8 @@
     <string name="private_space">Private Space</string>
     <string name="private_space_settings">Private Space Settings</string>
     <string name="private_space_search_term">pri</string>
+    <string name="hide_private_space">Hide Private Space</string>
+    <string name="open_private_space">Open Private Space</string>
 
     <!-- Work Profile strings -->
     <string name="work_profile">Work Apps</string>

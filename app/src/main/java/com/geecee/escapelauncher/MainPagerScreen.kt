@@ -24,6 +24,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -96,6 +97,7 @@ fun MainPagerScreen(
     val hideScreenTimePage by viewModel.hideScreenTimePage.collectAsState()
     val doubleTapToLock by viewModel.doubleTapToLock.collectAsState(initial = DefaultSettings.DOUBLE_TAP_TO_LOCK)
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
+    val hidePrivateSpace by viewModel.hidePrivateSpace.collectAsState(initial = DefaultSettings.HIDE_PRIVATE_SPACE)
     val coroutineScope = rememberCoroutineScope()
     val appsListItems by appsListViewModel.appListItems.collectAsState()
     val apps by appsListViewModel.apps.collectAsState()
@@ -216,52 +218,84 @@ fun MainPagerScreen(
     // Generate Apps List tabs
     val isDefaultLauncher by viewModel.isDefaultLauncher.collectAsState()
     val canUseSecureFolder by appsListViewModel.canUseSecureFolder.collectAsStateWithLifecycle()
-    val appsListTabs = listOf(
-        if (canUseSecureFolder) {
-            TabbedScreen(
-                title = "Secure Folder", icon = Icons.Rounded.Lock, content = {
-                    SecureFolderButton(
-                        modifier = Modifier.fillMaxSize(),
-                        onWallpaper = showWallpaper
-                    ) {
-                        appsListViewModel.launchSecureFolderUseCase(context)
-                    }
-                })
-        } else {
-            null
-        },
-        if (isDefaultLauncher && Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && viewModel.managedProfileExists(
-                ManagedProfileType.PrivateSpace
-            )
-        ) {
-            TabbedScreen(
-                title = "Private", icon = Icons.Rounded.Lock, content = {
-                    PrivateSpace(
-                        modifier = Modifier.fillMaxSize(),
-                        onAppClick = { app -> handleAppClick(app) },
-                        onAppLongClick = { app -> handleAppLongClick(app) },
-                        onWallpaper = showWallpaper
-                    )
-                })
-        } else {
-            null
-        },
-        if (viewModel.isManagedProfileSupported(type = ManagedProfileType.WorkApps) && viewModel.managedProfileExists(
-                type = ManagedProfileType.WorkApps
-            )
-        ) {
-            TabbedScreen(
-                title = "Work", icon = Icons.Rounded.Work, content = {
-                    WorkApps(
-                        modifier = Modifier.fillMaxSize(),
-                        onWallpaper = showWallpaper,
-                        onAppClick = { app -> handleAppClick(app) },
-                        onAppLongClick = { app -> handleAppLongClick(app) })
-                })
-        } else {
-            null
+    val isPrivateSpaceAvailable = isDefaultLauncher &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+        viewModel.managedProfileExists(ManagedProfileType.PrivateSpace)
+    val effectiveHidePrivateSpace = hidePrivateSpace && showSearchBox
+
+    val selectedTabIndex = remember { mutableIntStateOf(0) }
+    var privateSpaceRevealed by remember { mutableStateOf(false) }
+
+    val showPrivateSpaceTab =
+        isPrivateSpaceAvailable && (!effectiveHidePrivateSpace || privateSpaceRevealed)
+
+    val secureFolderTab = if (canUseSecureFolder) {
+        TabbedScreen(
+            title = "Secure Folder", icon = Icons.Rounded.Lock, content = {
+                SecureFolderButton(
+                    modifier = Modifier.fillMaxSize(),
+                    onWallpaper = showWallpaper
+                ) {
+                    appsListViewModel.launchSecureFolderUseCase(context)
+                }
+            })
+    } else {
+        null
+    }
+    val privateSpaceTab = if (showPrivateSpaceTab) {
+        TabbedScreen(
+            title = "Private", icon = Icons.Rounded.Lock, content = {
+                PrivateSpace(
+                    modifier = Modifier.fillMaxSize(),
+                    onAppClick = { app -> handleAppClick(app) },
+                    onAppLongClick = { app -> handleAppLongClick(app) },
+                    onWallpaper = showWallpaper
+                )
+            })
+    } else {
+        null
+    }
+    val workTab = if (viewModel.isManagedProfileSupported(type = ManagedProfileType.WorkApps) && viewModel.managedProfileExists(
+            type = ManagedProfileType.WorkApps
+        )
+    ) {
+        TabbedScreen(
+            title = "Work", icon = Icons.Rounded.Work, content = {
+                WorkApps(
+                    modifier = Modifier.fillMaxSize(),
+                    onWallpaper = showWallpaper,
+                    onAppClick = { app -> handleAppClick(app) },
+                    onAppLongClick = { app -> handleAppLongClick(app) })
+            })
+    } else {
+        null
+    }
+    val appsListTabs = listOf(secureFolderTab, privateSpaceTab, workTab)
+    val privateSpaceTabIndex = 1 + listOfNotNull(secureFolderTab).size
+
+    // Reset reveal state when leaving Private Space or when hiding is no longer active
+    LaunchedEffect(selectedTabIndex.intValue, effectiveHidePrivateSpace, isPrivateSpaceAvailable) {
+        if (!effectiveHidePrivateSpace || !isPrivateSpaceAvailable) {
+            privateSpaceRevealed = false
+        } else if (privateSpaceRevealed && selectedTabIndex.intValue != privateSpaceTabIndex) {
+            privateSpaceRevealed = false
         }
-    )
+    }
+
+    // Keep selectedTabIndex valid and preserving the active tab when Private Space is hidden
+    var previousShowPrivateSpaceTab by remember { mutableStateOf(showPrivateSpaceTab) }
+    var previousPrivateSpaceTabIndex by remember { mutableIntStateOf(privateSpaceTabIndex) }
+    LaunchedEffect(showPrivateSpaceTab, privateSpaceTabIndex) {
+        if (previousShowPrivateSpaceTab && !showPrivateSpaceTab) {
+            if (selectedTabIndex.intValue == previousPrivateSpaceTabIndex) {
+                selectedTabIndex.intValue = 0
+            } else if (selectedTabIndex.intValue > previousPrivateSpaceTabIndex) {
+                selectedTabIndex.intValue -= 1
+            }
+        }
+        previousShowPrivateSpaceTab = showPrivateSpaceTab
+        previousPrivateSpaceTabIndex = privateSpaceTabIndex
+    }
 
     // Figure out where all the pages are
     val screenTimePageIndex = if (!hideScreenTimePage) 0 else -1
@@ -270,6 +304,7 @@ fun MainPagerScreen(
 
     // Some apps list stuff
     val isAppsListVisible = pagerState.currentPage == appsListPageIndex
+    val isAppsListSettledOff = pagerState.settledPage != appsListPageIndex
     val autoOpenSearch by appsListViewModel.searchAutoOpen.collectAsState(initial = DefaultSettings.SEARCH_AUTO_OPEN)
 
     // Tidy up apps list when it closes or opens
@@ -280,6 +315,17 @@ fun MainPagerScreen(
             bottomSheetViewModel.dismiss()
         } else if (autoOpenSearch) {
             appsListViewModel.onSearchExpandedChanged(true)
+        }
+    }
+
+    // Reset Private Space reveal and tab selection only after the outer pager settles off Apps List
+    // so tab changes never flicker mid-animation or slide back when reopening Apps List.
+    LaunchedEffect(isAppsListSettledOff) {
+        if (isAppsListSettledOff) {
+            privateSpaceRevealed = false
+            if (autoOpenSearch) {
+                selectedTabIndex.intValue = 0
+            }
         }
     }
 
@@ -315,6 +361,7 @@ fun MainPagerScreen(
 
             appsListPageIndex -> AppsListTabScreen(
                 scrollState = appsListScrollState,
+                selectedTabIndex = selectedTabIndex,
                 appsListTabs = appsListTabs,
                 handleAppClick = handleAppClick,
                 handleAppLongClick = handleAppLongClick,
@@ -328,6 +375,13 @@ fun MainPagerScreen(
                 showScreenTimeApp = showScreenTimeApp,
                 showWallpaper = showWallpaper,
                 autoOpenAppInSearch = autoOpenAppsInSearch,
+                isPrivateSpaceAvailable = isPrivateSpaceAvailable,
+                effectiveHidePrivateSpace = effectiveHidePrivateSpace,
+                onOpenPrivateSpace = {
+                    appsListViewModel.onSearchExpandedChanged(false)
+                    privateSpaceRevealed = true
+                    selectedTabIndex.intValue = privateSpaceTabIndex
+                },
                 onSearchExpandedChanged = { value -> appsListViewModel.onSearchExpandedChanged(value) },
                 onSearchTextChanged = { value -> appsListViewModel.onSearchTextChanged(value) })
         }

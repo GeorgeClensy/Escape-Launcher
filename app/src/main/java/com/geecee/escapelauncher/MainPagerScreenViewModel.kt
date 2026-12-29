@@ -55,6 +55,7 @@ class MainPagerScreenViewModel @Inject constructor(
     )
     val doubleTapToLock = launcherBehaviorRepository.doubleTapToLock
     val hapticFeedBackEnabled = launcherBehaviorRepository.hapticFeedBackEnabled
+    val hidePrivateSpace = launcherBehaviorRepository.hidePrivateSpace
 
     private val _isDefaultLauncher = MutableStateFlow(false)
     val isDefaultLauncher: StateFlow<Boolean> = _isDefaultLauncher.asStateFlow()

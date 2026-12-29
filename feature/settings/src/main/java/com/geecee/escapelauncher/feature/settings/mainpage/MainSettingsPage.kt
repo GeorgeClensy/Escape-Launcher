@@ -101,6 +101,10 @@ fun MainSettingsPage(
     }
 
     val isDefaultLauncher by mainSettingsPageViewModel.isDefaultLauncher.collectAsState()
+    val isPrivateSpaceAvailable = isDefaultLauncher &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+        mainSettingsPageViewModel.isPrivateSpaceSupported() &&
+        mainSettingsPageViewModel.privateSpaceExists()
 
     Box(
         Modifier
@@ -489,8 +493,23 @@ fun MainSettingsPage(
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.manage_open_challenges),
                     diagonalArrow = false,
-                    isBottomOfGroup = true,
+                    isBottomOfGroup = !isPrivateSpaceAvailable,
                     onClick = { onNavigate(AppNavKey.Settings.OpenChallenges) })
+            }
+
+            if (isPrivateSpaceAvailable) {
+                item(key = "hide_private_space") {
+                    SettingsSwitch(
+                        label = stringResource(R.string.hide_private_space),
+                        subtitle = "Type \"Private Space\" into search to show",
+                        checked = uiState.hidePrivateSpace && uiState.showSearchBox,
+                        enabled = uiState.showSearchBox,
+                        isBottomOfGroup = true,
+                        onCheckedChange = {
+                            mainSettingsPageViewModel.setHidePrivateSpace(it)
+                        }
+                    )
+                }
             }
 
             //Other

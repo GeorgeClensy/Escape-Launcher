@@ -8,24 +8,33 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.SoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import com.geecee.escapelauncher.core.model.InstalledApp
+import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.TabDisplay
 import com.geecee.escapelauncher.core.ui.composables.TabbedScreen
 import com.geecee.escapelauncher.core.ui.utils.doHapticFeedBack
 import com.geecee.escapelauncher.feature.appslist.AppListItem
 import com.geecee.escapelauncher.feature.appslist.AppsList
 
+private fun isPrivateSpaceQuery(query: String, localizedPrivateSpace: String): Boolean {
+    val trimmed = query.trim()
+    return trimmed.equals("private space", ignoreCase = true) ||
+        trimmed.equals(localizedPrivateSpace, ignoreCase = true)
+}
+
 @Composable
 fun AppsListTabScreen(
     scrollState: LazyListState,
+    selectedTabIndex: MutableIntState,
     appListItems: List<AppListItem>,
     apps: List<InstalledApp>,
     searchText: String,
@@ -35,6 +44,9 @@ fun AppsListTabScreen(
     showScreenTimeApp: Boolean,
     showWallpaper: Boolean,
     autoOpenAppInSearch: Boolean,
+    isPrivateSpaceAvailable: Boolean,
+    effectiveHidePrivateSpace: Boolean,
+    onOpenPrivateSpace: () -> Unit,
     onSearchExpandedChanged: (Boolean) -> Unit,
     onSearchTextChanged: (String) -> Unit,
     appsListTabs: List<TabbedScreen?>,
@@ -42,8 +54,13 @@ fun AppsListTabScreen(
     handleAppLongClick: (InstalledApp) -> Unit,
     hapticFeedbackEnabled: Boolean
 ) {
-    val selectedTabIndex = remember { mutableIntStateOf(0) }
     val haptics = LocalHapticFeedback.current
+    val localizedPrivateSpace = stringResource(R.string.private_space)
+    val showOpenPrivateSpaceButton =
+        isPrivateSpaceAvailable &&
+            effectiveHidePrivateSpace &&
+            searchExpanded &&
+            isPrivateSpaceQuery(searchText, localizedPrivateSpace)
 
     // This bit is responsible for closing the keyboard and the search box when you press back
     val isImeVisible = WindowInsets.isImeVisible
@@ -68,7 +85,10 @@ fun AppsListTabScreen(
             TabbedScreen(
                 title = "All Apps", icon = Icons.AutoMirrored.Rounded.List, content = { padding ->
                     AppsList(
-                        scrollState = scrollState, padding = padding,
+                        scrollState = scrollState,
+                        padding = padding,
+                        showOpenPrivateSpaceButton = showOpenPrivateSpaceButton,
+                        onOpenPrivateSpace = onOpenPrivateSpace,
                         onAppOpened = { app ->
                             handleAppClick(app)
                         },
@@ -93,7 +113,12 @@ fun AppsListTabScreen(
         },
         onSearchTextChanged = { query: String ->
             onSearchTextChanged(query)
-            if (autoOpenAppInSearch && query.length >= 2 && apps.size == 1) {
+            val willShowOpenPrivateSpaceButton =
+                isPrivateSpaceAvailable &&
+                    effectiveHidePrivateSpace &&
+                    searchExpanded &&
+                    isPrivateSpaceQuery(query, localizedPrivateSpace)
+            if (autoOpenAppInSearch && !willShowOpenPrivateSpaceButton && query.length >= 2 && apps.size == 1) {
                 handleAppClick(apps.first())
             }
         },

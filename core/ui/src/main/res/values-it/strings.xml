@@ -36,6 +36,8 @@
     <string name="private_space">Spazio Privato</string>
     <string name="private_space_settings">Impostazioni Spazio Privato</string>
     <string name="private_space_search_term">pri</string>
+    <string name="hide_private_space">Nascondi Spazio Privato</string>
+    <string name="open_private_space">Apri Spazio Privato</string>
 
     <!-- Work Profile strings -->
     <string name="work_profile">App di Lavoro</string>
