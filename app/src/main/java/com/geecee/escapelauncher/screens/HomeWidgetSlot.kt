@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -15,6 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.DefaultSettingsUi
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
+import com.geecee.escapelauncher.feature.newwidgets.computeWidgetOffsetDp
 
 @Composable
 fun HomeWidgetSlot(
@@ -28,12 +28,7 @@ fun HomeWidgetSlot(
     val widgetHostManager = viewModel.widgetHostManager
 
     val widgetOffset = remember(homeAlignment, widgetOffsetPref) {
-        val alignmentOffset = when (homeAlignment) {
-            Alignment.Start -> -8
-            Alignment.End -> 8
-            else -> 0
-        }
-        alignmentOffset + widgetOffsetPref.toInt()
+        computeWidgetOffsetDp(homeAlignment, widgetOffsetPref)
     }
 
     WidgetRenderer(

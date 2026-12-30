@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -56,4 +57,16 @@ fun WidgetRenderer(
             )
         }
     }
+}
+
+fun computeWidgetOffsetDp(
+    homeAlignment: Alignment.Horizontal,
+    widgetOffsetPref: Float
+): Int {
+    val alignmentOffset = when (homeAlignment) {
+        Alignment.Start -> -8
+        Alignment.End -> 8
+        else -> 0
+    }
+    return alignmentOffset + widgetOffsetPref.toInt()
 }
