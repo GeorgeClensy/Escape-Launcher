@@ -2,11 +2,14 @@ package com.geecee.escapelauncher.feature.newwidgets
 
 import android.appwidget.AppWidgetManager
 import android.util.Log
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 
 /**
@@ -50,7 +53,7 @@ fun WidgetRenderer(
         key(appWidgetId) {
             AndroidView(
                 factory = { view },
-                modifier = modifier,
+                modifier = modifier.clip(RoundedCornerShape(24.dp)),
                 update = {
                     //todo: do the updates
                 }
