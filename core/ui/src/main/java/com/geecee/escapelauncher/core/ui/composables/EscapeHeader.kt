@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -44,26 +44,37 @@ fun EscapeHeader(
 ) {
     Row(
         modifier = modifier
-            .clickable(onClick = { goBack() })
+            .clickable(
+                onClick = { goBack() }
+            )
             .padding(
                 0.dp, if (padding) {
                     128.dp
                 } else {
                     0.dp
-                }, 0.dp, 8.dp
+                }, 0.dp, 16.dp
             )
-            .height(70.dp) // Set a fixed height for the header
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         if (!hideBack) {
-            Icon(
-                Icons.AutoMirrored.Rounded.ArrowBack,
-                contentDescription = "Go Back",
-                tint = color,
-                modifier = Modifier
-                    .size(48.dp)
-                    .align(Alignment.CenterVertically)
-            )
-            Spacer(modifier = Modifier.width(5.dp))
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(40.dp),
+                shadowElevation = 0.dp
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = "Go Back",
+                    tint = color,
+                    modifier = Modifier
+                        .padding(8.dp)
+                        .align(Alignment.CenterVertically)
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
         }
         AutoResizingText(
             text = title,
@@ -95,8 +106,7 @@ fun EscapeSubhead(
             shape = CircleShape, colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            ), modifier = Modifier.bouncyClickable {}
-        ) {
+            ), modifier = Modifier.bouncyClickable {}) {
             Box(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp)
             ) {
@@ -109,6 +119,17 @@ fun EscapeSubhead(
         }
     }
 }
+
+@Preview
+@Composable
+private fun EscapeHeaderPreview() {
+    EscapeThemePreview {
+        EscapeHeader(
+            goBack = {}, title = "Title"
+        )
+    }
+}
+
 
 @Preview
 @Composable
