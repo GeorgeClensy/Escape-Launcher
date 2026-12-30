@@ -11,5 +11,5 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun SettingsSmallSpacer(modifier: Modifier = Modifier) {
-    Spacer(modifier = modifier.height(10.dp))
+    Spacer(modifier = modifier.height(8.dp))
 }

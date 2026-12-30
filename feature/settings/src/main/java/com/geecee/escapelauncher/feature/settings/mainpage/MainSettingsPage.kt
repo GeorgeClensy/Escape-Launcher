@@ -14,9 +14,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -105,9 +107,9 @@ fun MainSettingsPage(
 
     val isDefaultLauncher by mainSettingsPageViewModel.isDefaultLauncher.collectAsState()
     val isPrivateSpaceAvailable = isDefaultLauncher &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
-        mainSettingsPageViewModel.isPrivateSpaceSupported() &&
-        mainSettingsPageViewModel.privateSpaceExists()
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+            mainSettingsPageViewModel.isPrivateSpaceSupported() &&
+            mainSettingsPageViewModel.privateSpaceExists()
 
     Box(
         Modifier
@@ -130,11 +132,15 @@ fun MainSettingsPage(
 
             item(key = "not_default_launcher") {
                 AnimatedVisibility(!isDefaultLauncher, enter = fadeIn(), exit = fadeOut()) {
-                    NotDefaultLauncher {
-                        val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
-                        roleLauncher.launch(intent)
+                    Column {
+                        NotDefaultLauncher {
+                            val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
+                            roleLauncher.launch(intent)
+                        }
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
+
             }
 
             item(key = "notification_permissions") {
@@ -144,15 +150,23 @@ fun MainSettingsPage(
                         enter = fadeIn(),
                         exit = fadeOut()
                     ) {
-                        NotificationPermission {
-                            notificationPermissionController.requestOrOpenSettings()
+                        Column {
+                            NotificationPermission {
+                                notificationPermissionController.requestOrOpenSettings()
+                            }
+                            Spacer(modifier = Modifier.height(24.dp))
                         }
                     }
                 }
             }
 
             //General
-            item(key = "general_subhead") { EscapeSubhead(title = stringResource(id = R.string.general)) }
+            item(key = "general_subhead") {
+                EscapeSubhead(
+                    title = stringResource(id = R.string.general),
+                    topPadding = 0.dp
+                )
+            }
 
             item(key = "theme") {
                 SettingsNavigationItem(

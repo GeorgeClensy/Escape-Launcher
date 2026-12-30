@@ -138,7 +138,10 @@ fun ThemeOptions(
             }
 
             item(key = "background_header") {
-                EscapeSubhead(title = stringResource(R.string.background))
+                EscapeSubhead(
+                    title = stringResource(R.string.background),
+                    topPadding = 0.dp
+                )
             }
 
             item(key = "background_segmented_button") {

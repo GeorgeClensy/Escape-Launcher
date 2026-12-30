@@ -47,7 +47,7 @@ fun EscapeHeader(
             .clickable(onClick = { goBack() })
             .padding(
                 0.dp, if (padding) {
-                    120.dp
+                    128.dp
                 } else {
                     0.dp
                 }, 0.dp, 8.dp
@@ -81,22 +81,24 @@ fun EscapeHeader(
 @Composable
 fun EscapeSubhead(
     modifier: Modifier = Modifier,
-    topPadding: Dp = 30.dp,
+    topPadding: Dp = 24.dp,
     alignment: Arrangement.Horizontal = Arrangement.Start,
     title: String
 ) {
     Row(
-        modifier = modifier.padding(0.dp, topPadding, 0.dp, 2.dp).fillMaxWidth(),
+        modifier = modifier
+            .padding(0.dp, topPadding, 0.dp, 2.dp)
+            .fillMaxWidth(),
         horizontalArrangement = alignment
     ) {
         Card(
             shape = CircleShape, colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            ), modifier = Modifier.bouncyClickable{}
+            ), modifier = Modifier.bouncyClickable {}
         ) {
             Box(
-                modifier = Modifier.padding(16.dp, 10.dp, 16.dp, 10.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp)
             ) {
                 Text(
                     text = title,

@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun SettingsSpacer(
-    modifier: Modifier = Modifier, height: Dp = 30.dp
+    modifier: Modifier = Modifier, height: Dp = 24.dp
 ) {
     Spacer(modifier = modifier.height(height))
 }
