@@ -5,7 +5,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -28,14 +30,15 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun WallpaperCutoutBackground(
+    modifier: Modifier = Modifier,
     listState: LazyListState,
     showWallpaper: Boolean,
     showWallpaperCutout: Boolean,
     backProgress: Float,
     previewCornerRadius: Dp,
-    previewItemKey: String = "widget_renderer",
-    modifier: Modifier = Modifier
+    previewItemKey: String = "widget_renderer"
 ) {
+    val safeDrawing = WindowInsets.safeDrawing
     val backgroundColor = MaterialTheme.colorScheme.background
     val previewFallbackColor =
         MaterialTheme.colorScheme.surfaceContainerHigh // tweak this to whatever colour you want
@@ -77,12 +80,16 @@ internal fun WallpaperCutoutBackground(
                             listState.layoutInfo.visibleItemsInfo.find { it.key == previewItemKey }
 
                         if (previewItem != null) {
+                            val leftSafePx = safeDrawing.getLeft(this, layoutDirection).toFloat()
+                            val rightSafePx = safeDrawing.getRight(this, layoutDirection).toFloat()
                             val horizontalInset = 20.dp.toPx()
+
                             val rectTopLeft = Offset(
-                                x = horizontalInset, y = previewItem.offset.toFloat()
+                                x = leftSafePx + horizontalInset,
+                                y = previewItem.offset.toFloat()
                             )
                             val rectSize = Size(
-                                width = (size.width - horizontalInset * 2).coerceAtLeast(0f),
+                                width = (size.width - leftSafePx - rightSafePx - horizontalInset * 2).coerceAtLeast(0f),
                                 height = previewItem.size.toFloat()
                             )
                             val radius = CornerRadius(previewCornerRadius.toPx())

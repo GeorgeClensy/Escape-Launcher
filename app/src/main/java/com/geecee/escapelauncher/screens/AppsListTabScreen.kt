@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -33,6 +34,7 @@ private fun isPrivateSpaceQuery(query: String, localizedPrivateSpace: String): B
 
 @Composable
 fun AppsListTabScreen(
+    modifier: Modifier = Modifier,
     scrollState: LazyListState,
     selectedTabIndex: MutableIntState,
     appListItems: List<AppListItem>,
@@ -81,6 +83,7 @@ fun AppsListTabScreen(
     }
 
     TabDisplay(
+        modifier = modifier,
         screens = listOf(
             TabbedScreen(
                 title = "All Apps", icon = Icons.AutoMirrored.Rounded.List, content = { padding ->

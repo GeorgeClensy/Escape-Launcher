@@ -6,12 +6,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +56,7 @@ fun ScreenTimeDashboard(
             .fillMaxSize()
             .padding(15.dp, 0.dp)
             .verticalScroll(rememberScrollState())
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     ) {
         Spacer(Modifier.height(120.dp))
 
@@ -93,7 +99,7 @@ fun ScreenTimeDashboard(
 
         Spacer(Modifier.height(15.dp))
 
-        AppUsages(Modifier) {
+        AppUsages(Modifier.widthIn(max = 500.dp)) {
             if (appUsageUiList.isNotEmpty()) {
                 appUsageUiList.forEach { appUsageUi ->
                     AppUsage(

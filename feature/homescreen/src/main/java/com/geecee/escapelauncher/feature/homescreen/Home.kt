@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -130,11 +134,17 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(30.dp, 0.dp)
                 .nestedScroll(nestedScrollConnection)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         ) {
             //Top padding
             item {
                 val statusBarHeight = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
                 Spacer(modifier = Modifier.height(statusBarHeight))
+            }
+
+            // Just cleans things up a little, must be the same top and bottom, only noticeable if the sure has so much tat on their home screen that it fills the whole page
+            item {
+                Spacer(modifier = Modifier.height(32.dp))
             }
 
             //Clock
@@ -255,6 +265,11 @@ fun HomeScreen(
                         )
                     }
                 }
+            }
+
+            // Just cleans things up a little, must be the same top and bottom, only noticeable if the sure has so much tat on their home screen that it fills the whole page
+            item {
+                Spacer(modifier = Modifier.height(32.dp))
             }
 
             //Bottom Padding
