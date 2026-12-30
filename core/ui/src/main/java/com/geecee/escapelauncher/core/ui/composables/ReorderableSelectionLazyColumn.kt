@@ -1,21 +1,16 @@
 package com.geecee.escapelauncher.core.ui.composables
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,12 +19,10 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -54,9 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -69,9 +60,6 @@ import kotlinx.coroutines.delay
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.time.Duration.Companion.seconds
-
-private val GroupEdgeCornerRadius = 24.dp
-private val DefaultCornerRadius = 8.dp
 
 /**
  * A simplified reorderable selection column that recreates BulkManager functionality.
@@ -317,78 +305,71 @@ fun <T> ReorderableSelectionLazyColumn(
                         val hasTrailingButton = showItemActionButton || hasDragHandle
 
                         ReorderableItem(reorderableState, key = itemKey) { isDragging ->
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(IntrinsicSize.Min)
-                                    .then(if (!isDragging) Modifier.animateItem() else Modifier)
-                            ) {
-                                SettingsButton(
-                                    label = label(item),
-                                    onClick = {
-                                        val selectionBefore = localSelectedItems.toList()
-                                        if (isSelected) {
-                                            localSelectedItems.removeAll { id(it) == itemId }
-                                        } else {
-                                            localSelectedItems.add(item)
-                                        }
-                                        onItemSelected(item, isSelected)
-                                        registerUndo(
-                                            UndoAction.Toggle(
-                                                item = item,
-                                                selectionBefore = selectionBefore,
-                                                wasSelected = isSelected
-                                            )
+                            SettingsButton(
+                                label = label(item),
+                                onClick = {
+                                    val selectionBefore = localSelectedItems.toList()
+                                    if (isSelected) {
+                                        localSelectedItems.removeAll { id(it) == itemId }
+                                    } else {
+                                        localSelectedItems.add(item)
+                                    }
+                                    onItemSelected(item, isSelected)
+                                    registerUndo(
+                                        UndoAction.Toggle(
+                                            item = item,
+                                            selectionBefore = selectionBefore,
+                                            wasSelected = isSelected
                                         )
-                                    },
-                                    isTopOfGroup = isTopOfGroup,
-                                    isBottomOfGroup = isBottomOfGroup,
-                                    modifier = Modifier.weight(1f),
-                                    alwaysHardEndSide = hasTrailingButton
-                                )
-
-                                AnimatedVisibility(
-                                    visible = showItemActionButton,
-                                    enter = expandHorizontally(
-                                        animationSpec = tween(200), expandFrom = Alignment.End
-                                    ) + fadeIn(animationSpec = tween(200)),
-                                    exit = shrinkHorizontally(
-                                        animationSpec = tween(200), shrinkTowards = Alignment.End
-                                    ) + fadeOut(animationSpec = tween(200)),
-                                    modifier = Modifier.fillMaxHeight()
-                                ) {
-                                    TrailingIconButton(
-                                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
-                                        contentDescription = stringResource(R.string.action),
-                                        roundTopEnd = isTopOfGroup && !hasDragHandle,
-                                        roundBottomEnd = isBottomOfGroup && !hasDragHandle,
-                                        modifier = Modifier.clickable { onItemActionClick(item) })
-                                }
-
-                                AnimatedVisibility(
-                                    visible = hasDragHandle,
-                                    enter = expandHorizontally(
-                                        animationSpec = tween(200), expandFrom = Alignment.End
-                                    ) + fadeIn(animationSpec = tween(200)),
-                                    exit = shrinkHorizontally(
-                                        animationSpec = tween(200), shrinkTowards = Alignment.End
-                                    ) + fadeOut(animationSpec = tween(200)),
-                                    modifier = Modifier.fillMaxHeight()
-                                ) {
-                                    TrailingIconButton(
-                                        icon = Icons.Rounded.DragHandle,
-                                        contentDescription = stringResource(R.string.reorder),
-                                        roundTopEnd = isTopOfGroup,
-                                        roundBottomEnd = isBottomOfGroup,
-                                        modifier = Modifier.draggableHandle(
-                                            onDragStarted = {
-                                                dragStartSnapshot = localSelectedItems.toList()
-                                                undoVisible = false
-                                            })
                                     )
+                                },
+                                isTopOfGroup = isTopOfGroup,
+                                isBottomOfGroup = isBottomOfGroup,
+                                modifier = if (!isDragging) Modifier.animateItem() else Modifier,
+                                alwaysHardEndSide = hasTrailingButton,
+                                trailingContent = {
+                                    AnimatedVisibility(
+                                        visible = showItemActionButton,
+                                        enter = expandHorizontally(
+                                            animationSpec = tween(200), expandFrom = Alignment.End
+                                        ) + fadeIn(animationSpec = tween(200)),
+                                        exit = shrinkHorizontally(
+                                            animationSpec = tween(200), shrinkTowards = Alignment.End
+                                        ) + fadeOut(animationSpec = tween(200)),
+                                        modifier = Modifier.fillMaxHeight()
+                                    ) {
+                                        TrailingIconButton(
+                                            icon = Icons.AutoMirrored.Rounded.OpenInNew,
+                                            contentDescription = stringResource(R.string.action),
+                                            roundTopEnd = isTopOfGroup && !hasDragHandle,
+                                            roundBottomEnd = isBottomOfGroup && !hasDragHandle,
+                                            modifier = Modifier.clickable { onItemActionClick(item) })
+                                    }
+
+                                    AnimatedVisibility(
+                                        visible = hasDragHandle,
+                                        enter = expandHorizontally(
+                                            animationSpec = tween(200), expandFrom = Alignment.End
+                                        ) + fadeIn(animationSpec = tween(200)),
+                                        exit = shrinkHorizontally(
+                                            animationSpec = tween(200), shrinkTowards = Alignment.End
+                                        ) + fadeOut(animationSpec = tween(200)),
+                                        modifier = Modifier.fillMaxHeight()
+                                    ) {
+                                        TrailingIconButton(
+                                            icon = Icons.Rounded.DragHandle,
+                                            contentDescription = stringResource(R.string.reorder),
+                                            roundTopEnd = isTopOfGroup,
+                                            roundBottomEnd = isBottomOfGroup,
+                                            modifier = Modifier.draggableHandle(
+                                                onDragStarted = {
+                                                    dragStartSnapshot = localSelectedItems.toList()
+                                                    undoVisible = false
+                                                })
+                                        )
+                                    }
                                 }
-                            }
+                            )
                         }
                     }
                 }
@@ -474,56 +455,6 @@ private fun ListSearchBar(
         keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
         modifier = modifier.fillMaxWidth()
     )
-}
-
-@Composable
-private fun TrailingIconButton(
-    icon: ImageVector,
-    contentDescription: String,
-    roundTopEnd: Boolean,
-    roundBottomEnd: Boolean,
-    modifier: Modifier = Modifier
-) {
-    val topEndRadius by animateDpAsState(
-        targetValue = if (roundTopEnd) GroupEdgeCornerRadius else DefaultCornerRadius,
-        animationSpec = tween(200),
-        label = "topEndRadius"
-    )
-    val bottomEndRadius by animateDpAsState(
-        targetValue = if (roundBottomEnd) GroupEdgeCornerRadius else DefaultCornerRadius,
-        animationSpec = tween(200),
-        label = "bottomEndRadius"
-    )
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxHeight()
-    ) {
-        Spacer(modifier = Modifier.width(2.dp))
-
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .aspectRatio(1f)
-                .padding(vertical = 1.dp)
-                .clip(
-                    RoundedCornerShape(
-                        topStart = DefaultCornerRadius,
-                        topEnd = topEndRadius,
-                        bottomStart = DefaultCornerRadius,
-                        bottomEnd = bottomEndRadius
-                    )
-                )
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .then(modifier),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = MaterialTheme.colorScheme.onSurface
-            )
-        }
-    }
 }
 
 private fun selectedKey(id: Any) = "sel_$id"

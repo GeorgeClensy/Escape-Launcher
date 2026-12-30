@@ -5,9 +5,17 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -15,6 +23,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -40,7 +50,9 @@ import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.TrailingIconButton
 import com.geecee.escapelauncher.core.ui.composables.UndoBar
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSmallSpacer
 import com.geecee.escapelauncher.feature.newwidgets.WidgetAddFlow
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
 import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker
@@ -65,6 +77,7 @@ fun WidgetOptions(
     val widgetHeight by viewModel.widgetHeight.collectAsState(initial = DefaultSettings.WIDGET_HEIGHT)
     val widgetWidth by viewModel.widgetWidth.collectAsState(initial = DefaultSettings.WIDGET_WIDTH)
     val widgetId by viewModel.widgetId.collectAsState(initial = DefaultSettings.WIDGET_ID)
+    val hasWidget = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
 
     // Holds the removed widget's ID until permanently deleted or undone
     var pendingDeletedWidgetId by rememberSaveable {
@@ -144,58 +157,50 @@ fun WidgetOptions(
         ) {
             item(key = "header") { EscapeHeader(goBack = onBackClick, title = stringResource(R.string.widget)) }
 
-            item(key = "remove_widget") {
+            item(key = "select_widget") {
                 SettingsButton(
-                    label = stringResource(R.string.remove_widget),
+                    label = stringResource(R.string.select_widget),
                     isTopOfGroup = true,
-                    onClick = {
-                        if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-                            if (pendingDeletedWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
-                                pendingDeletedWidgetId != widgetId
-                            ) {
-                                viewModel.widgetHostManager.deleteWidgetId(pendingDeletedWidgetId)
-                            }
-                            pendingDeletedWidgetId = widgetId
-                            // Remove immediately so it's gone from both preview and home screen
-                            viewModel.setWidgetId(AppWidgetManager.INVALID_APPWIDGET_ID)
+                    isBottomOfGroup = true,
+                    alwaysHardEndSide = hasWidget,
+                    onClick = { showCustomPicker = true },
+                    trailingContent = {
+                        AnimatedVisibility(
+                            visible = hasWidget,
+                            enter = expandHorizontally(
+                                animationSpec = tween(200),
+                                expandFrom = Alignment.End
+                            ) + fadeIn(animationSpec = tween(200)),
+                            exit = shrinkHorizontally(
+                                animationSpec = tween(200),
+                                shrinkTowards = Alignment.End
+                            ) + fadeOut(animationSpec = tween(200)),
+                            modifier = Modifier.fillMaxHeight()
+                        ) {
+                            TrailingIconButton(
+                                icon = Icons.Rounded.Delete,
+                                contentDescription = stringResource(R.string.remove_widget),
+                                roundTopEnd = true,
+                                roundBottomEnd = true,
+                                modifier = Modifier.clickable {
+                                    if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                                        if (pendingDeletedWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
+                                            pendingDeletedWidgetId != widgetId
+                                        ) {
+                                            viewModel.widgetHostManager.deleteWidgetId(pendingDeletedWidgetId)
+                                        }
+                                        pendingDeletedWidgetId = widgetId
+                                        // Remove immediately so it's gone from both preview and home screen
+                                        viewModel.setWidgetId(AppWidgetManager.INVALID_APPWIDGET_ID)
+                                    }
+                                }
+                            )
                         }
                     }
                 )
             }
 
-            item(key = "select_widget") {
-                SettingsButton(
-                    label = stringResource(R.string.select_widget),
-                    isBottomOfGroup = true,
-                    onClick = { showCustomPicker = true }
-                )
-            }
-
-            item(key = "spacer1") { SettingsSpacer() }
-
-            if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-                item(key = "widget_renderer") {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        WidgetRenderer(
-                            appWidgetId = widgetId,
-                            widgetHostManager = viewModel.widgetHostManager,
-                            modifier = Modifier
-                                .offset {
-                                    IntOffset(
-                                        (widgetOffset.dp).toPx().toInt(), 0
-                                    )
-                                }
-                                .size(widgetWidth.dp, widgetHeight.dp)
-                        )
-                    }
-                }
-                item(key = "spacer2") { SettingsSpacer() }
-            }
+            item(key = "spacer1") { SettingsSmallSpacer() }
 
             // Offset slider
             item(key = "offset_slider") {
@@ -250,8 +255,30 @@ fun WidgetOptions(
                 )
             }
 
-            item(key = "spacer3") { SettingsSpacer() }
-            item(key = "spacer4") { SettingsSpacer() }
+            item(key = "spacer2") { SettingsSpacer() }
+
+            if (hasWidget) {
+                item(key = "widget_renderer") {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        WidgetRenderer(
+                            appWidgetId = widgetId,
+                            widgetHostManager = viewModel.widgetHostManager,
+                            modifier = Modifier
+                                .offset {
+                                    IntOffset(
+                                        (widgetOffset.dp).toPx().toInt(), 0
+                                    )
+                                }
+                                .size(widgetWidth.dp, widgetHeight.dp)
+                        )
+                    }
+                }
+            }
         }
 
         UndoBar(

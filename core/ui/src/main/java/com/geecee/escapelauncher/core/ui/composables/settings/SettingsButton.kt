@@ -3,7 +3,9 @@ package com.geecee.escapelauncher.core.ui.composables.settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,13 +24,15 @@ import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.ui.composables.AutoResizingText
 
 /**
- * Settings navigation item with label and arrow
+ * Settings navigation item with label and optional trailing content
  *
  * @param label The text to be shown
  * @param onClick When composable is clicked
  * @param isTopOfGroup Whether this item is at the top of a group of items, for corner rounding
  * @param isBottomOfGroup Whether this item is at the bottom of a group of items, for corner rounding
  * @param useAutoResize Whether to use the expensive AutoResizingText or a standard Text with ellipsis
+ * @param alwaysHardEndSide Whether to keep the end corners unrounded (e.g. when trailing content is visible)
+ * @param trailingContent Optional composable content displayed beside the button (such as a [com.geecee.escapelauncher.core.ui.composables.TrailingIconButton])
  */
 @Composable
 fun SettingsButton(
@@ -41,7 +45,8 @@ fun SettingsButton(
     isDisabled: Boolean = false,
     useAutoResize: Boolean = true,
     isSelected: Boolean = false,
-    alwaysHardEndSide: Boolean = false
+    alwaysHardEndSide: Boolean = false,
+    trailingContent: (@Composable RowScope.() -> Unit)? = null
 ) {
     // Define the base corner size
     val groupEdgeCornerRadius = 24.dp
@@ -80,50 +85,65 @@ fun SettingsButton(
         label = "contentColor"
     )
 
-    Card(
-        modifier = modifier
-            .padding(vertical = 1.dp),
-        shape = RoundedCornerShape(
-            topStart = topStartRadius,
-            topEnd = topEndRadius,
-            bottomEnd = bottomEndRadius,
-            bottomStart = bottomStartRadius
-        ),
-        colors = CardDefaults.cardColors(
-            containerColor = animatedContainerColor,
-            contentColor = animatedContentColor
-        ),
-        onClick = onClick,
-        enabled = !isDisabled
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 12.dp)
-                .height(48.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    val buttonCard: @Composable (Modifier) -> Unit = { cardModifier ->
+        Card(
+            modifier = cardModifier.padding(vertical = 1.dp),
+            shape = RoundedCornerShape(
+                topStart = topStartRadius,
+                topEnd = topEndRadius,
+                bottomEnd = bottomEndRadius,
+                bottomStart = bottomStartRadius
+            ),
+            colors = CardDefaults.cardColors(
+                containerColor = animatedContainerColor,
+                contentColor = animatedContentColor
+            ),
+            onClick = onClick,
+            enabled = !isDisabled
         ) {
-            if (useAutoResize) {
-                AutoResizingText(
-                    text = label,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontFamily = fontFamily
-                )
-            } else {
-                Text(
-                    text = label,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontFamily = fontFamily,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .height(48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (useAutoResize) {
+                    AutoResizingText(
+                        text = label,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontFamily = fontFamily
+                    )
+                } else {
+                    Text(
+                        text = label,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontFamily = fontFamily,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
+    }
+
+    if (trailingContent != null) {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            buttonCard(Modifier.weight(1f))
+            trailingContent()
+        }
+    } else {
+        buttonCard(modifier)
     }
 }
