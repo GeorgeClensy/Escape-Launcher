@@ -58,6 +58,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import androidx.compose.animation.EnterExitState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -67,6 +68,9 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.geecee.escapelauncher.core.common.DefaultSettings
+import com.geecee.escapelauncher.core.theme.motion.TRANSITION_DURATION
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @AndroidEntryPoint
 class MainHomeScreenActivity : ComponentActivity() {
@@ -239,8 +243,33 @@ class MainHomeScreenActivity : ComponentActivity() {
             }
         }
 
-        if(!showWallpaper){
+        var isWidgetCutoutActive by remember { mutableStateOf(false) }
+        val currentKey = backStack.lastOrNull()
+        val previousKey = backStack.getOrNull(backStack.lastIndex - 1)
+        val isInSettings = currentKey is AppNavKey.Settings
+        val isOnWidgetOptions = currentKey == AppNavKey.Settings.Widget
+
+        // Stays true inside sub-settings pages and for the duration of the pop back to MainSettingsPage
+        var keepSettingsBackdrop by remember { mutableStateOf(false) }
+        LaunchedEffect(currentKey, previousKey) {
+            when {
+                !isInSettings -> keepSettingsBackdrop = false
+                previousKey is AppNavKey.Settings -> keepSettingsBackdrop = true
+                else -> {
+                    delay(TRANSITION_DURATION.toLong().milliseconds)
+                    keepSettingsBackdrop = false
+                }
+            }
+        }
+
+        val showSettingsBackdrop = isInSettings &&
+                (previousKey is AppNavKey.Settings || keepSettingsBackdrop) &&
+                !(isOnWidgetOptions && isWidgetCutoutActive)
+
+        if (!showWallpaper) {
             Box(Modifier.background(color = MaterialTheme.colorScheme.surface).fillMaxSize())
+        } else if (showSettingsBackdrop) {
+            Box(Modifier.background(color = MaterialTheme.colorScheme.background).fillMaxSize())
         }
 
         Box(
@@ -311,6 +340,13 @@ class MainHomeScreenActivity : ComponentActivity() {
                         val showCutout = hasEntered &&
                                 transition.targetState == EnterExitState.Visible &&
                                 !isBackGestureInProgress
+
+                        LaunchedEffect(showCutout) {
+                            isWidgetCutoutActive = showCutout
+                        }
+                        DisposableEffect(Unit) {
+                            onDispose { isWidgetCutoutActive = false }
+                        }
 
                         WidgetOptions(
                             onBackClick = { backStack.removeLastOrNull() },

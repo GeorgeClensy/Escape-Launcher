@@ -15,36 +15,36 @@ sealed interface AppNavKey : NavKey {
 
     sealed interface Settings : AppNavKey {
         @Serializable
-        data object MainSettingsPage : AppNavKey
+        data object MainSettingsPage : Settings
 
         @Serializable
-        data object HiddenApps : AppNavKey
+        data object HiddenApps : Settings
 
         @Serializable
-        data object OpenChallenges : AppNavKey
+        data object OpenChallenges : Settings
 
         @Serializable
-        data object ChooseFont : AppNavKey
+        data object ChooseFont : Settings
 
         @Serializable
-        data object DevOptions : AppNavKey
+        data object DevOptions : Settings
 
         @Serializable
-        data object Theme : AppNavKey
+        data object Theme : Settings
 
         @Serializable
-        data object Widget : AppNavKey
+        data object Widget : Settings
 
         @Serializable
-        data object BulkHiddenApps : AppNavKey
+        data object BulkHiddenApps : Settings
 
         @Serializable
-        data object BulkFavouriteApps : AppNavKey
+        data object BulkFavouriteApps : Settings
 
         @Serializable
-        data object FontLicences : AppNavKey
+        data object FontLicences : Settings
 
         @Serializable
-        data object PrivacyPolicy : AppNavKey
+        data object PrivacyPolicy : Settings
     }
 }
