@@ -557,21 +557,6 @@ fun MainSettingsPage(
                 }
             }
 
-            item(key = "font_licences") {
-                SettingsNavigationItem(
-                    label = stringResource(R.string.font_licences),
-                    diagonalArrow = false,
-                    isBottomOfGroup = mainSettingsPageViewModel.appConfiguration.isFoss,
-                    onClick = {
-                        onNavigate(
-                            AppNavKey.Settings.LegalText(
-                                title = resources.getString(R.string.font_licences),
-                                text = loadTextFromAssets(context, "Font Licence.txt").orEmpty()
-                            )
-                        )
-                    })
-            }
-
             if (!mainSettingsPageViewModel.appConfiguration.isFoss) {
                 item(key = "privacy_policy") {
                     SettingsNavigationItem(

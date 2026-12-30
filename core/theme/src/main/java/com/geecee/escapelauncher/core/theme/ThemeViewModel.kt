@@ -41,12 +41,6 @@ class ThemeViewModel @Inject constructor(
 
     val font = appearanceRepository.font
 
-    fun setFont(value: String) {
-        viewModelScope.launch {
-            appearanceRepository.setFont(value)
-        }
-    }
-
     val blackBackground = appearanceRepository.blackBackground
 
     fun setBackgroundMode(showWallpaper: Boolean, blackBackground: Boolean) {

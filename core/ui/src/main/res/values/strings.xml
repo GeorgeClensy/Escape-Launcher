@@ -110,6 +110,7 @@
     <string name="apps_list_auto_search">Automatically Open Search</string>
     <string name="sponsor">Sponsor</string>
     <string name="font_licences">Font Licences</string>
+    <string name="font_licence">Font Licence</string>
     <string name="show_weather">Show Weather</string>
     <string name="choose_weather_app">Choose weather app</string>
     <string name="set_weather_app_in_settings">Set weather app in settings</string>
