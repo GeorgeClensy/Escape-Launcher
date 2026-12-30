@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.geecee.escapelauncher.core.common.stripDanglingMarks
 import com.geecee.escapelauncher.core.model.AppAction
 import com.geecee.escapelauncher.core.model.InstalledApp
 import com.geecee.escapelauncher.core.theme.EscapeThemePreview
@@ -126,7 +127,8 @@ fun HomeScreenBottomSheet(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(
                         modifier = Modifier.width(16.dp)
@@ -250,9 +252,12 @@ private fun AppShortcutItem(
         modifier = modifier
     ) {
         Text(
-            text = label,
+            text = label.stripDanglingMarks(),
             modifier = Modifier.padding(vertical = 8.dp, horizontal = 24.dp),
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
