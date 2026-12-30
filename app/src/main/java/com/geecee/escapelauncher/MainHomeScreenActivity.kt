@@ -45,11 +45,10 @@ import com.geecee.escapelauncher.feature.screentime.ScreenTimeViewModel
 import com.geecee.escapelauncher.feature.settings.devoptions.DevOptions
 import com.geecee.escapelauncher.feature.settings.favourites.BulkFavouritesManager
 import com.geecee.escapelauncher.feature.settings.font.ChooseFont
-import com.geecee.escapelauncher.feature.settings.font.FontLicenceDialog
 import com.geecee.escapelauncher.feature.settings.hiddenapps.BulkManageHiddenApps
+import com.geecee.escapelauncher.feature.settings.legaltext.LegalTextPage
 import com.geecee.escapelauncher.feature.settings.mainpage.MainSettingsPage
 import com.geecee.escapelauncher.feature.settings.openchallenges.OpenChallengeSettings
-import com.geecee.escapelauncher.feature.settings.privacypolicy.PrivacyPolicyDialog
 import com.geecee.escapelauncher.feature.settings.theme.ThemeOptions
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -357,15 +356,12 @@ class MainHomeScreenActivity : ComponentActivity() {
                     entry<AppNavKey.Settings.BulkFavouriteApps> {
                         BulkFavouritesManager()
                     }
-                    entry<AppNavKey.Settings.FontLicences> {
-                        FontLicenceDialog {
-                            backStack.removeLastOrNull()
-                        }
-                    }
-                    entry<AppNavKey.Settings.PrivacyPolicy> {
-                        PrivacyPolicyDialog {
-                            backStack.removeLastOrNull()
-                        }
+                    entry<AppNavKey.Settings.LegalText> { key ->
+                        LegalTextPage(
+                            title = key.title,
+                            text = key.text,
+                            goBack = { backStack.removeLastOrNull() }
+                        )
                     }
                 },
                 transitionSpec = {

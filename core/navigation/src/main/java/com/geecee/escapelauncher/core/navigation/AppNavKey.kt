@@ -42,9 +42,9 @@ sealed interface AppNavKey : NavKey {
         data object BulkFavouriteApps : Settings
 
         @Serializable
-        data object FontLicences : Settings
-
-        @Serializable
-        data object PrivacyPolicy : Settings
+        data class LegalText(
+            val title: String,
+            val text: String
+        ) : Settings
     }
 }

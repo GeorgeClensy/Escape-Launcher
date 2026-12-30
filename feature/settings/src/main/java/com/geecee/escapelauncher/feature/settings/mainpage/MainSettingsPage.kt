@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -44,6 +45,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.geecee.escapelauncher.core.common.configureStatusBar
+import com.geecee.escapelauncher.core.common.loadTextFromAssets
 import com.geecee.escapelauncher.core.navigation.AppNavKey
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
@@ -76,6 +78,7 @@ fun MainSettingsPage(
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
+    val resources = LocalResources.current
 
     val installedApps by mainSettingsPageViewModel.installedApps.collectAsState()
     val uiState by mainSettingsPageViewModel.uiState.collectAsState()
@@ -559,7 +562,14 @@ fun MainSettingsPage(
                     label = stringResource(R.string.font_licences),
                     diagonalArrow = false,
                     isBottomOfGroup = mainSettingsPageViewModel.appConfiguration.isFoss,
-                    onClick = { onNavigate(AppNavKey.Settings.FontLicences) })
+                    onClick = {
+                        onNavigate(
+                            AppNavKey.Settings.LegalText(
+                                title = resources.getString(R.string.font_licences),
+                                text = loadTextFromAssets(context, "Font Licence.txt").orEmpty()
+                            )
+                        )
+                    })
             }
 
             if (!mainSettingsPageViewModel.appConfiguration.isFoss) {
@@ -568,7 +578,14 @@ fun MainSettingsPage(
                         label = stringResource(id = R.string.read_privacy_policy),
                         diagonalArrow = false,
                         isBottomOfGroup = true,
-                        onClick = { onNavigate(AppNavKey.Settings.PrivacyPolicy) })
+                        onClick = {
+                            onNavigate(
+                                AppNavKey.Settings.LegalText(
+                                    title = resources.getString(R.string.read_privacy_policy),
+                                    text = loadTextFromAssets(context, "Privacy Policy.txt").orEmpty()
+                                )
+                            )
+                        })
                 }
             }
 

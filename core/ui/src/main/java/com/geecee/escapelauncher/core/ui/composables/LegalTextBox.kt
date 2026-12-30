@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,7 +21,7 @@ import com.geecee.escapelauncher.core.theme.EscapeThemePreview
 
 @Composable
 fun LegalTextBox(
-    modifier: Modifier = Modifier, text: String = ""
+    modifier: Modifier = Modifier, text: String = "", scrollable: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -30,12 +32,21 @@ fun LegalTextBox(
             )
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
+        val textModifier = if (scrollable) {
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(all = 20.dp)
+                .verticalScroll(rememberScrollState())
+        } else {
+            Modifier
+                .fillMaxWidth()
+                .padding(all = 20.dp)
+        }
         BasicText(
             text = text, style = TextStyle(
                 color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Justify, fontWeight = FontWeight.Normal
-            ), modifier = Modifier
-                .fillMaxWidth()
-                .padding(all = 20.dp)
+            ), modifier = textModifier
         )
     }
 }
