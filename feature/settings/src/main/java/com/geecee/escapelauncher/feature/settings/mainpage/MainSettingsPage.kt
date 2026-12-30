@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -70,7 +69,6 @@ fun MainSettingsPage(
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
-    val view = LocalView.current
 
     val installedApps by mainSettingsPageViewModel.installedApps.collectAsState()
     val uiState by mainSettingsPageViewModel.uiState.collectAsState()
@@ -182,7 +180,6 @@ fun MainSettingsPage(
                     checked = uiState.hapticFeedBackEnabled,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setHapticFeedback(it)
-                        view.isHapticFeedbackEnabled = it
                     })
             }
 

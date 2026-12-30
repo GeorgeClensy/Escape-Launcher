@@ -57,10 +57,16 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import androidx.compose.animation.EnterExitState
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import com.geecee.escapelauncher.core.common.DefaultSettings
 
 @AndroidEntryPoint
 class MainHomeScreenActivity : ComponentActivity() {
@@ -132,8 +138,23 @@ class MainHomeScreenActivity : ComponentActivity() {
         setContent {
             val destination = startDestination
             if (destination != null) {
-                EscapeTheme {
-                    SetupNavDisplay(destination)
+                // Set haptic feedback
+                val hapticEnabled by globalViewModel.hapticFeedBackEnabled.collectAsState(
+                    initial = DefaultSettings.HAPTIC_FEEDBACK
+                )
+                val view = LocalView.current
+                LaunchedEffect(hapticEnabled) {
+                    // Also covers non-Compose View calls in the main window
+                    view.isHapticFeedbackEnabled = hapticEnabled
+                }
+
+                val defaultHaptics = LocalHapticFeedback.current
+                CompositionLocalProvider(
+                    LocalHapticFeedback provides if (hapticEnabled) defaultHaptics else noOpHapticFeedback
+                ) {
+                    EscapeTheme {
+                        SetupNavDisplay(destination)
+                    }
                 }
             }
         }
@@ -322,5 +343,9 @@ class MainHomeScreenActivity : ComponentActivity() {
                 }
             )
         }
+    }
+
+    private val noOpHapticFeedback = object : HapticFeedback {
+        override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
     }
 }

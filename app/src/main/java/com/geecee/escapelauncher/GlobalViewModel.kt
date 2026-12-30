@@ -23,6 +23,7 @@ class GlobalViewModel @Inject constructor(
     val firstTime = onboardingRepository.firstTime
     val showStatusBar = appearanceRepository.showStatusBar
     val showWallpaper = appearanceRepository.showWallpaper
+    val hapticFeedBackEnabled = launcherBehaviorRepository.hapticFeedBackEnabled
 
     /**
      * The initialization state for the splash screen.
