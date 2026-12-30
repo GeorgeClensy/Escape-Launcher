@@ -7,8 +7,6 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,13 +37,10 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -65,7 +60,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
@@ -415,7 +409,7 @@ fun <T> ReorderableSelectionLazyColumn(
         UndoBar(
             visible = undoBarVisible,
             onUndo = ::performUndo,
-            bottomPadding = if (lessUndoButtonBottomPadding) 8.dp else 16.dp,
+            innerBottomPadding = if (lessUndoButtonBottomPadding) 8.dp else 16.dp,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .conditionalNavigationBarsPadding(enabled = !noUndoButtonNavigationBarPadding)
@@ -528,40 +522,6 @@ private fun TrailingIconButton(
                 contentDescription = contentDescription,
                 tint = MaterialTheme.colorScheme.onSurface
             )
-        }
-    }
-}
-
-@Composable
-private fun UndoBar(
-    visible: Boolean, onUndo: () -> Unit, bottomPadding: Dp, modifier: Modifier = Modifier
-) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = slideInVertically(initialOffsetY = { it / 2 }) + fadeIn(),
-        exit = slideOutVertically(targetOffsetY = { it / 2 }) + fadeOut(),
-        modifier = modifier
-    ) {
-        Surface(
-            modifier = Modifier.padding(
-                start = 16.dp, end = 16.dp, top = 12.dp, bottom = bottomPadding
-            ),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.inverseSurface,
-            contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-            shadowElevation = 3.dp
-        ) {
-            TextButton(
-                onClick = onUndo, colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.inversePrimary
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.undo),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(20.dp)
-                )
-            }
         }
     }
 }

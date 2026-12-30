@@ -71,6 +71,7 @@
     <string name="search_box">Search box</string>
     <string name="widget">Widget</string>
     <string name="remove_widget">Remove Widget</string>
+    <string name="widget_removed">Widget Removed</string>
     <string name="alignments">Alignments</string>
     <string name="choose_font">Choose Font</string>
     <string name="select_widget">Select Widget</string>

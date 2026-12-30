@@ -1,25 +1,35 @@
 package com.geecee.escapelauncher.feature.newwidgets.options
 
+import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -30,9 +40,12 @@ import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
+import com.geecee.escapelauncher.core.ui.composables.UndoBar
 import com.geecee.escapelauncher.feature.newwidgets.WidgetAddFlow
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
 import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Widget Setup screen
@@ -53,15 +66,51 @@ fun WidgetOptions(
     val widgetWidth by viewModel.widgetWidth.collectAsState(initial = DefaultSettings.WIDGET_WIDTH)
     val widgetId by viewModel.widgetId.collectAsState(initial = DefaultSettings.WIDGET_ID)
 
+    // Holds the removed widget's ID until permanently deleted or undone
+    var pendingDeletedWidgetId by rememberSaveable {
+        mutableIntStateOf(AppWidgetManager.INVALID_APPWIDGET_ID)
+    }
+    val undoVisible = pendingDeletedWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+
+    // Permanently delete after 4 seconds if not undone
+    LaunchedEffect(pendingDeletedWidgetId) {
+        val idToDelete = pendingDeletedWidgetId
+        if (idToDelete != AppWidgetManager.INVALID_APPWIDGET_ID) {
+            delay(4.seconds)
+            viewModel.widgetHostManager.deleteWidgetId(idToDelete)
+            pendingDeletedWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+        }
+    }
+
+    // Permanently delete when leaving this screen (ignoring screen rotation)
+    val context = LocalContext.current
+    val currentPendingId by rememberUpdatedState(pendingDeletedWidgetId)
+    DisposableEffect(Unit) {
+        onDispose {
+            val isChangingConfig = context.findActivity()?.isChangingConfigurations == true
+            if (!isChangingConfig && currentPendingId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                viewModel.widgetHostManager.deleteWidgetId(currentPendingId)
+                pendingDeletedWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+            }
+        }
+    }
+
     // Modular Widget Addition Flow
     selectedProviderInfo?.let { info ->
         WidgetAddFlow(
             providerInfo = info,
             onWidgetConfigured = { newId ->
-                // Delete old widget if it exists and is different
+                // Delete old active widget if it exists and is different
                 if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID && widgetId != newId) {
                     viewModel.widgetHostManager.deleteWidgetId(widgetId)
                 }
+                // Delete pending-deleted widget if replaced during the undo window
+                if (pendingDeletedWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
+                    pendingDeletedWidgetId != newId
+                ) {
+                    viewModel.widgetHostManager.deleteWidgetId(pendingDeletedWidgetId)
+                }
+                pendingDeletedWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
                 viewModel.setWidgetId(newId)
                 selectedProviderInfo = null
             },
@@ -101,7 +150,13 @@ fun WidgetOptions(
                     isTopOfGroup = true,
                     onClick = {
                         if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-                            viewModel.widgetHostManager.deleteWidgetId(widgetId)
+                            if (pendingDeletedWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
+                                pendingDeletedWidgetId != widgetId
+                            ) {
+                                viewModel.widgetHostManager.deleteWidgetId(pendingDeletedWidgetId)
+                            }
+                            pendingDeletedWidgetId = widgetId
+                            // Remove immediately so it's gone from both preview and home screen
                             viewModel.setWidgetId(AppWidgetManager.INVALID_APPWIDGET_ID)
                         }
                     }
@@ -198,5 +253,25 @@ fun WidgetOptions(
             item(key = "spacer3") { SettingsSpacer() }
             item(key = "spacer4") { SettingsSpacer() }
         }
+
+        UndoBar(
+            visible = undoVisible,
+            text = stringResource(R.string.widget_removed),
+            onUndo = {
+                val idToRestore = pendingDeletedWidgetId
+                if (idToRestore != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                    viewModel.setWidgetId(idToRestore)
+                    pendingDeletedWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+                }
+            },
+            innerBottomPadding = 16.dp,
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
+        )
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

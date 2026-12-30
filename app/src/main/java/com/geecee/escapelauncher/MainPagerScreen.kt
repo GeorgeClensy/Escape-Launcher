@@ -128,8 +128,6 @@ fun MainPagerScreen(
         doHapticFeedBack(haptics, hapticFeedbackEnabled)
     }
 
-    // Hides the bottom sheet when you go home
-
     // Handle app launch events from AppLaunchViewModel
     LaunchedEffect(appLaunchViewModel) {
         appLaunchViewModel.appLaunchedEvents.collect { packageName ->
