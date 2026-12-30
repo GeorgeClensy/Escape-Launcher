@@ -56,6 +56,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import androidx.compose.animation.EnterExitState
+import androidx.compose.runtime.remember
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import androidx.navigationevent.NavigationEventTransitionState
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 
 @AndroidEntryPoint
 class MainHomeScreenActivity : ComponentActivity() {
@@ -264,7 +269,33 @@ class MainHomeScreenActivity : ComponentActivity() {
                         ThemeOptions(goBack = { backStack.removeLastOrNull() })
                     }
                     entry<AppNavKey.Settings.Widget> {
-                        WidgetOptions(onBackClick = { backStack.removeLastOrNull() })
+                        // This is all to do with making the cutout and making it animate
+                        val transition = LocalNavAnimatedContentScope.current.transition
+                        val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
+                        val gestureState = dispatcher?.transitionState?.collectAsState()?.value
+                            ?: NavigationEventTransitionState.Idle
+                        val isBackGestureInProgress = gestureState is NavigationEventTransitionState.InProgress
+                        val backProgress = (gestureState as? NavigationEventTransitionState.InProgress)
+                            ?.latestEvent?.progress ?: 0f
+
+                        var hasEntered by remember { mutableStateOf(false) }
+                        LaunchedEffect(transition.currentState, transition.targetState) {
+                            if (transition.currentState == EnterExitState.Visible &&
+                                transition.targetState == EnterExitState.Visible
+                            ) {
+                                hasEntered = true
+                            }
+                        }
+
+                        val showCutout = hasEntered &&
+                                transition.targetState == EnterExitState.Visible &&
+                                !isBackGestureInProgress
+
+                        WidgetOptions(
+                            onBackClick = { backStack.removeLastOrNull() },
+                            showWallpaperCutout = showCutout,
+                            backProgress = backProgress
+                        )
                     }
                     entry<AppNavKey.Settings.BulkFavouriteApps> {
                         BulkFavouritesManager()

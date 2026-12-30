@@ -11,7 +11,6 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,17 +46,33 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.EscapeHeader
-import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
-import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
-import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import com.geecee.escapelauncher.core.ui.composables.TrailingIconButton
 import com.geecee.escapelauncher.core.ui.composables.UndoBar
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsButton
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSmallSpacer
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import com.geecee.escapelauncher.feature.newwidgets.WidgetAddFlow
 import com.geecee.escapelauncher.feature.newwidgets.WidgetRenderer
 import com.geecee.escapelauncher.feature.newwidgets.picker.CustomWidgetPicker
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.lerp
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Widget Setup screen
@@ -68,6 +83,8 @@ import kotlin.time.Duration.Companion.seconds
 fun WidgetOptions(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    showWallpaperCutout: Boolean = true,
+    backProgress: Float = 0f,
     viewModel: WidgetOptionsViewModel = hiltViewModel()
 ) {
     var showCustomPicker by remember { mutableStateOf(false) }
@@ -143,12 +160,92 @@ fun WidgetOptions(
         )
     }
 
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
+    val listState = rememberLazyListState()
+    val backgroundColor = MaterialTheme.colorScheme.background
+    val previewFallbackColor = MaterialTheme.colorScheme.surfaceContainerHigh // tweak this to whatever colour you want
+    val previewCornerRadius = 24.dp
+
+    // Fades the fallback colour out to reveal the wallpaper when settled
+    val fallbackAlpha = remember { Animatable(if (showWallpaperCutout) 0f else 1f) }
+    LaunchedEffect(showWallpaperCutout) {
+        if (showWallpaperCutout) {
+            delay(150.milliseconds) // let cancelled predictive back finish settling
+            fallbackAlpha.animateTo(0f, tween(200))
+        } else {
+            // Snap immediately so the wallpaper & previous screen never bleed through
+            fallbackAlpha.snapTo(1f)
+        }
+    }
+
+    // Tracks the gesture progress without snapping back to 0f on release when completing a swipe
+    val latchedBackProgress = remember { Animatable(0f) }
+    LaunchedEffect(showWallpaperCutout, backProgress) {
+        if (showWallpaperCutout) {
+            latchedBackProgress.animateTo(0f, tween(150))
+        } else if (backProgress > 0f) {
+            latchedBackProgress.snapTo(backProgress)
+        }
+    }
+
+    Box(modifier.fillMaxSize()) {
+        // Makes the wallpaper cutout
+        Spacer(
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawBehind {
+                    drawRect(color = backgroundColor)
+
+                    val previewItem = listState.layoutInfo.visibleItemsInfo
+                        .find { it.key == "widget_renderer" }
+
+                    if (previewItem != null) {
+                        val horizontalInset = 20.dp.toPx()
+                        val rectTopLeft = Offset(
+                            x = horizontalInset,
+                            y = previewItem.offset.toFloat()
+                        )
+                        val rectSize = Size(
+                            width = (size.width - horizontalInset * 2).coerceAtLeast(0f),
+                            height = previewItem.size.toFloat()
+                        )
+                        val radius = CornerRadius(previewCornerRadius.toPx())
+
+                        if (showWallpaperCutout && fallbackAlpha.value < 1f) {
+                            // Settled: show the real wallpaper
+                            drawRoundRect(
+                                color = Color.Transparent,
+                                topLeft = rectTopLeft,
+                                size = rectSize,
+                                cornerRadius = radius,
+                                blendMode = BlendMode.Clear
+                            )
+
+                            // Fade fallback colour away to reveal the wallpaper
+                            if (fallbackAlpha.value > 0f) {
+                                drawRoundRect(
+                                    color = previewFallbackColor.copy(alpha = fallbackAlpha.value),
+                                    topLeft = rectTopLeft,
+                                    size = rectSize,
+                                    cornerRadius = radius
+                                )
+                            }
+                        } else {
+                            // Pulling back / transitioning: wallpaper is gone instantly,
+                            // solid card colour blends into the screen background as you pull
+                            drawRoundRect(
+                                color = lerp(previewFallbackColor, backgroundColor, latchedBackProgress.value),
+                                topLeft = rectTopLeft,
+                                size = rectSize,
+                                cornerRadius = radius
+                            )
+                        }
+                    }
+                }
+        )
+
         LazyColumn(
+            state = listState,
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.Start,
             modifier = Modifier
@@ -262,6 +359,7 @@ fun WidgetOptions(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clip(RoundedCornerShape(previewCornerRadius))
                             .padding(vertical = 16.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -270,13 +368,17 @@ fun WidgetOptions(
                             widgetHostManager = viewModel.widgetHostManager,
                             modifier = Modifier
                                 .offset {
-                                    IntOffset(
-                                        (widgetOffset.dp).toPx().toInt(), 0
-                                    )
+                                    IntOffset((widgetOffset.dp).toPx().toInt(), 0)
                                 }
                                 .size(widgetWidth.dp, widgetHeight.dp)
                         )
                     }
+                }
+
+                item(key = "bottom_spacer") {
+                    Spacer(
+                        modifier = Modifier.navigationBarsPadding().height(16.dp)
+                    )
                 }
             }
         }
@@ -292,7 +394,9 @@ fun WidgetOptions(
                 }
             },
             innerBottomPadding = 16.dp,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
         )
     }
 }
