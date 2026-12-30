@@ -332,12 +332,13 @@ fun MainSettingsPage(
                 item(key = "double_tap_to_lock") {
                     SettingsSwitch(
                         label = stringResource(id = R.string.double_tap_to_lock),
-                        checked = uiState.doubleTapToLock,
+                        checked = uiState.doubleTapToLock && uiState.isAccessibilityServiceEnabled,
                         onCheckedChange = {
                             mainSettingsPageViewModel.setDoubleTapToLock(it)
                         },
                         isTopOfGroup = true,
-                        isBottomOfGroup = uiState.isAccessibilityServiceEnabled
+                        isBottomOfGroup = uiState.isAccessibilityServiceEnabled,
+                        enabled = uiState.isAccessibilityServiceEnabled
                     )
                 }
 
