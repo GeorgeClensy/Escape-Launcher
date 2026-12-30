@@ -440,7 +440,8 @@ fun MainSettingsPage(
                     isBottomOfGroup = false,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setAutomaticallyOpenAppsInSearch(it)
-                    })
+                    }
+                )
             }
 
             item(key = "search_hidden_items") {
