@@ -75,8 +75,8 @@
     <string name="alignments">Alignments</string>
     <string name="choose_font">Choose Font</string>
     <string name="select_widget">Select Widget</string>
-    <string name="manage_open_challenges">Manage App Countdown</string>
-    <string name="manage_hidden_apps">Manage Hidden Apps</string>
+    <string name="manage_open_challenges">Manage app countdowns</string>
+    <string name="manage_hidden_apps">Manage hidden apps</string>
     <string name="escape_launcher">Escape launcher</string>
     <string name="auto_open">Quick search</string>
     <string name="offset">Offset</string>
@@ -108,11 +108,13 @@
     <string name="show_hidden_apps_in_search">Show hidden apps in search</string>
     <string name="manage_favourite_apps">Manage favourite apps</string>
     <string name="apps_list_auto_search">Automatically Open Search</string>
+    <string name="quick_search_description">Automatically open apps in search if only one app matches search term</string>
     <string name="sponsor">Sponsor</string>
     <string name="font_licences">Font Licences</string>
     <string name="font_licence">Font Licence</string>
     <string name="show_weather">Show Weather</string>
     <string name="choose_weather_app">Choose weather app</string>
+    <string name="choose_weather_app_description">Select app to open when weather icon is tapped</string>
     <string name="set_weather_app_in_settings">Set weather app in settings</string>
     <string name="double_tap_to_lock">Double tap to lock</string>
     <string name="enable_accessibility">Grant Accessibility Permission</string>

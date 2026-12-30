@@ -292,7 +292,9 @@ fun MainSettingsPage(
                                 label = stringResource(id = R.string.choose_weather_app),
                                 diagonalArrow = false,
                                 isBottomOfGroup = true,
-                                onClick = { showWeatherAppPicker = true })
+                                onClick = { showWeatherAppPicker = true },
+                                subtitle = stringResource(R.string.choose_weather_app_description)
+                            )
                         }
                     }
                 }
@@ -433,14 +435,15 @@ fun MainSettingsPage(
                     })
             }
 
-            item(key = "auto_open_search") {
+            item(key = "quick_search") {
                 SettingsSwitch(
                     label = stringResource(id = R.string.auto_open),
                     checked = uiState.automaticallyOpenAppsInSearch,
                     isBottomOfGroup = false,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setAutomaticallyOpenAppsInSearch(it)
-                    }
+                    },
+                    subtitle = stringResource(R.string.quick_search_description)
                 )
             }
 
