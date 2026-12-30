@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher
 
-import android.content.Intent
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -16,9 +15,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Work
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -28,13 +24,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.core.util.Consumer
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -68,7 +62,6 @@ import kotlin.time.Duration.Companion.milliseconds
  * Main composable for home screen:
  * contains a pager with all the pages inside of it, contains bottom sheet, contains open challenge UI
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainPagerScreen(
     viewModel: MainPagerScreenViewModel = hiltViewModel(),
@@ -136,33 +129,6 @@ fun MainPagerScreen(
     }
 
     // Hides the bottom sheet when you go home
-    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
-    val activity = LocalActivity.current as? ComponentActivity
-    val currentHideSheet by rememberUpdatedState {
-        if (showBottomSheet) {
-            coroutineScope.launch {
-                sheetState.hide()
-            }.invokeOnCompletion {
-                if (!sheetState.isVisible) {
-                    bottomSheetViewModel.dismiss()
-                }
-            }
-        }
-    }
-    DisposableEffect(activity) {
-        if (activity == null) return@DisposableEffect onDispose {}
-
-        val listener = Consumer<Intent> { intent ->
-            if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)) {
-                currentHideSheet()
-            }
-        }
-        activity.addOnNewIntentListener(listener)
-
-        onDispose {
-            activity.removeOnNewIntentListener(listener)
-        }
-    }
 
     // Handle app launch events from AppLaunchViewModel
     LaunchedEffect(appLaunchViewModel) {
@@ -390,7 +356,6 @@ fun MainPagerScreen(
     // Single Parent-level Bottom Sheet
     ParentBottomSheetOverlay(
         visible = showBottomSheet && bottomSheetApp != null,
-        state = sheetState,
         app = bottomSheetApp,
         actions = bottomSheetActions,
         shortcutActions = bottomSheetShortcutActions,
