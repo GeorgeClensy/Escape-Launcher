@@ -1,5 +1,8 @@
 package com.geecee.escapelauncher.screens
 
+import android.appwidget.AppWidgetManager
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,7 +31,11 @@ fun HomeWidgetSlot(
     val widgetHostManager = viewModel.widgetHostManager
 
     val widgetOffset = remember(homeAlignment, widgetOffsetPref) {
-        computeWidgetOffsetDp(homeAlignment, widgetOffsetPref)
+        computeWidgetOffsetDp(widgetOffsetPref)
+    }
+
+    if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+        Spacer(Modifier.height(10.dp))
     }
 
     WidgetRenderer(
