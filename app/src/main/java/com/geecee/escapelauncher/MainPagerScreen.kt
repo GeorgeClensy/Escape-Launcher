@@ -73,7 +73,8 @@ fun MainPagerScreen(
     appsListViewModel: AppsListViewModel = hiltViewModel(),
     screenTimeViewModel: ScreenTimeViewModel = hiltViewModel(LocalActivity.current as ComponentActivity),
     bottomSheetViewModel: AppOptionsBottomSheetViewModel = hiltViewModel(),
-    appLaunchViewModel: AppLaunchViewModel = hiltViewModel()
+    appLaunchViewModel: AppLaunchViewModel = hiltViewModel(),
+    onOpenChallengeVisibleChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -113,6 +114,12 @@ fun MainPagerScreen(
     val bottomSheetActions by bottomSheetViewModel.bottomSheetActions.collectAsState()
     val bottomSheetShortcutActions by bottomSheetViewModel.shortcutActions.collectAsState()
     val openChallengeVisible by appLaunchViewModel.showOpenChallenge
+    LaunchedEffect(openChallengeVisible) {
+        onOpenChallengeVisibleChange(openChallengeVisible)
+    }
+    DisposableEffect(Unit) {
+        onDispose { onOpenChallengeVisibleChange(false) }
+    }
 
     val interactionSource = remember { MutableInteractionSource() }
 

@@ -247,6 +247,7 @@ class MainHomeScreenActivity : ComponentActivity() {
         }
 
         var isWidgetCutoutActive by remember { mutableStateOf(false) }
+        var isOpenChallengeVisible by remember { mutableStateOf(false) }
         val currentKey = backStack.lastOrNull()
         val previousKey = backStack.getOrNull(backStack.lastIndex - 1)
         val isInSettings = currentKey is AppNavKey.Settings
@@ -276,16 +277,12 @@ class MainHomeScreenActivity : ComponentActivity() {
         }
 
         // Keep status bar icons readable against the themed background (dark icons on a light surface)
-        val showWallpaperOnScreen = showWallpaper && currentKey == AppNavKey.Home
-        val useDarkStatusBarIcons = if (showWallpaperOnScreen) {
-            false
-        } else {
-            val barBackground = if (isInSettings) {
-                MaterialTheme.colorScheme.background
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-            barBackground.luminance() > 0.5f
+        val showWallpaperOnScreen = showWallpaper && currentKey == AppNavKey.Home && !isOpenChallengeVisible
+        val useDarkStatusBarIcons = when {
+            isOpenChallengeVisible -> MaterialTheme.colorScheme.primaryContainer.luminance() > 0.5f
+            showWallpaperOnScreen -> false
+            isInSettings -> MaterialTheme.colorScheme.background.luminance() > 0.5f
+            else -> MaterialTheme.colorScheme.surface.luminance() > 0.5f
         }
         val configuration = LocalConfiguration.current
         DisposableEffect(useDarkStatusBarIcons, configuration) {
@@ -324,7 +321,9 @@ class MainHomeScreenActivity : ComponentActivity() {
                 ),
                 entryProvider = entryProvider {
                     entry<AppNavKey.Home> {
-                        MainPagerScreen()
+                        MainPagerScreen(
+                            onOpenChallengeVisibleChange = { isOpenChallengeVisible = it }
+                        )
                     }
                     entry<AppNavKey.Onboarding> {
                         Onboarding()
