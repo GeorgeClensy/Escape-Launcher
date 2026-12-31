@@ -363,6 +363,7 @@ fun MainPagerScreen(
         app = bottomSheetApp,
         actions = bottomSheetActions,
         shortcutActions = bottomSheetShortcutActions,
+        useDarkStatusBarIcons = if (showWallpaper) false else null,
         onAppOpen = {
             handleAppClick(bottomSheetApp!!)
             coroutineScope.launch {

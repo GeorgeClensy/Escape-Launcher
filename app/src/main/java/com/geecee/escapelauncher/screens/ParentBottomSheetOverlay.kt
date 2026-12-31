@@ -24,6 +24,7 @@ fun ParentBottomSheetOverlay(
     app: InstalledApp?,
     actions: List<AppAction>,
     shortcutActions: List<AppAction>,
+    useDarkStatusBarIcons: Boolean? = null,
     onAppOpen: () -> Unit = {},
     onDismiss: () -> Unit
 ) {
@@ -64,6 +65,7 @@ fun ParentBottomSheetOverlay(
             onDismissRequest = { onDismiss() },
             shortcutActions = shortcutActions,
             sheetState = state,
+            useDarkStatusBarIcons = useDarkStatusBarIcons,
             onAppOpen = {
                 onAppOpen()
             }

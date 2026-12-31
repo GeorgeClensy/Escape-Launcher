@@ -24,6 +24,7 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,9 +57,12 @@ fun HomeScreenBottomSheet(
     app: InstalledApp,
     actions: List<AppAction>,
     shortcutActions: List<AppAction> = listOf(),
+    useDarkStatusBarIcons: Boolean? = null,
     onAppOpen: () -> Unit = {},
     onDismissRequest: () -> Unit
 ) {
+    val isLightSurface = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
@@ -65,6 +70,10 @@ fun HomeScreenBottomSheet(
             initialValue = SheetValue.Hidden,
             enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
         ),
+        properties = ModalBottomSheetProperties(
+            isAppearanceLightStatusBars = useDarkStatusBarIcons ?: isLightSurface,
+            isAppearanceLightNavigationBars = isLightSurface
+        )
     ) {
         Column(
             Modifier
