@@ -120,7 +120,7 @@ fun escapeType(fontFamily: FontFamily): Typography {
             fontFamily = fontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 28.sp,
-            lineHeight = 45.sp,
+            lineHeight = 30.sp,
             letterSpacing = 0.6.sp
         ), bodyLarge = TextStyle(
             fontFamily = fontFamily,
