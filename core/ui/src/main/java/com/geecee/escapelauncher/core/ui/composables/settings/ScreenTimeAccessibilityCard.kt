@@ -21,7 +21,7 @@ fun ScreenTimeAccessibilityCard(
         message = stringResource(R.string.enhanced_screen_time_description),
         icon = Icons.Rounded.HourglassEmpty,
         iconContentDescription = stringResource(R.string.enhanced_screen_time),
-        buttonText = stringResource(R.string.allow)
+        buttonText = stringResource(R.string.click_to_allow)
     )
 }
 

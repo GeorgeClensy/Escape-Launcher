@@ -123,7 +123,7 @@
     <string name="screen_lock_accessibility_service_label">Escape Launcher Screen lock</string>
     <string name="screen_time_accessibility_service_label">Escape Launcher Screen time</string>
     <string name="screen_time_accessibility_service_description">Detects which app is currently open to track screen time accurately. All data stays on your device and screen content is never read.</string>
-    <string name="enhance_screen_time">Enhance screen time tracking</string>
+    <string name="enhance_screen_time">Enhance screen time tratrcking</string>
     <string name="enhanced_screen_time">Enhanced screen time tracking</string>
     <string name="enhanced_screen_time_description">Use an optional accessibility service to track app switches accurately</string>
     <string name="enhanced_screen_time_enabled">Using accessibility service for accurate tracking</string>
@@ -158,7 +158,7 @@
     <string name="back">Back</string>
     <string name="done">Done</string>
     <string name="undo">Undo</string>
-    <string name="allow">Allow</string>
+    <string name="click_to_allow">Click to Allow</string>
 
     <!-- Reorderable selection lists -->
     <string name="selected_items">Selected</string>

@@ -21,7 +21,7 @@ fun NotificationPermission(
         message = stringResource(R.string.notifications_description),
         icon = Icons.Rounded.Notifications,
         iconContentDescription = stringResource(R.string.notification_permission),
-        buttonText = stringResource(R.string.allow)
+        buttonText = stringResource(R.string.click_to_allow)
     )
 }
 

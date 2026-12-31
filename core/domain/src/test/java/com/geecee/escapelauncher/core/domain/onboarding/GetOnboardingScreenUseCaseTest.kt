@@ -30,8 +30,7 @@ class GetOnboardingScreenUseCaseTest {
         assertTrue(screens.contains(OnboardingScreen.STATISTICS))
         assertTrue(screens.contains(OnboardingScreen.FAVORITES))
         assertTrue(screens.contains(OnboardingScreen.DEFAULT_LAUNCHER))
-        assertTrue(screens.contains(OnboardingScreen.LOCATION))
-        assertTrue(screens.contains(OnboardingScreen.NOTIFICATIONS))
+        assertTrue(screens.contains(OnboardingScreen.PERMISSIONS))
         assertTrue(screens.contains(OnboardingScreen.ANALYTICS))
         assertTrue(screens.contains(OnboardingScreen.ACCESSIBILITY))
         assertTrue(screens.contains(OnboardingScreen.FINISHED))
@@ -43,20 +42,18 @@ class GetOnboardingScreenUseCaseTest {
         useCase = GetOnboardingScreenUseCase(appConfiguration)
         val screens = useCase()
 
-        assertFalse(screens.contains(OnboardingScreen.LOCATION))
-        assertFalse(screens.contains(OnboardingScreen.NOTIFICATIONS))
+        assertFalse(screens.contains(OnboardingScreen.PERMISSIONS))
         assertFalse(screens.contains(OnboardingScreen.ANALYTICS))
         assertTrue(screens.contains(OnboardingScreen.ACCESSIBILITY))
     }
 
     @Test
-    fun `should omit NOTIFICATIONS screen when SDK is lower than 33`() {
+    fun `should still show PERMISSIONS screen when SDK is lower than 33`() {
         every { appConfiguration.sdkInt } returns 32
         useCase = GetOnboardingScreenUseCase(appConfiguration)
         val screens = useCase()
 
-        assertFalse(screens.contains(OnboardingScreen.NOTIFICATIONS))
-        assertTrue(screens.contains(OnboardingScreen.LOCATION))
+        assertTrue(screens.contains(OnboardingScreen.PERMISSIONS))
     }
 
     @Test
@@ -79,17 +76,16 @@ class GetOnboardingScreenUseCaseTest {
     }
 
     @Test
-    fun `should omit ANALYTICS, LOCATION, NOTIFICATIONS and ACCESSIBILITY when FOSS and SDK is lower than P`() {
+    fun `should omit ANALYTICS, PERMISSIONS and ACCESSIBILITY when FOSS and SDK is lower than P`() {
         every { appConfiguration.isFoss } returns true
         every { appConfiguration.sdkInt } returns 26
         useCase = GetOnboardingScreenUseCase(appConfiguration)
         val screens = useCase()
 
         assertFalse(screens.contains(OnboardingScreen.ANALYTICS))
-        assertFalse(screens.contains(OnboardingScreen.LOCATION))
-        assertFalse(screens.contains(OnboardingScreen.NOTIFICATIONS))
+        assertFalse(screens.contains(OnboardingScreen.PERMISSIONS))
         assertFalse(screens.contains(OnboardingScreen.ACCESSIBILITY))
-        
+
         // Verify mandatory screens still present
         assertTrue(screens.contains(OnboardingScreen.WELCOME))
         assertTrue(screens.contains(OnboardingScreen.FINISHED))
