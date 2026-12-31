@@ -300,9 +300,7 @@ fun MainPagerScreen(
     LaunchedEffect(isAppsListSettledOff) {
         if (isAppsListSettledOff) {
             privateSpaceRevealed = false
-            if (autoOpenSearch) {
-                selectedTabIndex.intValue = 0
-            }
+            selectedTabIndex.intValue = 0
         }
     }
 
