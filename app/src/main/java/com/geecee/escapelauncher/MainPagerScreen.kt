@@ -8,6 +8,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -92,6 +93,7 @@ fun MainPagerScreen(
     }
 
     val appsListScrollState = rememberLazyListState()
+    val screenTimeScrollState = rememberScrollState()
     val haptics = LocalHapticFeedback.current
     val hideScreenTimePage by viewModel.hideScreenTimePage.collectAsState()
     val doubleTapToLock by viewModel.doubleTapToLock.collectAsState(initial = DefaultSettings.DOUBLE_TAP_TO_LOCK)
@@ -279,6 +281,14 @@ fun MainPagerScreen(
     val homePageIndex = if (hideScreenTimePage) 0 else 1
     val appsListPageIndex = if (hideScreenTimePage) 1 else 2
 
+    // Scroll the screen time page back to the top once it is left
+    val isScreenTimeSettledOff = pagerState.settledPage != screenTimePageIndex
+    LaunchedEffect(isScreenTimeSettledOff) {
+        if (isScreenTimeSettledOff) {
+            screenTimeScrollState.scrollTo(0)
+        }
+    }
+
     // Some apps list stuff
     val isAppsListVisible = pagerState.currentPage == appsListPageIndex
     val isAppsListSettledOff = pagerState.settledPage != appsListPageIndex
@@ -322,7 +332,7 @@ fun MainPagerScreen(
             })
     ) { page ->
         when (page) {
-            screenTimePageIndex -> ScreenTimeDashboard()
+            screenTimePageIndex -> ScreenTimeDashboard(scrollState = screenTimeScrollState)
 
             homePageIndex -> HomeScreen(
                 onAppClick = handleAppClick,

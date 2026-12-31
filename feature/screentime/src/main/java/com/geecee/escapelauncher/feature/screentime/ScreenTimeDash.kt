@@ -2,6 +2,7 @@ package com.geecee.escapelauncher.feature.screentime
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -34,7 +35,8 @@ import com.geecee.escapelauncher.core.ui.composables.screentime.ScreenTime
  */
 @Composable
 fun ScreenTimeDashboard(
-    screenTimeViewModel: ScreenTimeViewModel = hiltViewModel(LocalActivity.current as ComponentActivity)
+    screenTimeViewModel: ScreenTimeViewModel = hiltViewModel(LocalActivity.current as ComponentActivity),
+    scrollState: ScrollState = rememberScrollState()
 ) {
     val todayUsage by screenTimeViewModel.totalUsage.collectAsState()
     val yesterdayUsage by screenTimeViewModel.yesterdayTotalUsage.collectAsState()
@@ -45,7 +47,7 @@ fun ScreenTimeDashboard(
         Modifier
             .fillMaxSize()
             .padding(16.dp, 0.dp)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         Spacer(Modifier.height(48.dp))
