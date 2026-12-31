@@ -25,11 +25,8 @@ fun AppUsages(
         modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(48.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
-        Column(
-            Modifier.padding(20.dp)
-        ) {
+        Column {
             content()
         }
     }

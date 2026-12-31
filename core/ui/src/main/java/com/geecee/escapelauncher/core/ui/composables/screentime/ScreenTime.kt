@@ -36,7 +36,7 @@ fun ScreenTime(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(100.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(20.dp)
         ,
     ) {

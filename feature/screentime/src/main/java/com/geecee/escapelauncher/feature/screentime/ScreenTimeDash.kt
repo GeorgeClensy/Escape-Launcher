@@ -54,50 +54,18 @@ fun ScreenTimeDashboard(
     Column(
         Modifier
             .fillMaxSize()
-            .padding(15.dp, 0.dp)
+            .padding(16.dp, 0.dp)
             .verticalScroll(rememberScrollState())
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
-        Spacer(Modifier.height(120.dp))
+        Spacer(Modifier.height(16.dp))
 
         ScreenTime(
             time = formatScreenTime(todayUsage),
             increased = todayUsage > yesterdayUsage
         )
 
-        Spacer(Modifier.height(15.dp))
-
-        Row(
-            Modifier
-                .widthIn(max = 400.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(15.dp)
-        ) {
-            val totalDayHours = 16
-            val totalMs = totalDayHours * 60L * 60 * 1000
-
-            val percentOfYourDayOnYourPhone = ((todayUsage.toDouble() / totalMs) * 100).toInt()
-            ScreenTimeInfoBox(
-                text = stringResource(R.string.of_your_day_spent_on_your_phone),
-                percent = ((todayUsage.toDouble() / totalMs) * 100).toInt(),
-                percentageColour = if (percentOfYourDayOnYourPhone < 10) escapeGreen else escapeRed,
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-            )
-
-            val percentHigherThanRec = screenTimeViewModel.calculateOveragePercentageUseCase(todayUsage)
-            ScreenTimeInfoBox(
-                text = stringResource(R.string.higher_we_rec),
-                percent = percentHigherThanRec,
-                percentageColour = if (percentHigherThanRec < 1) escapeGreen else escapeRed,
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-            )
-        }
-
-        Spacer(Modifier.height(15.dp))
+        Spacer(Modifier.height(16.dp))
 
         AppUsages(Modifier.widthIn(max = 500.dp)) {
             if (appUsageUiList.isNotEmpty()) {
@@ -107,7 +75,8 @@ fun ScreenTimeDashboard(
                         increased = appUsageUi.usageIncreased,
                         time = if (appUsageUi.totalTime > 60000) formatScreenTime(
                             appUsageUi.totalTime
-                        ) else "<1m"
+                        ) else "<1m",
+                        isTop = appUsageUi == appUsageUiList.first()
                     )
                 }
             } else {
@@ -120,10 +89,6 @@ fun ScreenTimeDashboard(
             }
         }
 
-        Spacer(Modifier.height(15.dp))
-
-        SettingsSpacer()
-        SettingsSpacer()
-
+        Spacer(Modifier.height(16.dp))
     }
 }
