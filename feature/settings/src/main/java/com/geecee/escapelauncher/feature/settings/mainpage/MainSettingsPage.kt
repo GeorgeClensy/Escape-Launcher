@@ -438,33 +438,37 @@ fun MainSettingsPage(
             item(key = "quick_search") {
                 SettingsSwitch(
                     label = stringResource(id = R.string.auto_open),
-                    checked = uiState.automaticallyOpenAppsInSearch,
+                    checked = uiState.automaticallyOpenAppsInSearch && uiState.showSearchBox,
                     isBottomOfGroup = false,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setAutomaticallyOpenAppsInSearch(it)
                     },
-                    subtitle = stringResource(R.string.quick_search_description)
+                    subtitle = stringResource(R.string.quick_search_description),
+                    enabled = uiState.showSearchBox
                 )
             }
 
             item(key = "search_hidden_items") {
                 SettingsSwitch(
                     label = stringResource(R.string.show_hidden_apps_in_search),
-                    checked = uiState.showHiddenAppsInSearch,
+                    checked = uiState.showHiddenAppsInSearch && uiState.showSearchBox,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setShowHiddenAppsInSearch(it)
-                    }
+                    },
+                    enabled = uiState.showSearchBox
                 )
             }
 
             item(key = "apps_list_auto_search") {
                 SettingsSwitch(
                     label = stringResource(id = R.string.apps_list_auto_search),
-                    checked = uiState.searchAutoOpen,
+                    checked = uiState.searchAutoOpen && uiState.showSearchBox,
                     isBottomOfGroup = true,
                     onCheckedChange = {
                         mainSettingsPageViewModel.setSearchAutoOpen(it)
-                    })
+                    },
+                    enabled = uiState.showSearchBox
+                )
             }
 
             //Screen time

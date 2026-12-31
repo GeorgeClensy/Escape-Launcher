@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -340,7 +339,7 @@ fun TabBar(
                 icon = screen.icon,
                 selected = selectedTabIndex.intValue == index,
                 showText = selectedTabIndex.intValue == index,
-                disabled = searchExpanded,
+                disabled = searchExpanded && showSearch,
                 onClick = {
                     selectedTabIndex.intValue = index
                 })
@@ -363,7 +362,6 @@ fun TabBar(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TabDisplay(
     modifier: Modifier = Modifier,
