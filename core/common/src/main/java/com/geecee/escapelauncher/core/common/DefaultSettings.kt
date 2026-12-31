@@ -56,6 +56,9 @@ object DefaultSettings {
     const val SEARCH_AUTO_OPEN = false
     const val AUTOMATICALLY_OPEN_APPS_IN_SEARCH = false
 
+    // Open Challenge
+    const val OPEN_CHALLENGE_DURATION = 20 // seconds (4s per step × 5 steps)
+
     // Misc
     const val DOUBLE_TAP_TO_LOCK = true
     const val HIDE_SCREEN_TIME_PAGE = false

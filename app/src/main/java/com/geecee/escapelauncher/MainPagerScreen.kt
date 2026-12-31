@@ -97,6 +97,7 @@ fun MainPagerScreen(
     val doubleTapToLock by viewModel.doubleTapToLock.collectAsState(initial = DefaultSettings.DOUBLE_TAP_TO_LOCK)
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val hidePrivateSpace by viewModel.hidePrivateSpace.collectAsState(initial = DefaultSettings.HIDE_PRIVATE_SPACE)
+    val openChallengeDuration by viewModel.openChallengeDuration.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val appsListItems by appsListViewModel.appListItems.collectAsState()
     val apps by appsListViewModel.apps.collectAsState()
@@ -382,13 +383,20 @@ fun MainPagerScreen(
     )
 
     // Open Challenge
-    OpenChallengeOverlay(hapticFeedbackEnabled = hapticFeedbackEnabled, onChallengeOpened = {
-        appsListViewModel.onSearchExpandedChanged(false)
-    }, visible = openChallengeVisible, onOpenApp = {
-        appLaunchViewModel.openApp(
-            app = appLaunchViewModel.pendingChallengeApp.value, overrideChallenge = true
-        )
-    }, onDismiss = {
-        appLaunchViewModel.dismissChallenge()
-    })
+    OpenChallengeOverlay(
+        hapticFeedbackEnabled = hapticFeedbackEnabled,
+        durationSeconds = openChallengeDuration,
+        onChallengeOpened = {
+            appsListViewModel.onSearchExpandedChanged(false)
+        },
+        visible = openChallengeVisible,
+        onOpenApp = {
+            appLaunchViewModel.openApp(
+                app = appLaunchViewModel.pendingChallengeApp.value, overrideChallenge = true
+            )
+        },
+        onDismiss = {
+            appLaunchViewModel.dismissChallenge()
+        }
+    )
 }

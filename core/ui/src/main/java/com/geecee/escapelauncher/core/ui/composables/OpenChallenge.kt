@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.utils.MorphShape
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -63,6 +64,7 @@ import kotlin.time.Duration.Companion.milliseconds
 fun OpenChallenge(
     modifier: Modifier = Modifier,
     enabled: Boolean,
+    durationSeconds: Int = DefaultSettings.OPEN_CHALLENGE_DURATION,
     shapes: List<RoundedPolygon> = listOf(
         MaterialShapes.Cookie9Sided,
         MaterialShapes.SoftBurst,
@@ -78,6 +80,11 @@ fun OpenChallenge(
     val steps = listOf("5", "4", "3", "2", "1")
     val shapeSize = 200.dp
     val minScale = 0.75f
+
+    val gapDurationMs = 1000L
+    val totalDurationMs = durationSeconds.coerceAtLeast(DefaultSettings.OPEN_CHALLENGE_DURATION) * 1000L
+    val stepDurationMs = totalDurationMs / steps.size
+    val holdDurationMs = (stepDurationMs - gapDurationMs).coerceAtLeast(1000L)
 
     var stepIndex by rememberSaveable { mutableIntStateOf(0) }
     var showText by rememberSaveable { mutableStateOf(true) }
@@ -114,11 +121,11 @@ fun OpenChallenge(
 
         while (stepIndex < steps.size - 1) {
             if (showText) {
-                delay(3000.milliseconds)
+                delay(holdDurationMs.milliseconds)
                 showText = false
             }
 
-            delay(1000.milliseconds)
+            delay(gapDurationMs.milliseconds)
             stepIndex++
             showText = true
             if (enabled) {
@@ -128,7 +135,7 @@ fun OpenChallenge(
 
         // Final step ("1"): hold, then fade out the number as the shape zooms to fill the screen
         if (showText) {
-            delay(3000.milliseconds)
+            delay(holdDurationMs.milliseconds)
             showText = false
         }
         isExpanding = true
@@ -139,7 +146,7 @@ fun OpenChallenge(
         if (isExpanding || stepIndex >= steps.size) return@LaunchedEffect
 
         if (stepIndex == toShapeIndex) {
-            val remainingMs = if (showText) 4000 else 1000
+            val remainingMs = (if (showText) stepDurationMs else gapDurationMs).toInt()
             scale.animateTo(
                 targetValue = minScale,
                 animationSpec = tween(durationMillis = remainingMs, easing = LinearEasing)
@@ -167,7 +174,10 @@ fun OpenChallenge(
                 scale.animateTo(1f, bounceOutSpec)
                 scale.animateTo(
                     targetValue = minScale,
-                    animationSpec = tween(durationMillis = 3200, easing = LinearEasing)
+                    animationSpec = tween(
+                        durationMillis = (holdDurationMs + 200L).toInt(),
+                        easing = LinearEasing
+                    )
                 )
             }
         }

@@ -10,7 +10,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -42,6 +41,7 @@ fun SettingsSlider(
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int,
+    resetButtonEnabled: Boolean = true,
     onReset: () -> Unit,
     isTopOfGroup: Boolean = false,
     isBottomOfGroup: Boolean = false,
@@ -62,18 +62,17 @@ fun SettingsSlider(
         alwaysHardEndSide = alwaysHardEndSide
     ) {
         Slider(
-            state = rememberSliderState(
-                value = value,
-                steps = steps,
-                trackRange = valueRange
-            ),
+            value = value,
             onValueChange = onValueChange,
+            valueRange = valueRange,
+            steps = steps,
             modifier = Modifier
                 .weight(1.5f)
-                .padding(start = 8.dp, end = 16.dp),
+                .padding(start = 8.dp, end = if(resetButtonEnabled) 16.dp else 0.dp),
             enabled = enabled
         )
 
+        if(resetButtonEnabled) {
         Icon(
             imageVector = Icons.Rounded.Refresh,
             contentDescription = resetButtonContentDescription,
@@ -83,5 +82,6 @@ fun SettingsSlider(
                 .clickable(enabled = enabled, onClick = onReset),
             tint = LocalContentColor.current
         )
+            }
     }
 }

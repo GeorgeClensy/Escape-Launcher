@@ -7,12 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.ui.composables.OpenChallenge
 
 @Composable
 fun OpenChallengeOverlay(
     visible: Boolean,
     hapticFeedbackEnabled: Boolean,
+    durationSeconds: Int = DefaultSettings.OPEN_CHALLENGE_DURATION,
     onChallengeOpened: () -> Unit = {},
     onOpenApp: () -> Unit,
     onDismiss: () -> Unit
@@ -31,10 +33,15 @@ fun OpenChallengeOverlay(
     AnimatedVisibility(
         visible = visible, enter = fadeIn(), exit = fadeOut()
     ) {
-        OpenChallenge(enabled = hapticFeedbackEnabled, openApp = {
-            onOpenApp()
-        }, goBack = {
-            onDismiss()
-        })
+        OpenChallenge(
+            enabled = hapticFeedbackEnabled,
+            durationSeconds = durationSeconds,
+            openApp = {
+                onOpenApp()
+            },
+            goBack = {
+                onDismiss()
+            }
+        )
     }
 }

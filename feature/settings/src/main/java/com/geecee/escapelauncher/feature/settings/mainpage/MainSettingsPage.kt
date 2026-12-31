@@ -44,6 +44,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.common.configureStatusBar
 import com.geecee.escapelauncher.core.common.loadTextFromAssets
 import com.geecee.escapelauncher.core.navigation.AppNavKey
@@ -55,12 +56,14 @@ import com.geecee.escapelauncher.core.ui.composables.settings.NotDefaultLauncher
 import com.geecee.escapelauncher.core.ui.composables.settings.NotificationPermission
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsNavigationItem
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSingleChoiceSegmentedButtons
+import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSmallSpacer
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSwitch
 import com.geecee.escapelauncher.core.ui.utils.rememberLocationPermissionController
 import com.geecee.escapelauncher.core.ui.utils.rememberNotificationPermissionController
 import com.geecee.escapelauncher.feature.settings.weather.WeatherAppPicker
+import kotlin.math.roundToInt
 
 /**
  * Fist page of settings, contains navigation to all the other pages
@@ -524,6 +527,31 @@ fun MainSettingsPage(
                     diagonalArrow = false,
                     isBottomOfGroup = !isPrivateSpaceAvailable,
                     onClick = { onNavigate(AppNavKey.Settings.OpenChallenges) })
+            }
+
+            item(key = "open_challenge_length") {
+                SettingsSlider(
+                    label = stringResource(R.string.countdown_duration),
+                    subtitle = "${uiState.openChallengeDuration}s",
+                    value = uiState.openChallengeDuration
+                        .coerceIn(DefaultSettings.OPEN_CHALLENGE_DURATION, 60)
+                        .toFloat(),
+                    onValueChange = { newValue ->
+                        val rounded = newValue.roundToInt()
+                        if (rounded != uiState.openChallengeDuration) {
+                            mainSettingsPageViewModel.setOpenChallengeDuration(rounded)
+                        }
+                    },
+                    valueRange = DefaultSettings.OPEN_CHALLENGE_DURATION.toFloat()..60f,
+                    steps = 7, // 20, 25, 30, 35, 40, 45, 50, 55, 60s
+                    onReset = {
+                        mainSettingsPageViewModel.setOpenChallengeDuration(
+                            DefaultSettings.OPEN_CHALLENGE_DURATION
+                        )
+                    },
+                    resetButtonContentDescription = stringResource(R.string.reset_to_default),
+                    resetButtonEnabled = false
+                )
             }
 
             if (isPrivateSpaceAvailable) {

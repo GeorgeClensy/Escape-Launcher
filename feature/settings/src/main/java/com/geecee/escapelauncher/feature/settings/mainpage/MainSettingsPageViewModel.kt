@@ -51,7 +51,8 @@ data class MainSettingsUiState(
     val isDefaultLauncher: Boolean = false,
     val isAccessibilityServiceEnabled: Boolean = false,
     val showHiddenAppsInSearch: Boolean = DefaultSettings.SHOW_HIDDEN_APPS_IN_SEARCH,
-    val hidePrivateSpace: Boolean = DefaultSettings.HIDE_PRIVATE_SPACE
+    val hidePrivateSpace: Boolean = DefaultSettings.HIDE_PRIVATE_SPACE,
+    val openChallengeDuration: Int = DefaultSettings.OPEN_CHALLENGE_DURATION
 )
 
 @HiltViewModel
@@ -97,7 +98,8 @@ class MainSettingsPageViewModel @Inject constructor(
         _isDefaultLauncher,
         systemActionsRepository.isAccessibilityServiceEnabled,
         searchSettingsRepository.showHiddenAppsInSearch,
-        launcherBehaviorRepository.hidePrivateSpace
+        launcherBehaviorRepository.hidePrivateSpace,
+        launcherBehaviorRepository.openChallengeDuration
     ) { args: Array<Any?> ->
         MainSettingsUiState(
             hapticFeedBackEnabled = args[0] as Boolean,
@@ -134,7 +136,8 @@ class MainSettingsPageViewModel @Inject constructor(
             isDefaultLauncher = args[19] as Boolean,
             isAccessibilityServiceEnabled = args[20] as Boolean,
             showHiddenAppsInSearch = args[21] as Boolean,
-            hidePrivateSpace = args[22] as Boolean
+            hidePrivateSpace = args[22] as Boolean,
+            openChallengeDuration = args[23] as Int
         )
     }.stateIn(
         scope = viewModelScope,
@@ -313,4 +316,11 @@ class MainSettingsPageViewModel @Inject constructor(
             launcherBehaviorRepository.setHidePrivateSpace(value)
         }
     }
+
+    fun setOpenChallengeDuration(seconds: Int) {
+        viewModelScope.launch {
+            launcherBehaviorRepository.setOpenChallengeDuration(seconds)
+        }
+    }
+
 }

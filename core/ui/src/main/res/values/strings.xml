@@ -106,6 +106,7 @@
     <string name="manage_favourite_apps">Manage favourite apps</string>
     <string name="manage_hidden_apps">Manage hidden apps</string>
     <string name="manage_open_challenges">Manage app countdowns</string>
+    <string name="countdown_duration">Countdown duration</string>
 
     <!-- Permissions and accessibility -->
     <string name="accessibility_title">Screen lock permission</string>

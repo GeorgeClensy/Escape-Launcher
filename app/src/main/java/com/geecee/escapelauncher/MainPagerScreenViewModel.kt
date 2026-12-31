@@ -2,6 +2,7 @@ package com.geecee.escapelauncher
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.domain.launcher.GetIsDefaultLauncherUseCase
 import com.geecee.escapelauncher.core.domain.managedprofiles.IsManagedProfileSupportedUseCase
 import com.geecee.escapelauncher.core.domain.managedprofiles.ManagedProfileExistsUseCase
@@ -56,6 +57,12 @@ class MainPagerScreenViewModel @Inject constructor(
     val doubleTapToLock = launcherBehaviorRepository.doubleTapToLock
     val hapticFeedBackEnabled = launcherBehaviorRepository.hapticFeedBackEnabled
     val hidePrivateSpace = launcherBehaviorRepository.hidePrivateSpace
+    val openChallengeDuration: StateFlow<Int> =
+        launcherBehaviorRepository.openChallengeDuration.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = DefaultSettings.OPEN_CHALLENGE_DURATION
+        )
 
     private val _isDefaultLauncher = MutableStateFlow(false)
     val isDefaultLauncher: StateFlow<Boolean> = _isDefaultLauncher.asStateFlow()

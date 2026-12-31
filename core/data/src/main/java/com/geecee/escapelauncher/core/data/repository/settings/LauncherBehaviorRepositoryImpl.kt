@@ -29,4 +29,11 @@ class LauncherBehaviorRepositoryImpl @Inject constructor(
     override suspend fun setHidePrivateSpace(enabled: Boolean) {
         dataStore.edit { it[PreferencesKeys.HIDE_PRIVATE_SPACE] = enabled }
     }
+    override val openChallengeDuration: Flow<Int> =
+        dataStore.data.map {
+            it[PreferencesKeys.OPEN_CHALLENGE_DURATION] ?: DefaultSettings.OPEN_CHALLENGE_DURATION
+        }
+    override suspend fun setOpenChallengeDuration(seconds: Int) {
+        dataStore.edit { it[PreferencesKeys.OPEN_CHALLENGE_DURATION] = seconds }
+    }
 }

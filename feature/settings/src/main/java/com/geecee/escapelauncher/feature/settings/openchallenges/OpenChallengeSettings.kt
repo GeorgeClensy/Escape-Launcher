@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.ReorderableSelectionLazyColumn
 
 @Composable
@@ -29,7 +30,7 @@ fun OpenChallengeSettings(
         selectedItems = installedApps.filter { item -> openChallengeAppIds.any { it.packageName == item.packageName } },
         id = { it.packageName },
         label = { it.displayName },
-        title = stringResource(com.geecee.escapelauncher.core.ui.R.string.manage_open_challenges),
+        title = stringResource(R.string.manage_open_challenges),
         onBackClicked = {
             openChallengeViewModel.navRouter.popBackStack()
         },
