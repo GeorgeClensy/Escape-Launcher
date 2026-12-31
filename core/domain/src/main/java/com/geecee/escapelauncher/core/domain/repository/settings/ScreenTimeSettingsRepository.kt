@@ -9,4 +9,6 @@ interface ScreenTimeSettingsRepository {
     suspend fun setShowScreenTimeApp(enabled: Boolean)
     val hideScreenTimePage: Flow<Boolean>
     suspend fun setHideScreenTimePage(enabled: Boolean)
+    val dayStartHour: Flow<Int>
+    suspend fun setDayStartHour(hour: Int)
 }

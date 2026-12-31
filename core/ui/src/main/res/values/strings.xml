@@ -120,6 +120,12 @@
     <string name="weather_requires_location">Your location is required to display the correct weather on your home screen.</string>
     <string name="grant_location_permission">Grant location permission</string>
     <string name="grant_accessibility">Allow</string>
+    <string name="lock_screen_accessibility_service_label">Escape Launcher Screen lock</string>
+    <string name="screen_time_accessibility_service_label">Escape Launcher Screen time</string>
+    <string name="screen_time_accessibility_service_description">Detects which app is currently open to track screen time accurately. All data stays on your device and screen content is never read.</string>
+    <string name="enhanced_screen_time">Accurate screen time tracking</string>
+    <string name="enhanced_screen_time_description">Use an optional accessibility service to track app switches accurately</string>
+    <string name="enhanced_screen_time_enabled">Using accessibility service for accurate tracking</string>
 
     <!-- Onboarding -->
     <string name="continue_str">Continue</string>
@@ -144,6 +150,7 @@
     <string name="higher_we_rec">Higher than we recommend</string>
     <string name="no_apps_used">No apps opened yet!</string>
     <string name="you_spend_too_long_scrolling">You spend too long scrolling</string>
+    <string name="day_start_time">Day starts at</string>
 
     <!-- Common actions -->
     <string name="back">Back</string>

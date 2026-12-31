@@ -52,7 +52,9 @@ data class MainSettingsUiState(
     val isAccessibilityServiceEnabled: Boolean = false,
     val showHiddenAppsInSearch: Boolean = DefaultSettings.SHOW_HIDDEN_APPS_IN_SEARCH,
     val hidePrivateSpace: Boolean = DefaultSettings.HIDE_PRIVATE_SPACE,
-    val openChallengeDuration: Int = DefaultSettings.OPEN_CHALLENGE_DURATION
+    val openChallengeDuration: Int = DefaultSettings.OPEN_CHALLENGE_DURATION,
+    val dayStartHour: Int = DefaultSettings.DAY_START_HOUR,
+    val isScreenTimeAccessibilityEnabled: Boolean = false
 )
 
 @HiltViewModel
@@ -99,7 +101,9 @@ class MainSettingsPageViewModel @Inject constructor(
         systemActionsRepository.isAccessibilityServiceEnabled,
         searchSettingsRepository.showHiddenAppsInSearch,
         launcherBehaviorRepository.hidePrivateSpace,
-        launcherBehaviorRepository.openChallengeDuration
+        launcherBehaviorRepository.openChallengeDuration,
+        screenTimeSettingsRepository.dayStartHour,
+        systemActionsRepository.isScreenTimeAccessibilityEnabled
     ) { args: Array<Any?> ->
         MainSettingsUiState(
             hapticFeedBackEnabled = args[0] as Boolean,
@@ -137,7 +141,9 @@ class MainSettingsPageViewModel @Inject constructor(
             isAccessibilityServiceEnabled = args[20] as Boolean,
             showHiddenAppsInSearch = args[21] as Boolean,
             hidePrivateSpace = args[22] as Boolean,
-            openChallengeDuration = args[23] as Int
+            openChallengeDuration = args[23] as Int,
+            dayStartHour = args[24] as Int,
+            isScreenTimeAccessibilityEnabled = args[25] as Boolean
         )
     }.stateIn(
         scope = viewModelScope,
@@ -323,4 +329,9 @@ class MainSettingsPageViewModel @Inject constructor(
         }
     }
 
+    fun setDayStartHour(hour: Int) {
+        viewModelScope.launch {
+            screenTimeSettingsRepository.setDayStartHour(hour)
+        }
+    }
 }

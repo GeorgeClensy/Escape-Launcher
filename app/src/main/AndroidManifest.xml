@@ -54,6 +54,7 @@
         <service
             android:name=".core.data.system.EscapeAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:label="@string/lock_screen_accessibility_service_label"
             android:exported="false"
             tools:ignore="AccessibilityPolicy">
             <intent-filter>
@@ -63,6 +64,21 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <service
+            android:name=".core.data.system.ScreenTimeAccessibilityService"
+            android:label="@string/screen_time_accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="false"
+            tools:ignore="AccessibilityPolicy">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/screen_time_accessibility_service_config" />
         </service>
 
         <!-- WorkManager is initialised on demand from EscapeApplication with a Hilt worker factory -->

@@ -54,4 +54,6 @@ interface SystemActionsRepository {
      * @throws Exception if neither the primary nor the fallback launch path succeeds.
      */
     fun launchApp(app: InstalledApp)
+
+    val isScreenTimeAccessibilityEnabled: Flow<Boolean>
 }

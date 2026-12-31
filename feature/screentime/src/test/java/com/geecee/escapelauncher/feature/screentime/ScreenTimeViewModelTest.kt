@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
+import com.geecee.escapelauncher.core.domain.repository.settings.ScreenTimeSettingsRepository
 import com.geecee.escapelauncher.core.domain.screentime.CalculateOveragePercentageUseCase
 import com.geecee.escapelauncher.core.domain.screentime.GetAppUsageUiListUseCase
 import io.mockk.every
@@ -32,6 +33,7 @@ class ScreenTimeViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val context: Context = mockk(relaxed = true)
     private val screenTimeRepository: ScreenTimeRepository = mockk(relaxed = true)
+    private val screenTimeSettingsRepository: ScreenTimeSettingsRepository = mockk(relaxed = true)
     private val getAppUsageUiListUseCase: GetAppUsageUiListUseCase = mockk(relaxed = true)
     private val calculateOveragePercentageUseCase: CalculateOveragePercentageUseCase = mockk(relaxed = true)
 
@@ -45,6 +47,7 @@ class ScreenTimeViewModelTest {
         mockkStatic(ContextCompat::class)
 
         every { screenTimeRepository.getTotalUsageForDateFlow(any()) } returns flowOf(100L)
+        every { screenTimeSettingsRepository.dayStartHour } returns flowOf(0)
         every { getAppUsageUiListUseCase(any(), any()) } returns flowOf(emptyList())
     }
 
@@ -65,7 +68,13 @@ class ScreenTimeViewModelTest {
             )
         } returns null
 
-        viewModel = ScreenTimeViewModel(context, screenTimeRepository, getAppUsageUiListUseCase, calculateOveragePercentageUseCase)
+        viewModel = ScreenTimeViewModel(
+            context = context,
+            screenTimeRepository = screenTimeRepository,
+            screenTimeSettingsRepository = screenTimeSettingsRepository,
+            getAppUsageUiListUseCase = getAppUsageUiListUseCase,
+            calculateOveragePercentageUseCase = calculateOveragePercentageUseCase
+        )
 
         var usage: Long? = null
         val job = launch(UnconfinedTestDispatcher()) {

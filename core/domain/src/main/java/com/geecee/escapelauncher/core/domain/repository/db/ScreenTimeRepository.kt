@@ -15,4 +15,6 @@ interface ScreenTimeRepository {
     fun getScreenTimeListSortedFlow(date: String): Flow<List<AppUsage>>
     fun getTotalUsageForDateFlow(date: String): Flow<Long>
     val allUsageFlow: Flow<List<AppUsage>>
+    fun onForegroundAppChanged(packageName: String)
+    suspend fun closeActiveSession(): Int
 }

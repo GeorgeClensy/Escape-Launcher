@@ -65,4 +65,5 @@ object PreferencesKeys {
     //Screen Time
     val ACTIVE_SESSION_PACKAGE = stringPreferencesKey("active_session_package")
     val ACTIVE_SESSION_START_TIME = longPreferencesKey("active_session_start_time")
+    val DAY_START_HOUR = intPreferencesKey(name = "day_start_hour")
 }

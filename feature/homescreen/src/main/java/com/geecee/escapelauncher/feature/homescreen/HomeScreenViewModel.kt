@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.analytics.AnalyticsProxy
+import com.geecee.escapelauncher.core.common.getLogicalDatesPair
 import com.geecee.escapelauncher.core.domain.apps.GetFavoriteAppsUseCase
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.AppearanceRepository
@@ -33,6 +34,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -40,7 +42,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.time.LocalTime
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -144,37 +145,11 @@ class HomeScreenViewModel @Inject constructor(
         analyticsProxy.recordException(e)
     }
 
-    private fun getDatesPair(): Pair<String, String> {
-        val now = Date()
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(now)
-        val calendar = Calendar.getInstance().apply {
-            time = now
-            add(Calendar.DAY_OF_YEAR, -1)
-        }
-        val yesterday = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(calendar.time)
-        return today to yesterday
-    }
-
-    private val datesFlow: Flow<Pair<String, String>> = callbackFlow {
-        trySend(getDatesPair())
-
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(receiverContext: Context?, intent: Intent?) {
-                trySend(getDatesPair())
-            }
-        }
-
-        val filter = IntentFilter().apply {
-            addAction(Intent.ACTION_TIME_TICK)
-            addAction(Intent.ACTION_TIME_CHANGED)
-            addAction(Intent.ACTION_TIMEZONE_CHANGED)
-        }
-
-        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-
-        awaitClose {
-            context.unregisterReceiver(receiver)
-        }
+    private val datesFlow: Flow<Pair<String, String>> = combine(
+        timeTicksFlow(),
+        screenTimeSettingsRepository.dayStartHour
+    ) { _, dayStartHour ->
+        getLogicalDatesPair(dayStartHour)
     }.distinctUntilChanged()
 
     val appUsageUiList: StateFlow<List<AppUsageUiModel>> = datesFlow.flatMapLatest { (today, yesterday) ->

@@ -20,6 +20,7 @@ import androidx.core.content.FileProvider
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import com.geecee.escapelauncher.core.data.system.AccessibilityEventManager
+import com.geecee.escapelauncher.core.data.system.ScreenTimeEventManager
 import com.geecee.escapelauncher.core.domain.repository.android.SystemActionsRepository
 import com.geecee.escapelauncher.core.model.InstalledApp
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -204,4 +205,6 @@ class SystemActionsRepositoryImpl @Inject constructor(
             throw e
         }
     }
+    override val isScreenTimeAccessibilityEnabled: Flow<Boolean> =
+        ScreenTimeEventManager.isServiceConnected
 }

@@ -64,4 +64,7 @@ object DefaultSettings {
     const val HIDE_SCREEN_TIME_PAGE = false
     const val SHOW_HIDDEN_APPS_IN_SEARCH = false
     const val FIRST_TIME = true
+
+    // Screen Time
+    const val DAY_START_HOUR = 0
 }

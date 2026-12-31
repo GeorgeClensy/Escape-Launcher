@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.geecee.escapelauncher.core.common.formatScreenTime
+import com.geecee.escapelauncher.core.common.getLogicalDate
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.AppearanceRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.ScreenTimeSettingsRepository
@@ -35,9 +36,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 data class AppListItem(
     val app: InstalledApp,
@@ -97,29 +95,27 @@ class AppsListViewModel @Inject constructor(
             initialValue = emptyList()
         )
 
-    private fun getToday(): String =
-        SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-
-    private val todayFlow: Flow<String> = callbackFlow {
-        trySend(getToday())
-
+    private val timeTicksFlow: Flow<Unit> = callbackFlow {
+        trySend(Unit)
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(receiverContext: Context?, intent: Intent?) {
-                trySend(getToday())
+                trySend(Unit)
             }
         }
-
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_TIME_CHANGED)
             addAction(Intent.ACTION_TIMEZONE_CHANGED)
         }
-
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        awaitClose { context.unregisterReceiver(receiver) }
+    }
 
-        awaitClose {
-            context.unregisterReceiver(receiver)
-        }
+    private val todayFlow: Flow<String> = combine(
+        timeTicksFlow,
+        screenTimeSettingsRepository.dayStartHour
+    ) { _, dayStartHour ->
+        getLogicalDate(System.currentTimeMillis(), dayStartHour)
     }.distinctUntilChanged()
 
     private val todayUsageMap: Flow<Map<String, Long>> = todayFlow.flatMapLatest { today ->

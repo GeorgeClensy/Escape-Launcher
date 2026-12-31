@@ -63,6 +63,7 @@ import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSwitch
 import com.geecee.escapelauncher.core.ui.utils.rememberLocationPermissionController
 import com.geecee.escapelauncher.core.ui.utils.rememberNotificationPermissionController
 import com.geecee.escapelauncher.feature.settings.weather.WeatherAppPicker
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -485,6 +486,46 @@ fun MainSettingsPage(
                     onCheckedChange = {
                         mainSettingsPageViewModel.setShowScreenTimeApp(it)
                     })
+            }
+
+            item(key = "day_start_hour") {
+                SettingsSlider(
+                    label = stringResource(R.string.day_start_time),
+                    subtitle = String.format(Locale.getDefault(), "%02d:00", uiState.dayStartHour),
+                    value = uiState.dayStartHour.coerceIn(0, 6).toFloat(),
+                    onValueChange = { newValue ->
+                        val rounded = newValue.roundToInt()
+                        if (rounded != uiState.dayStartHour) {
+                            mainSettingsPageViewModel.setDayStartHour(rounded)
+                        }
+                    },
+                    valueRange = 0f..6f,
+                    steps = 5, // 00:00, 01:00, 02:00, 03:00, 04:00, 05:00, 06:00
+                    onReset = {
+                        mainSettingsPageViewModel.setDayStartHour(DefaultSettings.DAY_START_HOUR)
+                    },
+                    resetButtonContentDescription = stringResource(R.string.reset_to_default)
+                )
+            }
+
+            item(key = "enhanced_screen_time") {
+                SettingsNavigationItem(
+                    label = stringResource(R.string.enhanced_screen_time),
+                    subtitle = stringResource(
+                        if (uiState.isScreenTimeAccessibilityEnabled) {
+                            R.string.enhanced_screen_time_enabled
+                        } else {
+                            R.string.enhanced_screen_time_description
+                        }
+                    ),
+                    diagonalArrow = !uiState.isScreenTimeAccessibilityEnabled,
+                    replaceIconWhichCheck = uiState.isScreenTimeAccessibilityEnabled,
+                    onClick = {
+                        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                        intent.addFlags(FLAG_ACTIVITY_NEW_TASK)
+                        context.startActivity(intent)
+                    }
+                )
             }
 
             item(key = "hide_screen_time_page") {
