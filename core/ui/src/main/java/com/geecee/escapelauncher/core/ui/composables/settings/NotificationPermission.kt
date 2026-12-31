@@ -20,7 +20,8 @@ fun NotificationPermission(
         title = stringResource(R.string.notification_permission),
         message = stringResource(R.string.notifications_description),
         icon = Icons.Rounded.Notifications,
-        iconContentDescription = stringResource(R.string.notification_permission)
+        iconContentDescription = stringResource(R.string.notification_permission),
+        buttonText = stringResource(R.string.allow)
     )
 }
 

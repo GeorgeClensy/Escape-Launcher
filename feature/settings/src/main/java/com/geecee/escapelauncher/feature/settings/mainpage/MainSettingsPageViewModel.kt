@@ -54,7 +54,7 @@ data class MainSettingsUiState(
     val hidePrivateSpace: Boolean = DefaultSettings.HIDE_PRIVATE_SPACE,
     val openChallengeDuration: Int = DefaultSettings.OPEN_CHALLENGE_DURATION,
     val dayStartHour: Int = DefaultSettings.DAY_START_HOUR,
-    val isScreenTimeAccessibilityEnabled: Boolean = false
+    val isScreenTimeAccessibilityEnabled: Boolean = true
 )
 
 @HiltViewModel

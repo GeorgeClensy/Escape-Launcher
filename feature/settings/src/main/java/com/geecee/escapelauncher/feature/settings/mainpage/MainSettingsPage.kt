@@ -7,9 +7,13 @@ import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,6 +58,7 @@ import com.geecee.escapelauncher.core.ui.composables.EscapeSubhead
 import com.geecee.escapelauncher.core.ui.composables.FooterBox
 import com.geecee.escapelauncher.core.ui.composables.settings.NotDefaultLauncher
 import com.geecee.escapelauncher.core.ui.composables.settings.NotificationPermission
+import com.geecee.escapelauncher.core.ui.composables.settings.ScreenTimeAccessibilityCard
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsNavigationItem
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSingleChoiceSegmentedButtons
 import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSlider
@@ -65,6 +70,13 @@ import com.geecee.escapelauncher.core.ui.utils.rememberNotificationPermissionCon
 import com.geecee.escapelauncher.feature.settings.weather.WeatherAppPicker
 import java.util.Locale
 import kotlin.math.roundToInt
+
+private enum class SetupBanner {
+    DefaultLauncher,
+    NotificationPermission,
+    ScreenTimeAccessibility,
+    None
+}
 
 /**
  * Fist page of settings, contains navigation to all the other pages
@@ -113,10 +125,8 @@ fun MainSettingsPage(
     }
 
     val isDefaultLauncher by mainSettingsPageViewModel.isDefaultLauncher.collectAsState()
-    val isPrivateSpaceAvailable = isDefaultLauncher &&
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
-            mainSettingsPageViewModel.isPrivateSpaceSupported() &&
-            mainSettingsPageViewModel.privateSpaceExists()
+    val isPrivateSpaceAvailable =
+        isDefaultLauncher && Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && mainSettingsPageViewModel.isPrivateSpaceSupported() && mainSettingsPageViewModel.privateSpaceExists()
 
     Box(
         Modifier
@@ -137,29 +147,50 @@ fun MainSettingsPage(
                 )
             }
 
-            item(key = "not_default_launcher") {
-                AnimatedVisibility(!isDefaultLauncher, enter = fadeIn(), exit = fadeOut()) {
-                    Column {
-                        NotDefaultLauncher {
-                            val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
-                            roleLauncher.launch(intent)
-                        }
-                        Spacer(modifier = Modifier.height(24.dp))
-                    }
-                }
-
+            val activeBanner = when {
+                !isDefaultLauncher -> SetupBanner.DefaultLauncher
+                !mainSettingsPageViewModel.appConfiguration.isFoss &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        !isNotificationPermissionGranted -> SetupBanner.NotificationPermission
+                !uiState.isScreenTimeAccessibilityEnabled -> SetupBanner.ScreenTimeAccessibility
+                else -> SetupBanner.None
             }
 
-            item(key = "notification_permissions") {
-                if (!mainSettingsPageViewModel.appConfiguration.isFoss && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    AnimatedVisibility(
-                        !isNotificationPermissionGranted && isDefaultLauncher,
-                        enter = fadeIn(),
-                        exit = fadeOut()
-                    ) {
+            item(key = "setup_banner_slot") {
+                AnimatedContent(
+                    targetState = activeBanner,
+                    transitionSpec = {
+                        val exitDuration = 300
+                        val enterDuration = 400
+
+                        (fadeIn(animationSpec = tween(durationMillis = enterDuration, delayMillis = exitDuration))
+                            .togetherWith(fadeOut(animationSpec = tween(durationMillis = exitDuration))))
+                            .using(SizeTransform(clip = false))
+                    },
+                    label = "SetupBannerTransition"
+                ) { banner ->
+                    if (banner != SetupBanner.None) {
                         Column {
-                            NotificationPermission {
-                                notificationPermissionController.requestOrOpenSettings()
+                            when (banner) {
+                                SetupBanner.DefaultLauncher -> {
+                                    NotDefaultLauncher {
+                                        val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
+                                        roleLauncher.launch(intent)
+                                    }
+                                }
+                                SetupBanner.NotificationPermission -> {
+                                    NotificationPermission {
+                                        notificationPermissionController.requestOrOpenSettings()
+                                    }
+                                }
+                                SetupBanner.ScreenTimeAccessibility -> {
+                                    ScreenTimeAccessibilityCard {
+                                        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                            addFlags(FLAG_ACTIVITY_NEW_TASK)
+                                        }
+                                        context.startActivity(intent)
+                                    }
+                                }
                             }
                             Spacer(modifier = Modifier.height(24.dp))
                         }
@@ -167,11 +198,11 @@ fun MainSettingsPage(
                 }
             }
 
+
             //General
             item(key = "general_subhead") {
                 EscapeSubhead(
-                    title = stringResource(id = R.string.general),
-                    topPadding = 0.dp
+                    title = stringResource(id = R.string.general), topPadding = 0.dp
                 )
             }
 
@@ -524,8 +555,7 @@ fun MainSettingsPage(
                         val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                         intent.addFlags(FLAG_ACTIVITY_NEW_TASK)
                         context.startActivity(intent)
-                    }
-                )
+                    })
             }
 
             item(key = "hide_screen_time_page") {
@@ -566,7 +596,6 @@ fun MainSettingsPage(
                 SettingsNavigationItem(
                     label = stringResource(id = R.string.manage_open_challenges),
                     diagonalArrow = false,
-                    isBottomOfGroup = !isPrivateSpaceAvailable,
                     onClick = { onNavigate(AppNavKey.Settings.OpenChallenges) })
             }
 
@@ -574,9 +603,10 @@ fun MainSettingsPage(
                 SettingsSlider(
                     label = stringResource(R.string.countdown_duration),
                     subtitle = "${uiState.openChallengeDuration}s",
-                    value = uiState.openChallengeDuration
-                        .coerceIn(DefaultSettings.OPEN_CHALLENGE_DURATION, 60)
-                        .toFloat(),
+                    value = uiState.openChallengeDuration.coerceIn(
+                            DefaultSettings.OPEN_CHALLENGE_DURATION,
+                            60
+                        ).toFloat(),
                     onValueChange = { newValue ->
                         val rounded = newValue.roundToInt()
                         if (rounded != uiState.openChallengeDuration) {
@@ -590,6 +620,7 @@ fun MainSettingsPage(
                             DefaultSettings.OPEN_CHALLENGE_DURATION
                         )
                     },
+                    isBottomOfGroup = !isPrivateSpaceAvailable,
                     resetButtonContentDescription = stringResource(R.string.reset_to_default),
                     resetButtonEnabled = false
                 )
@@ -605,8 +636,7 @@ fun MainSettingsPage(
                         isBottomOfGroup = true,
                         onCheckedChange = {
                             mainSettingsPageViewModel.setHidePrivateSpace(it)
-                        }
-                    )
+                        })
                 }
             }
 
@@ -645,7 +675,9 @@ fun MainSettingsPage(
                             onNavigate(
                                 AppNavKey.Settings.LegalText(
                                     title = resources.getString(R.string.read_privacy_policy),
-                                    text = loadTextFromAssets(context, "Privacy Policy.txt").orEmpty()
+                                    text = loadTextFromAssets(
+                                        context, "Privacy Policy.txt"
+                                    ).orEmpty()
                                 )
                             )
                         })

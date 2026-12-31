@@ -20,7 +20,8 @@ fun NotDefaultLauncher(
         title = stringResource(R.string.escape_not_default),
         message = stringResource(R.string.exiting_apps_will_take_you_home),
         icon = Icons.Rounded.Home,
-        iconContentDescription = "Home"
+        iconContentDescription = "Home",
+        buttonText = stringResource(R.string.make_default_launcher)
     )
 }
 
