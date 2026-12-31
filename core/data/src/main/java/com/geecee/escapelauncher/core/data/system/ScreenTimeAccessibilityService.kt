@@ -54,13 +54,9 @@ class ScreenTimeAccessibilityService : AccessibilityService() {
 
         // Ignore SystemUI (notification shade, volume slider), keyboards, and overlays
         val apps = appsRepository.installedApps.value
-        val className = event.className?.toString()
-        val resolvedPkg = ScreenTimePackageAliases.resolve(pkg, className) { candidate ->
-            apps.any { it.packageName == candidate }
-        }
-        val isTrackableApp = apps.any { it.packageName == resolvedPkg }
+        val isTrackableApp = apps.any { it.packageName == pkg }
         if (isTrackableApp) {
-            screenTimeRepository.onForegroundAppChanged(resolvedPkg)
+            screenTimeRepository.onForegroundAppChanged(pkg)
         }
     }
 
