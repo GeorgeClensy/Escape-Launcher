@@ -2,17 +2,11 @@ package com.geecee.escapelauncher.feature.screentime
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
@@ -30,14 +24,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.geecee.escapelauncher.core.common.formatScreenTime
-import com.geecee.escapelauncher.core.theme.colours.escapeGreen
-import com.geecee.escapelauncher.core.theme.colours.escapeRed
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.screentime.AppUsage
 import com.geecee.escapelauncher.core.ui.composables.screentime.AppUsages
 import com.geecee.escapelauncher.core.ui.composables.screentime.ScreenTime
-import com.geecee.escapelauncher.core.ui.composables.screentime.ScreenTimeInfoBox
-import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSpacer
 
 /**
  * Parent UI for ScreenTimeDashboard
@@ -58,14 +48,14 @@ fun ScreenTimeDashboard(
             .verticalScroll(rememberScrollState())
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(48.dp))
 
         ScreenTime(
             time = formatScreenTime(todayUsage),
             increased = todayUsage > yesterdayUsage
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(8.dp))
 
         AppUsages(Modifier.widthIn(max = 500.dp)) {
             if (appUsageUiList.isNotEmpty()) {
