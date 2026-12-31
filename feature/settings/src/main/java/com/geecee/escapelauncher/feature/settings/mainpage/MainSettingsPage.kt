@@ -282,7 +282,7 @@ fun MainSettingsPage(
                                 })
 
                             SettingsSwitch(
-                                label = stringResource(id = R.string.use_farenhight),
+                                label = stringResource(id = R.string.use_fahrenheit),
                                 checked = uiState.useFahrenheit,
                                 onCheckedChange = {
                                     mainSettingsPageViewModel.setUseFahrenheit(it)
@@ -366,7 +366,7 @@ fun MainSettingsPage(
             item(key = "home_alignment") {
                 val homeHorizontalOptions = listOf(
                     stringResource(R.string.left),
-                    stringResource(R.string.center),
+                    stringResource(R.string.centre),
                     stringResource(R.string.right)
                 )
 
@@ -384,7 +384,7 @@ fun MainSettingsPage(
             item(key = "home_v_alignment") {
                 val homeVerticalOptions = listOf(
                     stringResource(R.string.top),
-                    stringResource(R.string.center),
+                    stringResource(R.string.centre),
                     stringResource(R.string.bottom)
                 )
 
@@ -406,7 +406,7 @@ fun MainSettingsPage(
             item(key = "apps_alignment") {
                 val appsAlignmentOptions = listOf(
                     stringResource(R.string.left),
-                    stringResource(R.string.center),
+                    stringResource(R.string.centre),
                     stringResource(R.string.right)
                 )
 
@@ -558,7 +558,7 @@ fun MainSettingsPage(
             if (!mainSettingsPageViewModel.appConfiguration.isFoss) {
                 item(key = "analytics") {
                     SettingsSwitch(
-                        label = stringResource(id = R.string.Analytics),
+                        label = stringResource(id = R.string.analytics),
                         checked = uiState.allowAnalytics,
                         onCheckedChange = {
                             mainSettingsPageViewModel.setAllowAnalytics(it)

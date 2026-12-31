@@ -1,5 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Themes -->
+    <!-- Theme -->
+    <string name="theme">Theme</string>
+    <string name="background">Background</string>
+    <string name="colourful">Colourful</string>
+    <string name="pitch_black">Pitch black</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="match_system_wallpaper">Match system wallpaper with theme</string>
+    <string name="colours">Colours</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="escape_launcher">Escape Launcher</string>
     <string name="red">Red</string>
     <string name="blue">Blue</string>
     <string name="teal">Teal</string>
@@ -8,164 +20,136 @@
     <string name="yellow">Yellow</string>
     <string name="green">Green</string>
     <string name="orange">Orange</string>
-    <string name="system">System</string>
     <string name="monochrome">Monochrome</string>
-    <string name="wallpaper">Wallpaper</string>
-    <string name="pitch_black">Pitch black</string>
-    <string name="light">Light</string>
-    <string name="dark">Dark</string>
-    <string name="black_background">Black background</string>
-    <string name="background">Background</string>
-    <string name="colorful">Colorful</string>
-    <string name="colours">Colours</string>
 
-    <!-- Privacy and Analytics stuff -->
-    <string name="Analytics" translatable="false">Analytics</string>
-    <string name="analytics_and_data_collection">Analytics and Data collection</string>
-    <string name="anonymous_data">We use anonymous data to improve your experience with Escape launcher. Make sure to read the privacy policy before selecting allow.</string>
-    <string name="allow">Allow</string>
-    <string name="deny">Deny</string>
-    <string name="read_privacy_policy">Privacy Policy</string>
+    <!-- Font -->
+    <string name="font">Font</string>
+    <string name="choose_font">Choose font</string>
+    <string name="font_licence">Font licence</string>
 
-    <!-- All Apps strings -->
-    <string name="all_apps">All Apps</string>
+    <!-- Privacy and analytics -->
+    <string name="analytics" translatable="false">Analytics</string>
+    <string name="analytics_and_data_collection">Analytics and data collection</string>
+    <string name="read_privacy_policy">Privacy policy</string>
+
+    <!-- App actions -->
     <string name="uninstall">Uninstall</string>
     <string name="hide">Hide</string>
-    <string name="add_to_fav">Add To Favourites</string>
-    <string name="rem_from_fav">Remove From Favourites</string>
-    <string name="add_open_challenge">Add Open Countdown</string>
-    <string name="app_info">App Info</string>
-    <string name="search">Search</string>
-    <string name="unlock_private_space">Unlock Private Space</string>
+    <string name="add_to_fav">Add to favourites</string>
+    <string name="rem_from_fav">Remove from favourites</string>
+    <string name="add_open_challenge">Add open countdown</string>
+    <string name="app_info">App info</string>
+
+    <!-- Private space and secure folder -->
+    <string name="private_space">Private space</string>
+    <string name="hide_private_space">Hide private space</string>
+    <string name="lock_private_space">Lock private space</string>
+    <string name="open_private_space">Open private space</string>
+    <string name="private_space_is_locked">Private space is locked. Unlock to use apps.</string>
     <string name="unlock">Unlock</string>
-    <string name="secure_folder_is_locked">Secure folder is locked, Unlock to use apps.</string>
-    <string name="private_space_is_locked">Private spaced is locked, Unlock to use apps.</string>
-    <string name="lock_private_space">Lock Private Space</string>
-    <string name="private_space">Private Space</string>
-    <string name="private_space_settings">Private Space Settings</string>
-    <string name="private_space_search_term">pri</string>
-    <string name="hide_private_space">Hide Private Space</string>
-    <string name="open_private_space">Open Private Space</string>
+    <string name="launch_secure_folder">Secure folder</string>
+    <string name="secure_folder_is_locked">Secure folder is locked. Unlock to use apps.</string>
 
-    <!-- Work Profile strings -->
-    <string name="work_profile">Work Apps</string>
-    <string name="unpause">Unpause</string>
-    <string name="lock_work_profile">Pause Work Apps</string>
-    <string name="work_apps_are_paused">Work apps are paused</string>
+    <!-- Work apps -->
+    <string name="work_profile">Work apps</string>
     <string name="pause_work_apps">Pause work apps</string>
-    <string name="work_apps_are_paused_you_wont_recieve_notifications">Work apps are paused. You won\'t receive notifications from them.</string>
+    <string name="unpause">Unpause</string>
     <string name="lock">Lock</string>
+    <string name="work_apps_are_paused_you_wont_receive_notifications">Work apps are paused. You won\'t receive notifications from them.</string>
+    <string name="launcher_must_be_default_to_pause_or_unpause_work_apps">Launcher must be set as default to pause or unpause work apps.</string>
 
-    <!-- Hidden Apps strings-->
-    <string name="hidden_apps">Hidden Apps</string>
-    <string name="swipe_to_show_app">Swipe to unhide app</string>
-
-    <!-- Settings strings-->
+    <!-- General settings -->
     <string name="settings">Settings</string>
-    <string name="make_default_launcher">Make Default Launcher</string>
+    <string name="general">General</string>
+    <string name="make_default_launcher">Make default launcher</string>
+    <string name="show_status_bar">Show status bar</string>
+    <string name="haptic_feedback">Haptic feedback</string>
+    <string name="sponsor">Sponsor</string>
+    <string name="other">Other</string>
+
+    <!-- Home screen and widgets -->
+    <string name="home">Home</string>
+    <string name="apps">Apps</string>
+    <string name="show_clock">Show clock</string>
+    <string name="twelve_hour_clock_setting">12-hour clock</string>
+    <string name="big_clock">Big clock</string>
+    <string name="date">Date</string>
+    <string name="alignments">Alignments</string>
     <string name="left">Left</string>
-    <string name="center">Center</string>
+    <string name="centre">Centre</string>
     <string name="right">Right</string>
     <string name="top">Top</string>
     <string name="bottom">Bottom</string>
-    <string name="search_box">Search box</string>
     <string name="widget">Widget</string>
-    <string name="remove_widget">Remove Widget</string>
-    <string name="widget_removed">Widget Removed</string>
-    <string name="alignments">Alignments</string>
-    <string name="choose_font">Choose Font</string>
-    <string name="select_widget">Select Widget</string>
-    <string name="manage_open_challenges">Manage app countdowns</string>
-    <string name="manage_hidden_apps">Manage hidden apps</string>
-    <string name="escape_launcher">Escape launcher</string>
-    <string name="auto_open">Quick search</string>
+    <string name="remove_widget">Remove widget</string>
+    <string name="widget_removed">Widget removed</string>
+    <string name="select_widget">Select widget</string>
     <string name="offset">Offset</string>
-    <string name="show_clock">Show Clock</string>
-    <string name="height">Height</string>
-    <string name="width">Width</string>
-    <string name="big_clock">Big Clock</string>
-    <string name="home">Home</string>
-    <string name="apps">Apps</string>
-    <string name="font">Font</string>
-    <string name="theme">Theme</string>
-    <string name="screen_time_on_app">Screen Time On Apps</string>
-    <string name="screen_time_on_home_screen">Screen time on home</string>
-    <string name="hide_private_space_in_search">Hidden private space</string>
-    <string name="haptic_feedback">Haptic feedback</string>
-    <string name="done">Done</string>
-    <string name="show_wallpaper">Show Wallpaper</string>
-    <string name="match_system_wallpaper">Match system wallpaper with theme</string>
-    <string name="date">Date</string>
-    <string name="home_screen_options">Home Screen Options</string>
-    <string name="show_status_bar">Show Status Bar</string>
-    <string name="screen_time">Screen Time</string>
-    <string name="other">Other</string>
-    <string name="general">General</string>
     <string name="reset_to_default">Reset to default</string>
-    <string name="remove">Remove</string>
-    <string name="twelve_hour_clock_setting">12 Hour Clock</string>
-    <string name="hide_screen_time_page">Hide screen time page</string>
-    <string name="show_hidden_apps_in_search">Show hidden apps in search</string>
-    <string name="manage_favourite_apps">Manage favourite apps</string>
-    <string name="apps_list_auto_search">Automatically Open Search</string>
-    <string name="quick_search_description">Automatically open apps in search if only one app matches search term</string>
-    <string name="sponsor">Sponsor</string>
-    <string name="font_licences">Font Licences</string>
-    <string name="font_licence">Font Licence</string>
-    <string name="show_weather">Show Weather</string>
-    <string name="choose_weather_app">Choose weather app</string>
-    <string name="choose_weather_app_description">Select app to open when weather icon is tapped</string>
-    <string name="set_weather_app_in_settings">Set weather app in settings</string>
-    <string name="double_tap_to_lock">Double tap to lock</string>
-    <string name="enable_accessibility">Grant Accessibility Permission</string>
-    <string name="accessibility_not_granted_msg">Please grant accessibility permission in settings</string>
-    <string name="launcher_must_be_default_to_pause_or_unpause_work_apps">Launcher must be set as deafault to pause or unpause work apps</string>
-    <string name="use_farenhight">Use fahrenheit</string>
 
-    <!-- First time strings -->
+    <!-- Search -->
+    <string name="search">Search</string>
+    <string name="search_box">Search box</string>
+    <string name="auto_open">Quick search</string>
+    <string name="quick_search_description">Automatically open apps in search if only one app matches the search term.</string>
+    <string name="show_hidden_apps_in_search">Show hidden apps in search</string>
+    <string name="apps_list_auto_search">Automatically open search</string>
+
+    <!-- Weather -->
+    <string name="show_weather">Show weather</string>
+    <string name="use_fahrenheit">Use Fahrenheit</string>
+    <string name="choose_weather_app">Choose weather app</string>
+    <string name="choose_weather_app_description">Select the app to open when the weather icon is tapped.</string>
+    <string name="set_weather_app_in_settings">Set weather app in settings</string>
+
+    <!-- App management -->
+    <string name="manage_favourite_apps">Manage favourite apps</string>
+    <string name="manage_hidden_apps">Manage hidden apps</string>
+    <string name="manage_open_challenges">Manage app countdowns</string>
+
+    <!-- Permissions and accessibility -->
+    <string name="accessibility_title">Screen lock permission</string>
+    <string name="accessibility_description">Escape Launcher requires additional permissions to be able to lock your device by double tapping the home screen. If you choose not to allow these permissions, you can always grant them later through settings.</string>
+    <string name="accessibility_service_description">Allows the app to turn off the screen.</string>
+    <string name="enable_accessibility">Grant accessibility permission</string>
+    <string name="double_tap_to_lock">Double tap to lock</string>
+    <string name="notification_permission">Notification permission</string>
+    <string name="notifications_description">Notifications allow Escape Launcher to deliver important alerts and updates.</string>
+    <string name="location_permission">Location permission</string>
+    <string name="weather_requires_location">Your location is required to display the correct weather on your home screen.</string>
+    <string name="grant_location_permission">Grant location permission</string>
+    <string name="grant_accessibility">Allow</string>
+
+    <!-- Onboarding -->
     <string name="continue_str">Continue</string>
-    <string name="most_people_waste">Most people waste over</string>
-    <string name="hours_every_day">hours every day on their phone</string>
-    <string name="thats">That\'s</string>
-    <string name="every_week">days straight every week</string>
-    <string name="adds_to">That adds to</string>
-    <string name="years_straight">years straight</string>
     <string name="choose_your_favourite_apps">Choose your favourite apps</string>
     <string name="set_launcher">Set as default launcher</string>
-    <string name="already_default">Already Default</string>
+    <string name="already_default">Already default</string>
     <string name="set_escape">Set Escape as default launcher</string>
-    <string name="stop_going_back">This will stop you going back to your default home screen</string>
-    <string name="escape_not_default">Escape isn\'t default launcher</string>
-    <string name="exiting_apps_will_take_you_home">Exiting apps will take you to the default launcher</string>
+    <string name="stop_going_back">This will stop you going back to your default home screen.</string>
+    <string name="escape_not_default">Escape isn\'t the default launcher</string>
+    <string name="exiting_apps_will_take_you_home">Exiting apps will take you to the default launcher.</string>
     <string name="swipe_for_all_apps">Swipe for all apps</string>
     <string name="hold_for_settings">Hold for settings</string>
-    <string name="accessibility_title">Screen Lock Permission</string>
-    <string name="accessibility_description">Escape Launcher requires additional permissions to be able to lock your device by double tapping the home screen. If you choose not to allow these permissions, you can always grant them later through settings.</string>
-    <string name="grant_accessibility">Allow</string>
     <string name="all_setup">All set up!</string>
-    <string name="lets_go">Let\'s go</string>
-    <string name="you_spend_too_long_scrolling">You spend too long scrolling</string>
-    <string name="escaoe_launcher_replaces_your_homescreen">Escape Launcher replaces your home screen with a more minimal one so social media apps are less tempting</string>
-    <string name="location_permission">Location Permission</string>
-    <string name="weather_requires_location">Your location is required to display the correct weather on your home screen.</string>
-    <string name="notification_permission">Notification Permission</string>
-    <string name="notifications_description">Notifications allow Escape Launcher to deliver important alerts and updates.</string>
+    <string name="escape_launcher_replaces_your_homescreen">Escape Launcher replaces your home screen with a more minimal one so social media apps are less tempting.</string>
 
-    <!-- Screen time dashboard -->
+    <!-- Screen time -->
+    <string name="screen_time">Screen time</string>
+    <string name="screen_time_on_home_screen">Screen time on home</string>
+    <string name="screen_time_on_app">Screen time on apps</string>
+    <string name="hide_screen_time_page">Hide screen time page</string>
     <string name="of_your_day_spent_on_your_phone">Of your day spent on your phone</string>
     <string name="higher_we_rec">Higher than we recommend</string>
     <string name="no_apps_used">No apps opened yet!</string>
+    <string name="you_spend_too_long_scrolling">You spend too long scrolling</string>
 
-    <string name="accessibility_service_description">Allows the app to turn off the screen.</string>
+    <!-- Common actions -->
     <string name="back">Back</string>
-    <string name="launch_secure_folder">Secure Folder</string>
-    <string name="enable_secure_folder_on_settings">Enable the Secure Folder in settings</string>
-    <string name="grant_location_permission">Grant location permission</string>
-
-    <!-- Undo strings -->
+    <string name="done">Done</string>
     <string name="undo">Undo</string>
 
-    <!-- Reorderable selection list strings -->
+    <!-- Reorderable selection lists -->
     <string name="selected_items">Selected</string>
     <string name="available">Available</string>
     <string name="no_results">No results</string>

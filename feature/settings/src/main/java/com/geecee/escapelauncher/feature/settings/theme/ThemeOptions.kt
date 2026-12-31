@@ -146,7 +146,7 @@ fun ThemeOptions(
 
             item(key = "background_segmented_button") {
                 val backgroundOptions = listOf(
-                    stringResource(R.string.colorful),
+                    stringResource(R.string.colourful),
                     stringResource(R.string.pitch_black),
                     stringResource(R.string.wallpaper)
                 )

@@ -60,7 +60,7 @@ fun AnalyticsPage(
 
 
             SettingsSwitch(
-                label = stringResource(id = R.string.Analytics),
+                label = stringResource(id = R.string.analytics),
                 checked = allowAnalytics,
                 isBottomOfGroup = true,
                 isTopOfGroup = true,

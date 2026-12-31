@@ -156,7 +156,7 @@ fun StatisticsPage(
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                stringResource(R.string.escaoe_launcher_replaces_your_homescreen),
+                stringResource(R.string.escape_launcher_replaces_your_homescreen),
                 Modifier.fillMaxWidth().padding(horizontal = 15.dp),
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodySmall,

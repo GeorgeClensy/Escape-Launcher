@@ -57,7 +57,7 @@ fun WorkApps(
         },
         lockedIcon = Icons.Rounded.WorkOff,
         lockedText = stringResource(R.string.work_profile),
-        lockedSubhead = stringResource(R.string.work_apps_are_paused_you_wont_recieve_notifications),
+        lockedSubhead = stringResource(R.string.work_apps_are_paused_you_wont_receive_notifications),
         lockedButtonText = stringResource(R.string.unpause),
         onUnlockClick = {
             if (viewModel.canToggleProfile) {
