@@ -52,9 +52,9 @@
         </activity>
 
         <service
-            android:name=".core.data.system.EscapeAccessibilityService"
+            android:name=".core.data.system.ScreenLockAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:label="@string/lock_screen_accessibility_service_label"
+            android:label="@string/screen_lock_accessibility_service_label"
             android:exported="false"
             tools:ignore="AccessibilityPolicy">
             <intent-filter>
@@ -63,7 +63,7 @@
 
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
+                android:resource="@xml/screen_lock_accessibility_service_config" />
         </service>
 
         <service

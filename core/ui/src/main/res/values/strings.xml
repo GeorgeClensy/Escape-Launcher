@@ -111,7 +111,7 @@
     <!-- Permissions and accessibility -->
     <string name="accessibility_title">Screen lock permission</string>
     <string name="accessibility_description">Escape Launcher requires additional permissions to be able to lock your device by double tapping the home screen. If you choose not to allow these permissions, you can always grant them later through settings.</string>
-    <string name="accessibility_service_description">Allows the app to turn off the screen.</string>
+    <string name="screen_lock_accessibility_service_description">Allows the app to turn off the screen.</string>
     <string name="enable_accessibility">Grant accessibility permission</string>
     <string name="double_tap_to_lock">Double tap to lock</string>
     <string name="notification_permission">Notification permission</string>
@@ -120,7 +120,7 @@
     <string name="weather_requires_location">Your location is required to display the correct weather on your home screen.</string>
     <string name="grant_location_permission">Grant location permission</string>
     <string name="grant_accessibility">Allow</string>
-    <string name="lock_screen_accessibility_service_label">Escape Launcher Screen lock</string>
+    <string name="screen_lock_accessibility_service_label">Escape Launcher Screen lock</string>
     <string name="screen_time_accessibility_service_label">Escape Launcher Screen time</string>
     <string name="screen_time_accessibility_service_description">Detects which app is currently open to track screen time accurately. All data stays on your device and screen content is never read.</string>
     <string name="enhanced_screen_time">Accurate screen time tracking</string>

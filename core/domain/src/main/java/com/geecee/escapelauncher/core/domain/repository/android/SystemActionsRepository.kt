@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.Flow
 
 interface SystemActionsRepository {
     /**
-     * A flow providing the current enabled state of the accessibility service.
+     * A flow providing the current enabled state of the screen lock accessibility service.
      */
-    val isAccessibilityServiceEnabled: Flow<Boolean>
+    val isScreenLockAccessibilityEnabled: Flow<Boolean>
 
     /**
      * Triggers the system uninstallation dialog for the given app.
@@ -37,7 +37,7 @@ interface SystemActionsRepository {
     fun setSolidColorWallpaper(color: Int)
 
     /**
-     * Locks the device screen using the accessibility service.
+     * Locks the device screen using the screen lock accessibility service.
      */
     fun lockScreen()
 

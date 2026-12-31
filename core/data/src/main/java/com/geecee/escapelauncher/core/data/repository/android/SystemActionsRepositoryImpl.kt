@@ -19,7 +19,7 @@ import androidx.annotation.RequiresPermission
 import androidx.core.content.FileProvider
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
-import com.geecee.escapelauncher.core.data.system.AccessibilityEventManager
+import com.geecee.escapelauncher.core.data.system.ScreenLockEventManager
 import com.geecee.escapelauncher.core.data.system.ScreenTimeEventManager
 import com.geecee.escapelauncher.core.domain.repository.android.SystemActionsRepository
 import com.geecee.escapelauncher.core.model.InstalledApp
@@ -34,8 +34,8 @@ import javax.inject.Singleton
 class SystemActionsRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context
 ) : SystemActionsRepository {
-    override val isAccessibilityServiceEnabled: Flow<Boolean> =
-        AccessibilityEventManager.isServiceConnected
+    override val isScreenLockAccessibilityEnabled: Flow<Boolean> =
+        ScreenLockEventManager.isServiceConnected
 
     override fun uninstallApp(app: InstalledApp) {
         val intent = Intent(Intent.ACTION_DELETE).apply {
@@ -157,7 +157,7 @@ class SystemActionsRepositoryImpl @Inject constructor(
     }
 
     override fun lockScreen() {
-        AccessibilityEventManager.triggerLockScreen()
+        ScreenLockEventManager.triggerLockScreen()
     }
 
     override fun launchApp(app: InstalledApp) {

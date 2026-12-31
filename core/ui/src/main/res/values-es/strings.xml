@@ -92,7 +92,7 @@
 
     <!-- Permissions and accessibility -->
     <string name="accessibility_title">Permiso para bloquear la pantalla</string>
-    <string name="accessibility_service_description">Permite a la app apagar la pantalla.</string>
+    <string name="screen_lock_accessibility_service_description">Permite a la app apagar la pantalla.</string>
     <string name="enable_accessibility">Conceder permiso de accesibilidad</string>
     <string name="double_tap_to_lock">Doble toque para bloquear</string>
     <string name="notification_permission">Permiso de notificaciones</string>

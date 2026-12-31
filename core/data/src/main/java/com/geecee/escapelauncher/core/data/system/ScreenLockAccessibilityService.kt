@@ -13,33 +13,33 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 @SuppressLint("AccessibilityPolicy")
-class EscapeAccessibilityService : AccessibilityService() {
+class ScreenLockAccessibilityService : AccessibilityService() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var lockScreenCollectorJob: Job? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        AccessibilityEventManager.setConnected(true)
+        ScreenLockEventManager.setConnected(true)
 
         // Listen for lock screen requests safely, replacing any previous collector
         lockScreenCollectorJob?.cancel()
         lockScreenCollectorJob = serviceScope.launch {
-            AccessibilityEventManager.lockScreenEvents.collect {
+            ScreenLockEventManager.lockScreenEvents.collect {
                 performLockScreen()
             }
         }
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
-        AccessibilityEventManager.setConnected(false)
+        ScreenLockEventManager.setConnected(false)
         lockScreenCollectorJob?.cancel()
         lockScreenCollectorJob = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
-        AccessibilityEventManager.setConnected(false)
+        ScreenLockEventManager.setConnected(false)
         lockScreenCollectorJob?.cancel()
         lockScreenCollectorJob = null
         serviceScope.cancel()

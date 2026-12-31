@@ -3,7 +3,6 @@ package com.geecee.escapelauncher.core.data.system
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import com.geecee.escapelauncher.core.domain.repository.android.AppsRepository
 import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
@@ -58,8 +57,6 @@ class ScreenTimeAccessibilityService : AccessibilityService() {
         val isTrackableApp = apps.any { it.packageName == pkg }
         if (isTrackableApp) {
             screenTimeRepository.onForegroundAppChanged(pkg)
-        }
-        else {
         }
     }
 

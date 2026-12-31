@@ -92,7 +92,7 @@
 
     <!-- Permissions and accessibility -->
     <string name="accessibility_title">Permesso di blocco schermo</string>
-    <string name="accessibility_service_description">Consente all\'app di spegnere lo schermo.</string>
+    <string name="screen_lock_accessibility_service_description">Consente all\'app di spegnere lo schermo.</string>
     <string name="enable_accessibility">Concedi permesso di accessibilità</string>
     <string name="double_tap_to_lock">Doppio tocco per bloccare</string>
     <string name="notification_permission">Autorizzazione notifiche</string>
