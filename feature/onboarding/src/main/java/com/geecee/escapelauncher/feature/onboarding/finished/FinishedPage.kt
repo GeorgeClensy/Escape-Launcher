@@ -3,6 +3,7 @@ package com.geecee.escapelauncher.feature.onboarding.finished
 import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -39,7 +40,8 @@ import com.geecee.escapelauncher.core.ui.utils.toAndroidColor
 @Composable
 fun FinishedPage(
     modifier: Modifier = Modifier,
-    isShown: Boolean
+    isShown: Boolean,
+    showOrbs: Boolean = isShown
 ) {
     // Animation in middle stuff
     val composition by rememberLottieComposition(
@@ -115,6 +117,12 @@ fun FinishedPage(
         label = "TertiaryCircleY"
     )
 
+    val orbsAlpha by animateFloatAsState(
+        targetValue = if (showOrbs) 1f else 0f,
+        animationSpec = tween(durationMillis = 500),
+        label = "OrbsAlpha"
+    )
+
     Box(
         modifier
             .fillMaxSize()
@@ -156,7 +164,8 @@ fun FinishedPage(
                             y = 200.dp.roundToPx() + rightYOffset.dp.roundToPx()
                         )
                     },
-                circleColor = MaterialTheme.colorScheme.inversePrimary.toAndroidColor()
+                circleColor = MaterialTheme.colorScheme.inversePrimary.toAndroidColor(),
+                alpha = orbsAlpha
             )
 
             BlurryCircle(
@@ -168,7 +177,8 @@ fun FinishedPage(
                             y = 100.dp.roundToPx() + leftCirlceYOffset.dp.roundToPx()
                         )
                     },
-                circleColor = MaterialTheme.colorScheme.primary.toAndroidColor()
+                circleColor = MaterialTheme.colorScheme.primary.toAndroidColor(),
+                alpha = orbsAlpha
             )
         }
     }

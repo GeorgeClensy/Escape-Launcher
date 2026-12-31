@@ -147,7 +147,8 @@ fun Onboarding(
                 OnboardingScreen.ANALYTICS -> AnalyticsPage()
                 OnboardingScreen.ACCESSIBILITY -> AccessibilityPage()
                 OnboardingScreen.FINISHED -> FinishedPage(
-                    isShown = pagerState.currentPage == screens.lastIndex
+                    isShown = pagerState.currentPage == screens.lastIndex,
+                    showOrbs = pagerState.settledPage == screens.lastIndex && !pagerState.isScrollInProgress
                 )
             }
         }

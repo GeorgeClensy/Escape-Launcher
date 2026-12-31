@@ -27,7 +27,8 @@ import com.geecee.escapelauncher.core.ui.utils.toAndroidColor
 @Composable
 fun BlurryCircle(
     modifier: Modifier = Modifier,
-    circleColor: Int
+    circleColor: Int,
+    alpha: Float = 1f
 ) {
     val shape = MaterialShapes.Cookie12Sided.toShape()
 
@@ -45,6 +46,7 @@ fun BlurryCircle(
         modifier = modifier
             .size(300.dp)
             .drawBehind {
+                paint.alpha = (alpha.coerceIn(0f, 1f) * 255).toInt()
                 val outline = shape.createOutline(size, layoutDirection, this)
 
                 val nativePath = when (outline) {
