@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -59,8 +60,10 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
@@ -68,6 +71,7 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.geecee.escapelauncher.core.common.DefaultSettings
 import com.geecee.escapelauncher.core.theme.motion.TRANSITION_DURATION
+import com.geecee.escapelauncher.core.ui.composables.StatusBarScrim
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -270,6 +274,41 @@ class MainHomeScreenActivity : ComponentActivity() {
         } else if (showSettingsBackdrop) {
             Box(Modifier.background(color = MaterialTheme.colorScheme.background).fillMaxSize())
         }
+
+        // Keep status bar icons readable against the themed background (dark icons on a light surface)
+        val showWallpaperOnScreen = showWallpaper && currentKey == AppNavKey.Home
+        val useDarkStatusBarIcons = if (showWallpaperOnScreen) {
+            false
+        } else {
+            val barBackground = if (isInSettings) {
+                MaterialTheme.colorScheme.background
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+            barBackground.luminance() > 0.5f
+        }
+        val configuration = LocalConfiguration.current
+        DisposableEffect(useDarkStatusBarIcons, configuration) {
+            val barStyle = if (useDarkStatusBarIcons) {
+                SystemBarStyle.light(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                )
+            } else {
+                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            }
+            enableEdgeToEdge(
+                statusBarStyle = barStyle,
+                navigationBarStyle = barStyle
+            )
+            onDispose {}
+        }
+
+        val showStatusBar by globalViewModel.showStatusBar.collectAsState(initial = DefaultSettings.SHOW_STATUS_BAR)
+
+        StatusBarScrim(
+            visible = showWallpaper && showStatusBar && currentKey == AppNavKey.Home
+        )
 
         Box(
             modifier = Modifier
