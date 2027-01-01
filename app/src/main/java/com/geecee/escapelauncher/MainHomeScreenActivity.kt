@@ -51,6 +51,7 @@ import com.geecee.escapelauncher.feature.settings.legaltext.LegalTextPage
 import com.geecee.escapelauncher.feature.settings.mainpage.MainSettingsPage
 import com.geecee.escapelauncher.feature.settings.openchallenges.OpenChallengeSettings
 import com.geecee.escapelauncher.feature.settings.theme.ThemeOptions
+import com.geecee.escapelauncher.screens.ScreenSurface
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -320,86 +321,116 @@ class MainHomeScreenActivity : ComponentActivity() {
                     rememberViewModelStoreNavEntryDecorator(),
                 ),
                 entryProvider = entryProvider {
-                    entry<AppNavKey.Home> {
-                        MainPagerScreen(
-                            onOpenChallengeVisibleChange = { isOpenChallengeVisible = it }
-                        )
+                    entry<AppNavKey.Home> { key ->
+                        ScreenSurface(
+                            key = key,
+                            backStack = backStack,
+                            backgroundColor = null
+                        ) {
+                            MainPagerScreen(
+                                onOpenChallengeVisibleChange = { isOpenChallengeVisible = it }
+                            )
+                        }
                     }
-                    entry<AppNavKey.Onboarding> {
-                        Onboarding()
+                    entry<AppNavKey.Onboarding> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            Onboarding()
+                        }
                     }
-                    entry<AppNavKey.Settings.MainSettingsPage> {
-                        MainSettingsPage(
-                            goBack = {
-                                backStack.removeLastOrNull()
-                            },
-                            onNavigate = { key ->
-                                if (backStack.lastOrNull() != key) {
-                                    backStack.add(key)
+                    entry<AppNavKey.Settings.MainSettingsPage> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            MainSettingsPage(
+                                goBack = {
+                                    backStack.removeLastOrNull()
+                                },
+                                onNavigate = { key ->
+                                    if (backStack.lastOrNull() != key) {
+                                        backStack.add(key)
+                                    }
+                                }
+                            )
+                        }
+                    }
+                    entry<AppNavKey.Settings.HiddenApps> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            BulkManageHiddenApps()
+                        }
+                    }
+                    entry<AppNavKey.Settings.OpenChallenges> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            OpenChallengeSettings()
+                        }
+                    }
+                    entry<AppNavKey.Settings.ChooseFont> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            ChooseFont { backStack.removeLastOrNull() }
+                        }
+                    }
+                    entry<AppNavKey.Settings.DevOptions> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            DevOptions { backStack.removeLastOrNull() }
+                        }
+                    }
+                    entry<AppNavKey.Settings.Theme> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            ThemeOptions(goBack = { backStack.removeLastOrNull() })
+                        }
+                    }
+                    entry<AppNavKey.Settings.Widget> { key ->
+                        ScreenSurface(
+                            key = key,
+                            backStack = backStack,
+                            backgroundColor = null
+                        ) {
+                            // This is all to do with making the cutout and making it animate
+                            val transition = LocalNavAnimatedContentScope.current.transition
+                            val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
+                            val gestureState = dispatcher?.transitionState?.collectAsState()?.value
+                                ?: NavigationEventTransitionState.Idle
+                            val isBackGestureInProgress = gestureState is NavigationEventTransitionState.InProgress
+                            val backProgress = (gestureState as? NavigationEventTransitionState.InProgress)
+                                ?.latestEvent?.progress ?: 0f
+
+                            var hasEntered by remember { mutableStateOf(false) }
+                            LaunchedEffect(transition.currentState, transition.targetState) {
+                                if (transition.currentState == EnterExitState.Visible &&
+                                    transition.targetState == EnterExitState.Visible
+                                ) {
+                                    hasEntered = true
                                 }
                             }
-                        )
-                    }
-                    entry<AppNavKey.Settings.HiddenApps> {
-                        BulkManageHiddenApps()
-                    }
-                    entry<AppNavKey.Settings.OpenChallenges> {
-                        OpenChallengeSettings()
-                    }
-                    entry<AppNavKey.Settings.ChooseFont> {
-                        ChooseFont { backStack.removeLastOrNull() }
-                    }
-                    entry<AppNavKey.Settings.DevOptions> {
-                        DevOptions { backStack.removeLastOrNull() }
-                    }
-                    entry<AppNavKey.Settings.Theme> {
-                        ThemeOptions(goBack = { backStack.removeLastOrNull() })
-                    }
-                    entry<AppNavKey.Settings.Widget> {
-                        // This is all to do with making the cutout and making it animate
-                        val transition = LocalNavAnimatedContentScope.current.transition
-                        val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
-                        val gestureState = dispatcher?.transitionState?.collectAsState()?.value
-                            ?: NavigationEventTransitionState.Idle
-                        val isBackGestureInProgress = gestureState is NavigationEventTransitionState.InProgress
-                        val backProgress = (gestureState as? NavigationEventTransitionState.InProgress)
-                            ?.latestEvent?.progress ?: 0f
 
-                        var hasEntered by remember { mutableStateOf(false) }
-                        LaunchedEffect(transition.currentState, transition.targetState) {
-                            if (transition.currentState == EnterExitState.Visible &&
-                                transition.targetState == EnterExitState.Visible
-                            ) {
-                                hasEntered = true
+                            val showCutout = hasEntered &&
+                                    transition.targetState == EnterExitState.Visible &&
+                                    !isBackGestureInProgress
+
+                            LaunchedEffect(showCutout) {
+                                isWidgetCutoutActive = showCutout
                             }
-                        }
+                            DisposableEffect(Unit) {
+                                onDispose { isWidgetCutoutActive = false }
+                            }
 
-                        val showCutout = hasEntered &&
-                                transition.targetState == EnterExitState.Visible &&
-                                !isBackGestureInProgress
-
-                        LaunchedEffect(showCutout) {
-                            isWidgetCutoutActive = showCutout
+                            WidgetOptions(
+                                onBackClick = { backStack.removeLastOrNull() },
+                                showWallpaperCutout = showCutout,
+                                backProgress = backProgress
+                            )
                         }
-                        DisposableEffect(Unit) {
-                            onDispose { isWidgetCutoutActive = false }
-                        }
-
-                        WidgetOptions(
-                            onBackClick = { backStack.removeLastOrNull() },
-                            showWallpaperCutout = showCutout,
-                            backProgress = backProgress
-                        )
                     }
-                    entry<AppNavKey.Settings.BulkFavouriteApps> {
-                        BulkFavouritesManager()
+                    entry<AppNavKey.Settings.BulkFavouriteApps> { key ->
+                        ScreenSurface(key = key, backStack = backStack) {
+                            BulkFavouritesManager()
+                        }
                     }
                     entry<AppNavKey.Settings.LegalText> { key ->
-                        LegalTextPage(
-                            title = key.title,
-                            text = key.text,
-                            goBack = { backStack.removeLastOrNull() }
-                        )
+                        ScreenSurface(key = key, backStack = backStack) {
+                            LegalTextPage(
+                                title = key.title,
+                                text = key.text,
+                                goBack = { backStack.removeLastOrNull() }
+                            )
+                        }
                     }
                 },
                 transitionSpec = {

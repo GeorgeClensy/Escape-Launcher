@@ -1,6 +1,5 @@
 package com.geecee.escapelauncher.core.ui.composables
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -111,10 +110,6 @@ fun OpenChallenge(
         animationSpec = tween(durationMillis = 200),
         label = "backButtonAlpha"
     )
-
-    BackHandler {
-        goBack()
-    }
 
     LaunchedEffect(Unit) {
         if (isExpanding) return@LaunchedEffect
