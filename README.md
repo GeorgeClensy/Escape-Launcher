@@ -23,7 +23,7 @@ Escape launcher is a minimalist app launcher that replaces the default homes scr
 <table style="border-collapse: collapse; border: none;">
   <tr>
     <td style="border: none;">
-      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/Colors.gif" width="300">
+      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/HomeScreen.png" width="300">
     </td>
     <td style="border: none;padding: 10%">
       <p align="center">
