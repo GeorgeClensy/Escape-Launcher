@@ -47,6 +47,9 @@ class DevOptionsPageViewModel @Inject constructor(
     }
 
     fun requestReplayOnboarding() {
-        navRouter.navigateTo(AppNavKey.Onboarding, true)
+        viewModelScope.launch {
+            onboardingRepository.setCurrentOnboardingPage(0)
+            navRouter.navigateTo(AppNavKey.Onboarding, true)
+        }
     }
 }

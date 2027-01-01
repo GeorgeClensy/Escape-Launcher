@@ -7,4 +7,6 @@ interface OnboardingRepository {
     suspend fun setFirstTime(enabled: Boolean)
     val firstTimeHelp: Flow<Boolean>
     suspend fun setFirstTimeHelp(enabled: Boolean)
+    val currentOnboardingPage: Flow<Int>
+    suspend fun setCurrentOnboardingPage(page: Int)
 }

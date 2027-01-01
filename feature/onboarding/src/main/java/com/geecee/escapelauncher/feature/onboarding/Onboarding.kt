@@ -44,11 +44,12 @@ fun Onboarding(
     val haptics = LocalHapticFeedback.current
     val hapticFeedbackEnabled by viewModel.hapticFeedBackEnabled.collectAsState(initial = DefaultSettings.HAPTIC_FEEDBACK)
     val screens = viewModel.screens
-    val currentPageIndex by viewModel.currentPageIndex.collectAsState()
+    val currentPageIndex = viewModel.currentPageIndex.collectAsState().value
+    if (currentPageIndex == null) return
 
     val pagerState = rememberPagerState(
         pageCount = { screens.size },
-        initialPage = currentPageIndex
+        initialPage = currentPageIndex.coerceIn(0, screens.lastIndex)
     )
 
     // Set StartFromLauncherPage

@@ -38,7 +38,7 @@ fun DefaultLauncherPage(
     // To show the default launcher prompt, the activity must be started for a result so this is required instead of Context.startActivity
     val roleLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
-    ) { _ -> }
+    ) { _ -> viewModel.updateLauncherStatus() }
 
     Box(
         modifier

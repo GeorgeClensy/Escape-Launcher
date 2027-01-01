@@ -21,4 +21,9 @@ class OnboardingRepositoryImpl @Inject constructor(
     override suspend fun setFirstTimeHelp(enabled: Boolean) {
         dataStore.edit { it[PreferencesKeys.FIRST_TIME_HELP] = enabled }
     }
+    override val currentOnboardingPage: Flow<Int> =
+        dataStore.data.map { it[PreferencesKeys.ONBOARDING_PAGE] ?: DefaultSettings.ONBOARDING_PAGE }
+    override suspend fun setCurrentOnboardingPage(page: Int) {
+        dataStore.edit { it[PreferencesKeys.ONBOARDING_PAGE] = page }
+    }
 }

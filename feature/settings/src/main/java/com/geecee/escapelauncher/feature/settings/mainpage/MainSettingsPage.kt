@@ -648,6 +648,7 @@ fun MainSettingsPage(
                     label = stringResource(id = R.string.make_default_launcher),
                     diagonalArrow = true,
                     isTopOfGroup = true,
+                    isBottomOfGroup = mainSettingsPageViewModel.appConfiguration.isFoss,
                     onClick = {
                         val intent = mainSettingsPageViewModel.getPromptDefaultLauncherIntent()
                         roleLauncher.launch(intent)
