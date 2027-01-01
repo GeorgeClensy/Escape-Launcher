@@ -24,6 +24,8 @@ import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private const val SECURE_FOLDER_PACKAGE = "com.samsung.knox.securefolder"
+
 /**
  * Implementation of [ManagedProfileRepository] that uses Android's system services
  * to interact with managed profiles.
@@ -146,10 +148,24 @@ class ManagedProfileRepositoryImpl @Inject constructor(
                     }
                 } else if (Build.VERSION.SDK_INT >= 30) {
                     val myUser = Process.myUserHandle()
-                    // `UserManager.isManagedProfile(userId)` is not public API on API 30-34, and
-                    // the no-arg `isManagedProfile` only checks the calling user. Private Space
-                    // requires API 35+, so any other profile in `userProfiles` is the work profile.
-                    userManager.userProfiles.find { it != myUser }
+                    userManager.userProfiles.find { handle ->
+                        if (handle == myUser) return@find false
+
+                        val activities = try {
+                            launcherApps.getActivityList(null, handle)
+                        } catch (_: Exception) {
+                            return@find false
+                        }
+
+                        // Skip Samsung Secure Folder
+                        if (activities.any { it.componentName.packageName == SECURE_FOLDER_PACKAGE }) {
+                            return@find false
+                        }
+
+                        // Skip empty/stub unlocked profiles (e.g. Dual Messenger with no accessible apps),
+                        // while still showing a real Work Profile that is paused via Quiet Mode
+                        activities.isNotEmpty() || userManager.isQuietModeEnabled(handle)
+                    }
                 } else null
             }
         }

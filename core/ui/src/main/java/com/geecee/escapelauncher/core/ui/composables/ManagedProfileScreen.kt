@@ -100,6 +100,7 @@ fun ManagedProfileScreen(
                     toggleIcon = toggleIcon,
                     toggleContentDescription = toggleContentDescription,
                     onToggleClick = onToggleClick,
+                    lockButtonText = stringResource(R.string.pause),
                     modifier = Modifier
                         .widthIn(max = 500.dp)
                         .align(if (appsListAlignment == Alignment.End) Alignment.BottomEnd else if (appsListAlignment == Alignment.CenterHorizontally) Alignment.BottomCenter else Alignment.BottomStart)
@@ -165,6 +166,7 @@ fun UnlockedManagedProfileUI(
     canToggleProfile: Boolean,
     toggleIcon: ImageVector,
     toggleContentDescription: String,
+    lockButtonText: String = stringResource(R.string.lock),
     onToggleClick: () -> Unit
 ) {
     val scrollState = rememberScrollState()
@@ -228,7 +230,7 @@ fun UnlockedManagedProfileUI(
                         )
 
                         Text(
-                            text = stringResource(R.string.lock),
+                            text = lockButtonText,
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
