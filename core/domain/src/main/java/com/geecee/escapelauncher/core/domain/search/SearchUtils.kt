@@ -23,6 +23,7 @@ internal fun fuzzyMatch(text: String, pattern: String): Boolean {
 
     val normalizedText = normalizeForSearch(text)
     val normalizedPattern = normalizeForSearch(pattern)
+    if (normalizedPattern.isEmpty()) return true
 
     // Check for initials match (e.g., "gm" matches "Google Maps")
     if (pattern.length >= 2) {
