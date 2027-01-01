@@ -62,13 +62,10 @@ Escape launcher is a minimalist app launcher that replaces the default homes scr
       <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/PrivateSpace.png" width="150">
     </td> 
     <td width="150" height="300">
-      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/OpenCountdown.png" width="150">
+      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/OpenCountdwn.png" width="150">
     </td>
     <td width="150" height="300">
-      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/FontOptions.png" width="150">
-    </td>
-    <td width="150" height="300">
-      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/AppOptions.png" width="150">
+      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/Theming.png" width="150">
     </td>
     <td width="150" height="300">
       <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/HomeScreen.png" width="150">
@@ -77,7 +74,7 @@ Escape launcher is a minimalist app launcher that replaces the default homes scr
       <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/AppsList.png" width="150">
     </td>
     <td width="150" height="300">
-      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/SettingsMenu.png" width="150">
+      <img src="https://github.com/GeorgeClensy/Escape-Launcher/blob/master/branding/Screenshots/Settings.png" width="150">
     </td>
   </tr>
 <tr>
@@ -91,10 +88,7 @@ Escape launcher is a minimalist app launcher that replaces the default homes scr
       Countdown before opening distracting apps
     </td>
     <td>
-      Customisable Font
-    </td>
-    <td>
-      Manage your apps
+      Customisable Theming
     </td>
     <td>
      Minimalist Home Screen with Clock, Screen Times, Date and more
