@@ -1,6 +1,7 @@
 package com.geecee.escapelauncher.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
@@ -31,7 +32,7 @@ fun OpenChallengeOverlay(
     }
 
     AnimatedVisibility(
-        visible = visible, enter = fadeIn(), exit = fadeOut()
+        visible = visible, enter = fadeIn(tween(700)), exit = fadeOut()
     ) {
         OpenChallenge(
             enabled = hapticFeedbackEnabled,
