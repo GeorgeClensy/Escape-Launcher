@@ -78,6 +78,7 @@ fun ManagedProfileScreen(
     lockedText: String,
     lockedSubhead: String,
     lockedButtonText: String,
+    lockButtonText: String = stringResource(R.string.lock),
     onWallpaper: Boolean = false,
     onUnlockClick: () -> Unit
 ) {
@@ -100,7 +101,7 @@ fun ManagedProfileScreen(
                     toggleIcon = toggleIcon,
                     toggleContentDescription = toggleContentDescription,
                     onToggleClick = onToggleClick,
-                    lockButtonText = stringResource(R.string.pause),
+                    lockButtonText = lockButtonText,
                     modifier = Modifier
                         .widthIn(max = 500.dp)
                         .align(if (appsListAlignment == Alignment.End) Alignment.BottomEnd else if (appsListAlignment == Alignment.CenterHorizontally) Alignment.BottomCenter else Alignment.BottomStart)

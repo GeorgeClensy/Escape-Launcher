@@ -56,6 +56,7 @@ fun WorkApps(
             })
         },
         lockedIcon = Icons.Rounded.WorkOff,
+        lockButtonText = stringResource(R.string.pause),
         lockedText = stringResource(R.string.work_profile),
         lockedSubhead = stringResource(R.string.work_apps_are_paused_you_wont_receive_notifications),
         lockedButtonText = stringResource(R.string.unpause),
