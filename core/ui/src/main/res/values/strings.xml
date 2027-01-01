@@ -42,6 +42,7 @@
 
     <!-- Private space and secure folder -->
     <string name="private_space">Private space</string>
+    <string name="private_">Private</string>
     <string name="hide_private_space">Hide private space</string>
     <string name="lock_private_space">Lock private space</string>
     <string name="open_private_space">Open private space</string>
@@ -49,9 +50,12 @@
     <string name="unlock">Unlock</string>
     <string name="launch_secure_folder">Secure folder</string>
     <string name="secure_folder_is_locked">Secure folder is locked. Unlock to use apps.</string>
+    <string name="type_private_space_to_show">Type "Private Space" into search to show</string>
+    <string name="secure_folder">Secure Folder</string>
 
     <!-- Work apps -->
     <string name="work_profile">Work apps</string>
+    <string name="work">Work</string>
     <string name="pause_work_apps">Pause work apps</string>
     <string name="unpause">Unpause</string>
     <string name="lock">Lock</string>
@@ -86,6 +90,7 @@
     <string name="select_widget">Select widget</string>
     <string name="offset">Offset</string>
     <string name="reset_to_default">Reset to default</string>
+    <string name="all_apps">All Apps</string>
 
     <!-- Search -->
     <string name="search">Search</string>

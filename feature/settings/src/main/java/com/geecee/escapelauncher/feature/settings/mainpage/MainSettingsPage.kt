@@ -68,8 +68,8 @@ import com.geecee.escapelauncher.core.ui.composables.settings.SettingsSwitch
 import com.geecee.escapelauncher.core.ui.utils.rememberLocationPermissionController
 import com.geecee.escapelauncher.core.ui.utils.rememberNotificationPermissionController
 import com.geecee.escapelauncher.feature.settings.weather.WeatherAppPicker
-import java.util.Locale
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalLocale
 
 private enum class SetupBanner {
     DefaultLauncher,
@@ -522,7 +522,7 @@ fun MainSettingsPage(
             item(key = "day_start_hour") {
                 SettingsSlider(
                     label = stringResource(R.string.day_start_time),
-                    subtitle = String.format(Locale.getDefault(), "%02d:00", uiState.dayStartHour),
+                    subtitle = String.format(LocalLocale.current.platformLocale, "%02d:00", uiState.dayStartHour),
                     value = uiState.dayStartHour.coerceIn(0, 6).toFloat(),
                     onValueChange = { newValue ->
                         val rounded = newValue.roundToInt()
@@ -630,7 +630,7 @@ fun MainSettingsPage(
                 item(key = "hide_private_space") {
                     SettingsSwitch(
                         label = stringResource(R.string.hide_private_space),
-                        subtitle = "Type \"Private Space\" into search to show",
+                        subtitle = stringResource(R.string.type_private_space_to_show),
                         checked = uiState.hidePrivateSpace && uiState.showSearchBox,
                         enabled = uiState.showSearchBox,
                         isBottomOfGroup = true,

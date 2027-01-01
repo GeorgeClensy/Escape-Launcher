@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -61,6 +62,7 @@ import com.geecee.escapelauncher.screens.HomeWeatherImpl
 import com.geecee.escapelauncher.screens.HomeWidgetSlot
 import com.geecee.escapelauncher.screens.OpenChallengeOverlay
 import com.geecee.escapelauncher.screens.ParentBottomSheetOverlay
+import com.geecee.escapelauncher.core.ui.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -211,7 +213,7 @@ fun MainPagerScreen(
 
     val secureFolderTab = if (canUseSecureFolder) {
         TabbedScreen(
-            title = "Secure Folder", icon = Icons.Rounded.Lock, content = {
+            title = stringResource(R.string.secure_folder), icon = Icons.Rounded.Lock, content = {
                 SecureFolderButton(
                     modifier = Modifier.fillMaxSize(),
                     onWallpaper = showWallpaper
@@ -224,7 +226,7 @@ fun MainPagerScreen(
     }
     val privateSpaceTab = if (showPrivateSpaceTab) {
         TabbedScreen(
-            title = "Private", icon = Icons.Rounded.Lock, content = {
+            title = stringResource(R.string.private_), icon = Icons.Rounded.Lock, content = {
                 PrivateSpace(
                     modifier = Modifier.fillMaxSize(),
                     onAppClick = { app -> handleAppClick(app) },
@@ -240,7 +242,7 @@ fun MainPagerScreen(
         )
     ) {
         TabbedScreen(
-            title = "Work", icon = Icons.Rounded.Work, content = {
+            title = stringResource(R.string.work), icon = Icons.Rounded.Work, content = {
                 WorkApps(
                     modifier = Modifier.fillMaxSize(),
                     onWallpaper = showWallpaper,

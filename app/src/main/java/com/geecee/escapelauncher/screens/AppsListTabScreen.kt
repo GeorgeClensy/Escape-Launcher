@@ -118,7 +118,7 @@ fun AppsListTabScreen(
         modifier = modifier,
         screens = listOf(
             TabbedScreen(
-                title = "All Apps", icon = Icons.AutoMirrored.Rounded.List, content = { padding ->
+                title = stringResource(R.string.all_apps), icon = Icons.AutoMirrored.Rounded.List, content = { padding ->
                     AppsList(
                         scrollState = scrollState,
                         padding = padding,

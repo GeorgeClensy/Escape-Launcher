@@ -42,7 +42,6 @@ fun FirstTimeHelp(
             Row(
                 Modifier
                     .padding(24.dp, 24.dp, 24.dp, 16.dp)
-                    .align(Alignment.CenterHorizontally)
             ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowForward,
@@ -62,7 +61,6 @@ fun FirstTimeHelp(
             Row(
                 Modifier
                     .padding(24.dp, 0.dp, 24.dp, 16.dp)
-                    .align(Alignment.CenterHorizontally)
             ) {
                 Icon(
                     Icons.Rounded.Settings,
@@ -82,7 +80,6 @@ fun FirstTimeHelp(
             Row(
                 Modifier
                     .padding(24.dp, 0.dp, 24.dp, 24.dp)
-                    .align(Alignment.CenterHorizontally)
             ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowBack,
