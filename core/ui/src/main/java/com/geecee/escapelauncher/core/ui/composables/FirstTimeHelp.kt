@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
@@ -19,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
-
 /**
  * Block with tips for first time users
  */
@@ -27,7 +27,8 @@ import androidx.compose.ui.unit.dp
 fun FirstTimeHelp(
     modifier: Modifier = Modifier,
     swipeForAllAppsText: String,
-    holdForSettingsText: String
+    holdForSettingsText: String,
+    swipeForScreenTimeText: String
 ) {
     Box(
         modifier = modifier.clip(
@@ -35,11 +36,12 @@ fun FirstTimeHelp(
         )
     ) {
         Column(
-            Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh),
+            horizontalAlignment = Alignment.Start
         ) {
             Row(
                 Modifier
-                    .padding(25.dp, 25.dp, 25.dp, 15.dp)
+                    .padding(24.dp, 24.dp, 24.dp, 16.dp)
                     .align(Alignment.CenterHorizontally)
             ) {
                 Icon(
@@ -59,7 +61,7 @@ fun FirstTimeHelp(
 
             Row(
                 Modifier
-                    .padding(25.dp, 0.dp, 25.dp, 25.dp)
+                    .padding(24.dp, 0.dp, 24.dp, 16.dp)
                     .align(Alignment.CenterHorizontally)
             ) {
                 Icon(
@@ -71,6 +73,26 @@ fun FirstTimeHelp(
                 Spacer(Modifier.width(5.dp))
                 Text(
                     holdForSettingsText,
+                    modifier = Modifier,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            Row(
+                Modifier
+                    .padding(24.dp, 0.dp, 24.dp, 24.dp)
+                    .align(Alignment.CenterHorizontally)
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Rounded.ArrowBack,
+                    "",
+                    Modifier.align(Alignment.CenterVertically),
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    swipeForScreenTimeText,
                     modifier = Modifier,
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium

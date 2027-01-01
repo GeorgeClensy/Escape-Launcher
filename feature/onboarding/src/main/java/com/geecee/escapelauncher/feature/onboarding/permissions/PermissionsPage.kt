@@ -103,7 +103,7 @@ private fun PermissionSection(
     Spacer(Modifier.height(20.dp))
 
     SettingsNavigationItem(
-        label = if (isGranted) stringResource(R.string.done) else stringResource(R.string.grant_accessibility),
+        label = if (isGranted) stringResource(R.string.done) else stringResource(R.string.click_to_allow),
         onClick = onRequest,
         diagonalArrow = !isGranted,
         isTopOfGroup = true,

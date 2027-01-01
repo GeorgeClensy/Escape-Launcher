@@ -261,7 +261,8 @@ fun HomeScreen(
 
                         FirstTimeHelp(
                             swipeForAllAppsText = stringResource(R.string.swipe_for_all_apps),
-                            holdForSettingsText = stringResource(R.string.hold_for_settings)
+                            holdForSettingsText = stringResource(R.string.hold_for_settings),
+                            swipeForScreenTimeText = stringResource(R.string.swipe_for_screen_time)
                         )
                     }
                 }
