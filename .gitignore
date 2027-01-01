@@ -37,8 +37,10 @@ Thumbs.db
 google-services.json
 mock-google-services.json
 fabric.properties
-*-key.jks
+keystore.properties
+*.jks
 *.keystore
+*.p12
 !debug.keystore
 
 # Temporary / Log files
