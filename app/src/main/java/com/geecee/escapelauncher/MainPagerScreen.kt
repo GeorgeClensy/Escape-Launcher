@@ -34,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -78,6 +79,7 @@ fun MainPagerScreen(
     onOpenChallengeVisibleChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
@@ -102,8 +104,7 @@ fun MainPagerScreen(
     val openChallengeDuration by viewModel.openChallengeDuration.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val appsListItems by appsListViewModel.appListItems.collectAsState()
-    val apps by appsListViewModel.apps.collectAsState()
-    val searchText by appsListViewModel.searchText.collectAsState()
+    val searchResult by appsListViewModel.searchResult.collectAsState()
     val searchExpanded by appsListViewModel.searchExpanded.collectAsState()
     val showSearchBox by appsListViewModel.showSearchBox.collectAsState(initial = DefaultSettings.SHOW_SEARCH_BOX)
     val appsAlignment by appsListViewModel.appsAlignment.collectAsState(initial = DefaultSettingsUi.APPS_ALIGNMENT)
@@ -297,6 +298,7 @@ fun MainPagerScreen(
     // Tidy up apps list when it closes or opens
     LaunchedEffect(isAppsListVisible) {
         if (!isAppsListVisible) {
+            focusManager.clearFocus(force = true)
             appsListViewModel.onSearchExpandedChanged(false)
             appsListScrollState.scrollToItem(0)
             bottomSheetViewModel.dismiss()
@@ -353,8 +355,7 @@ fun MainPagerScreen(
                 handleAppLongClick = handleAppLongClick,
                 hapticFeedbackEnabled = hapticFeedbackEnabled,
                 appListItems = appsListItems,
-                apps = apps,
-                searchText = searchText,
+                searchResult = searchResult,
                 searchExpanded = searchExpanded,
                 showSearchBox = showSearchBox,
                 appsAlignment = appsAlignment,

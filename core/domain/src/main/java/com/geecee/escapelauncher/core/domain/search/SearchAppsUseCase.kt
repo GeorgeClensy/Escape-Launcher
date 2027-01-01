@@ -7,6 +7,11 @@ import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
+data class SearchAppsResult(
+    val query: String = "",
+    val apps: List<InstalledApp> = emptyList()
+)
+
 /***
  * Use case to return all installed apps filtered with a query
  */
@@ -14,7 +19,10 @@ class SearchAppsUseCase @Inject constructor(
     private val appsRepository: AppsRepository,
     private val modifiedAppsRepository: ModifiedAppsRepository
 ) {
-    operator fun invoke(queryFlow: Flow<String>, showHiddenFlow: Flow<Boolean>): Flow<List<InstalledApp>> {
+    operator fun invoke(
+        queryFlow: Flow<String>,
+        showHiddenFlow: Flow<Boolean>
+    ): Flow<SearchAppsResult> {
         return combine(
             appsRepository.mainUserApps,
             modifiedAppsRepository.getHiddenPackageIdsFlow(),
@@ -34,11 +42,12 @@ class SearchAppsUseCase @Inject constructor(
                 }
             }
 
-            if (query.isNotBlank()) {
+            val results = if (query.isNotBlank()) {
                 sortAppsByRelevance(filtered, query)
             } else {
                 filtered
             }
+            SearchAppsResult(rawQuery, results)
         }
     }
 }

@@ -36,8 +36,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -65,7 +67,10 @@ fun AnimatedPillSearchBar(
     // Sync internal state with external searchText
     LaunchedEffect(searchText) {
         if (searchText != textFieldValue.text) {
-            textFieldValue = textFieldValue.copy(text = searchText)
+            textFieldValue = TextFieldValue(
+                text = searchText,
+                selection = TextRange(searchText.length)
+            )
         }
     }
 
@@ -90,6 +95,7 @@ fun AnimatedPillSearchBar(
     )
 
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
     // Handle Auto-focus and Expansion changes
@@ -99,6 +105,7 @@ fun AnimatedPillSearchBar(
             focusRequester.requestFocus()
             keyboardController?.show()
         } else {
+            focusManager.clearFocus(force = true)
             keyboardController?.hide()
         }
     }

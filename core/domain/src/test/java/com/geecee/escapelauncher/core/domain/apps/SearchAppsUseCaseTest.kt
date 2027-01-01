@@ -1,6 +1,7 @@
 package com.geecee.escapelauncher.core.domain.apps
 
 import com.geecee.escapelauncher.core.domain.search.fuzzyMatch
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -35,6 +36,11 @@ class SearchAppsUseCaseTest {
     @Test
     fun `fuzzyMatch should match with gaps`() {
         assertTrue(fuzzyMatch("YouTube", "ytb"))
+    }
+
+    @Test
+    fun `fuzzyMatch should reject matches with wide gaps`() {
+        assertFalse(fuzzyMatch("Y---T----B", "ytb"))
     }
 
     @Test

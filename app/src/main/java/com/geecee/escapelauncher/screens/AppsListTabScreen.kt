@@ -16,8 +16,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import com.geecee.escapelauncher.core.domain.search.SearchAppsResult
 import com.geecee.escapelauncher.core.model.InstalledApp
 import com.geecee.escapelauncher.core.ui.R
 import com.geecee.escapelauncher.core.ui.composables.TabDisplay
@@ -38,8 +40,7 @@ fun AppsListTabScreen(
     scrollState: LazyListState,
     selectedTabIndex: MutableIntState,
     appListItems: List<AppListItem>,
-    apps: List<InstalledApp>,
-    searchText: String,
+    searchResult: SearchAppsResult,
     searchExpanded: Boolean,
     showSearchBox: Boolean,
     appsAlignment: Alignment.Horizontal,
@@ -57,12 +58,43 @@ fun AppsListTabScreen(
     hapticFeedbackEnabled: Boolean
 ) {
     val haptics = LocalHapticFeedback.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val searchText = searchResult.query
+    val apps = searchResult.apps
     val localizedPrivateSpace = stringResource(R.string.private_space)
     val showOpenPrivateSpaceButton =
         isPrivateSpaceAvailable &&
             effectiveHidePrivateSpace &&
             searchExpanded &&
             isPrivateSpaceQuery(searchText, localizedPrivateSpace)
+    var previousSearchQuery by remember { mutableStateOf("") }
+    var pendingAutoOpenQuery by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(searchResult, autoOpenAppInSearch, searchExpanded, showOpenPrivateSpaceButton) {
+        val query = searchResult.query.trim()
+        val previousQuery = previousSearchQuery.trim()
+        val queryWasExtended = query.length > previousQuery.length &&
+            query.startsWith(previousQuery, ignoreCase = true)
+        previousSearchQuery = searchResult.query
+
+        if (queryWasExtended) {
+            pendingAutoOpenQuery = query
+        } else if (query != pendingAutoOpenQuery) {
+            pendingAutoOpenQuery = null
+        }
+
+        if (!autoOpenAppInSearch || !searchExpanded || showOpenPrivateSpaceButton || query.length < 2) {
+            pendingAutoOpenQuery = null
+            return@LaunchedEffect
+        }
+
+        val app = searchResult.apps.singleOrNull()
+        if (pendingAutoOpenQuery == query && app != null) {
+            pendingAutoOpenQuery = null
+            keyboardController?.hide()
+            handleAppClick(app)
+        }
+    }
 
     // This bit is responsible for closing the keyboard and the search box when you press back
     val isImeVisible = WindowInsets.isImeVisible
@@ -116,14 +148,6 @@ fun AppsListTabScreen(
         },
         onSearchTextChanged = { query: String ->
             onSearchTextChanged(query)
-            val willShowOpenPrivateSpaceButton =
-                isPrivateSpaceAvailable &&
-                    effectiveHidePrivateSpace &&
-                    searchExpanded &&
-                    isPrivateSpaceQuery(query, localizedPrivateSpace)
-            if (autoOpenAppInSearch && !willShowOpenPrivateSpaceButton && query.length >= 2 && apps.size == 1) {
-                handleAppClick(apps.first())
-            }
         },
         onSearchDone = { _: String, keyboardController: SoftwareKeyboardController? ->
             if (apps.isNotEmpty()) {

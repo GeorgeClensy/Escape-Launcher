@@ -35,17 +35,27 @@ internal fun fuzzyMatch(text: String, pattern: String): Boolean {
         }
     }
 
-    // Check for character sequence match with gaps
-    var textIndex = 0
-    var patternIndex = 0
-    while (textIndex < normalizedText.length && patternIndex < normalizedPattern.length) {
-        if (normalizedText[textIndex] == normalizedPattern[patternIndex]) {
-            patternIndex++
+    // Check for a character sequence with no more than two skipped characters between matches.
+    var matchingPositions = BooleanArray(normalizedText.length) { index ->
+        normalizedText[index] == normalizedPattern.first()
+    }
+    for (patternIndex in 1 until normalizedPattern.length) {
+        val nextMatchingPositions = BooleanArray(normalizedText.length)
+        for (textIndex in normalizedText.indices) {
+            if (normalizedText[textIndex] == normalizedPattern[patternIndex]) {
+                val firstPreviousIndex = maxOf(0, textIndex - 3)
+                for (previousIndex in firstPreviousIndex until textIndex) {
+                    if (matchingPositions[previousIndex]) {
+                        nextMatchingPositions[textIndex] = true
+                        break
+                    }
+                }
+            }
         }
-        textIndex++
+        matchingPositions = nextMatchingPositions
     }
 
-    return patternIndex == normalizedPattern.length
+    return matchingPositions.any { it }
 }
 
 internal fun sortAppsByRelevance(apps: List<InstalledApp>, query: String): List<InstalledApp> {

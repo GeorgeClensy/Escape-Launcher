@@ -15,6 +15,7 @@ import com.geecee.escapelauncher.core.domain.repository.db.ScreenTimeRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.AppearanceRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.ScreenTimeSettingsRepository
 import com.geecee.escapelauncher.core.domain.repository.settings.SearchSettingsRepository
+import com.geecee.escapelauncher.core.domain.search.SearchAppsResult
 import com.geecee.escapelauncher.core.domain.search.SearchAppsUseCase
 import com.geecee.escapelauncher.core.domain.securefolder.CanUseSamsungSecureFolderUseCase
 import com.geecee.escapelauncher.core.domain.securefolder.LaunchSecureFolderUseCase
@@ -88,7 +89,15 @@ class AppsListViewModel @Inject constructor(
     }
 
     // Apps
-    val apps: StateFlow<List<InstalledApp>> = searchAppsUseCase(_searchText, hiddenAppsInSearch)
+    val searchResult: StateFlow<SearchAppsResult> =
+        searchAppsUseCase(_searchText, hiddenAppsInSearch)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = SearchAppsResult()
+            )
+    val apps: StateFlow<List<InstalledApp>> = searchResult
+        .map { it.apps }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
