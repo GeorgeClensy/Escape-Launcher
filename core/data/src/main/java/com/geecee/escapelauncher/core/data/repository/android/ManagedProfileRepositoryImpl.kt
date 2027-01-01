@@ -146,11 +146,10 @@ class ManagedProfileRepositoryImpl @Inject constructor(
                     }
                 } else if (Build.VERSION.SDK_INT >= 30) {
                     val myUser = Process.myUserHandle()
-                    userManager.userProfiles.find { handle ->
-                        if (handle == myUser) return@find false
-
-                        userManager.isManagedProfile
-                    }
+                    // `UserManager.isManagedProfile(userId)` is not public API on API 30-34, and
+                    // the no-arg `isManagedProfile` only checks the calling user. Private Space
+                    // requires API 35+, so any other profile in `userProfiles` is the work profile.
+                    userManager.userProfiles.find { it != myUser }
                 } else null
             }
         }
