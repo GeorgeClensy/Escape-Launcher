@@ -1,5 +1,6 @@
 package com.geecee.escapelauncher.feature.onboarding
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -89,6 +90,10 @@ fun Onboarding(
         }
     }
 
+    // Consume system Back within onboarding instead of letting NavDisplay pop the root destination.
+    BackHandler(enabled = true) {
+        onPrev()
+    }
 
     Scaffold(
         modifier = modifier

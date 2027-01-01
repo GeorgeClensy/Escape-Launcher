@@ -222,6 +222,14 @@ class MainHomeScreenActivity : ComponentActivity() {
         activeBackStack = backStack
         val showWallpaper by globalViewModel.showWallpaper.collectAsState(initial = false)
 
+        // Never pop the root destination: an empty back stack leaves NavDisplay blank and
+        // the launcher stuck until it is restarted.
+        val popBackStack: () -> Unit = {
+            if (backStack.size > 1) {
+                backStack.removeLastOrNull()
+            }
+        }
+
         // Listener for all nav events
         LaunchedEffect(Unit) {
             navRouter.navigationEvents.collect { event ->
@@ -237,11 +245,7 @@ class MainHomeScreenActivity : ComponentActivity() {
                         }
                     }
 
-                    NavEvent.PopBackStack -> {
-                        if (backStack.size > 1) {
-                            backStack.removeLastOrNull()
-                        }
-                    }
+                    NavEvent.PopBackStack -> popBackStack()
                 }
             }
         }
@@ -314,7 +318,7 @@ class MainHomeScreenActivity : ComponentActivity() {
         ) {
             NavDisplay(
                 backStack = backStack,
-                onBack = { backStack.removeLastOrNull() },
+                onBack = popBackStack,
                 entryDecorators = listOf(
                     rememberSaveableStateHolderNavEntryDecorator(),
                     rememberViewModelStoreNavEntryDecorator(),
@@ -330,9 +334,7 @@ class MainHomeScreenActivity : ComponentActivity() {
                     }
                     entry<AppNavKey.Settings.MainSettingsPage> {
                         MainSettingsPage(
-                            goBack = {
-                                backStack.removeLastOrNull()
-                            },
+                            goBack = popBackStack,
                             onNavigate = { key ->
                                 if (backStack.lastOrNull() != key) {
                                     backStack.add(key)
@@ -347,13 +349,13 @@ class MainHomeScreenActivity : ComponentActivity() {
                         OpenChallengeSettings()
                     }
                     entry<AppNavKey.Settings.ChooseFont> {
-                        ChooseFont { backStack.removeLastOrNull() }
+                        ChooseFont(goBack = popBackStack)
                     }
                     entry<AppNavKey.Settings.DevOptions> {
-                        DevOptions { backStack.removeLastOrNull() }
+                        DevOptions(goBack = popBackStack)
                     }
                     entry<AppNavKey.Settings.Theme> {
-                        ThemeOptions(goBack = { backStack.removeLastOrNull() })
+                        ThemeOptions(goBack = popBackStack)
                     }
                     entry<AppNavKey.Settings.Widget> {
                         // This is all to do with making the cutout and making it animate
@@ -386,7 +388,7 @@ class MainHomeScreenActivity : ComponentActivity() {
                         }
 
                         WidgetOptions(
-                            onBackClick = { backStack.removeLastOrNull() },
+                            onBackClick = popBackStack,
                             showWallpaperCutout = showCutout,
                             backProgress = backProgress
                         )
@@ -398,7 +400,7 @@ class MainHomeScreenActivity : ComponentActivity() {
                         LegalTextPage(
                             title = key.title,
                             text = key.text,
-                            goBack = { backStack.removeLastOrNull() }
+                            goBack = popBackStack
                         )
                     }
                 },
